@@ -16,7 +16,17 @@ return [
     |
     */
 
-    'locked' => array_values(array_filter(array_map('trim', explode(',', (string) env('DEMO_LOCKED_FEATURES', ''))))),
+    /*
+    | Branche « presentation » : environ 30 % du site est actif. Accueil, services,
+    | accueil du garage, contact (carte + Street View), création de demande et
+    | tableau de bord admin restent utilisables ; le reste est verrouillé par défaut.
+    */
+    'locked' => array_values(array_filter(array_map('trim', explode(',', (string) (env('DEMO_LOCKED_FEATURES') ?: implode(',', [
+        'tracking', 'pdf', 'telegram', 'analytics',
+        'brands', 'garage_services', 'info_pages', 'recruitment',
+        'orders_admin', 'messages_admin', 'technicians', 'catalog_admin',
+        'testimonials', 'faqs', 'settings_admin',
+    ])))))),
 
     // Libellés affichés sur la page « En cours de développement ».
     'features' => [
