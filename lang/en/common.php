@@ -36,6 +36,10 @@ return [
         'switch' => 'Change language',
     ],
 
+    'theme' => [
+        'toggle' => 'Switch theme (light / dark)',
+    ],
+
     'brand' => [
         'shop_tagline' => 'Car keys · Programming',
         'garage_tagline' => 'Garage · Mechanics · Diagnostics',

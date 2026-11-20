@@ -36,6 +36,10 @@ return [
         'switch' => 'Changer de langue',
     ],
 
+    'theme' => [
+        'toggle' => 'Changer de thème (clair / sombre)',
+    ],
+
     'brand' => [
         'shop_tagline' => 'Clés auto · Programmation',
         'garage_tagline' => 'Garage · Mécanique · Diagnostic',

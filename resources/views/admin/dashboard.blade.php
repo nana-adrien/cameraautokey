@@ -17,7 +17,7 @@
 {{-- À traiter --}}
 <div class="stats">
     <a href="{{ route('admin.orders.index', ['status' => 'pending']) }}" @class(['card stat stat-link', 'stat-alert' => $todo['orders_late'] || $todo['orders_emergency']])>
-        <span class="ic" style="background:#fff4e0">⏳</span>
+        <span class="ic" style="background:var(--tint-amber)">⏳</span>
         <div>
             <div class="val">{{ $todo['orders_pending'] }}</div>
             <div class="lbl">{{ __('admin.dashboard.orders_pending') }}</div>
@@ -30,15 +30,15 @@
         </div>
     </a>
     <a href="{{ route('admin.messages.index') }}" @class(['card stat stat-link', 'stat-alert' => $todo['messages_unread']])>
-        <span class="ic" style="background:#e6eeff">✉️</span>
+        <span class="ic" style="background:var(--tint-blue)">✉️</span>
         <div><div class="val">{{ $todo['messages_unread'] }}</div><div class="lbl">{{ __('admin.dashboard.messages_unread') }}</div></div>
     </a>
     <a href="{{ route('admin.applications.index') }}" @class(['card stat stat-link', 'stat-alert' => $todo['applications_new']])>
-        <span class="ic" style="background:#fdecec">📄</span>
+        <span class="ic" style="background:var(--tint-red)">📄</span>
         <div><div class="val">{{ $todo['applications_new'] }}</div><div class="lbl">{{ __('admin.dashboard.applications_new') }}</div></div>
     </a>
     <a href="{{ route('admin.job-offers.index') }}" class="card stat stat-link">
-        <span class="ic" style="background:#e8f7ee">💼</span>
+        <span class="ic" style="background:var(--tint-green)">💼</span>
         <div><div class="val">{{ $todo['offers_open'] }}</div><div class="lbl">{{ __('admin.dashboard.offers_open') }}</div></div>
     </a>
 </div>
@@ -107,10 +107,10 @@
 
 {{-- Activité --}}
 <div class="stats">
-    <div class="card stat"><span class="ic" style="background:#fdecec">🧾</span><div><div class="val">{{ $activity['orders_month'] }}</div><div class="lbl">{{ __('admin.dashboard.orders_month', ['total' => $activity['orders_total']]) }}</div></div></div>
-    <div class="card stat"><span class="ic" style="background:#efe6ff">🔧</span><div><div class="val">{{ $todo['orders_in_progress'] }}</div><div class="lbl">{{ __('admin.dashboard.in_progress') }}</div></div></div>
-    <div class="card stat"><span class="ic" style="background:#e8f7ee">💶</span><div><div class="val">{{ \App\Support\Money::fcfa($activity['revenue_month']) }}</div><div class="lbl">{{ __('admin.dashboard.revenue', ['total' => \App\Support\Money::fcfa($activity['revenue'])]) }}</div></div></div>
-    <a href="{{ route('admin.analytics') }}" class="card stat stat-link"><span class="ic" style="background:#e6eeff">📈</span><div><div class="val" style="font-size:1.2rem">{{ __('admin.dashboard.analytics_title') }}</div><div class="lbl">{{ __('admin.dashboard.analytics_text') }}</div></div></a>
+    <div class="card stat"><span class="ic" style="background:var(--tint-red)">🧾</span><div><div class="val">{{ $activity['orders_month'] }}</div><div class="lbl">{{ __('admin.dashboard.orders_month', ['total' => $activity['orders_total']]) }}</div></div></div>
+    <div class="card stat"><span class="ic" style="background:var(--tint-violet)">🔧</span><div><div class="val">{{ $todo['orders_in_progress'] }}</div><div class="lbl">{{ __('admin.dashboard.in_progress') }}</div></div></div>
+    <div class="card stat"><span class="ic" style="background:var(--tint-green)">💶</span><div><div class="val">{{ \App\Support\Money::fcfa($activity['revenue_month']) }}</div><div class="lbl">{{ __('admin.dashboard.revenue', ['total' => \App\Support\Money::fcfa($activity['revenue'])]) }}</div></div></div>
+    <a href="{{ route('admin.analytics') }}" class="card stat stat-link"><span class="ic" style="background:var(--tint-blue)">📈</span><div><div class="val" style="font-size:1.2rem">{{ __('admin.dashboard.analytics_title') }}</div><div class="lbl">{{ __('admin.dashboard.analytics_text') }}</div></div></a>
 </div>
 
 <div class="grid-2">

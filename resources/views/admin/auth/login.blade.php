@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="{{ app()->getLocale() }}">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -8,7 +8,8 @@
     <link rel="icon" type="image/png" href="{{ asset('images/favicon-64.png') }}">
     <link rel="apple-touch-icon" href="{{ asset('images/logo-camer-auto-key-160.png') }}">
     <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@500;600;700;800;900&family=Barlow+Condensed:wght@700;800;900&family=DM+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="{{ asset('css/admin.css') }}?v=6">
+    @include('partials.theme-init')
+    <link rel="stylesheet" href="{{ asset('css/admin.css') }}?v=7">
 </head>
 <body>
 <div class="login-page">
@@ -31,7 +32,9 @@
         <label class="switch"><input type="checkbox" name="remember" value="1"> {{ __('admin.login.remember') }}</label>
         <button class="btn btn-primary" style="justify-content:center;padding:12px">{{ __('admin.login.submit') }}</button>
         <a href="{{ route('home') }}" class="muted" style="text-align:center;font-size:.88rem">{{ __('admin.login.back') }}</a>
+        <div style="display:flex;justify-content:center">@include('partials.theme-toggle')</div>
     </form>
 </div>
+<script src="{{ asset('js/theme.js') }}?v=1"></script>
 </body>
 </html>

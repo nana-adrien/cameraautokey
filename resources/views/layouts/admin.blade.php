@@ -8,7 +8,8 @@
     <link rel="icon" type="image/png" href="{{ asset('images/favicon-64.png') }}">
     <link rel="apple-touch-icon" href="{{ asset('images/logo-camer-auto-key-160.png') }}">
     <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@500;600;700;800;900&family=Barlow+Condensed:wght@700;800;900&family=DM+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="{{ asset('css/admin.css') }}?v=6">
+    @include('partials.theme-init')
+    <link rel="stylesheet" href="{{ asset('css/admin.css') }}?v=7">
 </head>
 <body>
 <div class="app">
@@ -45,6 +46,7 @@
             <div class="user">
                 <span class="avatar">{{ mb_strtoupper(mb_substr(auth()->user()->name, 0, 1)) }}</span>
                 <span>{{ auth()->user()->name }}</span>
+                @include('partials.theme-toggle')
                 <nav class="lang-switch" aria-label="{{ __('common.lang.switch') }}">
                     @foreach (config('localization.supported') as $locale)
                         <a href="{{ route('locale.switch', $locale) }}" hreflang="{{ $locale }}" @class(['active' => app()->isLocale($locale)])>{{ strtoupper($locale) }}</a>
@@ -64,6 +66,7 @@
         </div>
     </div>
 </div>
+<script src="{{ asset('js/theme.js') }}?v=1"></script>
 @stack('scripts')
 </body>
 </html>
