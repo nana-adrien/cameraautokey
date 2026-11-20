@@ -24,7 +24,7 @@ class JobApplicationController extends Controller
             ->paginate(20)
             ->withQueryString();
 
-        $offers = JobOffer::query()->orderBy('title')->get(['id', 'title', 'company']);
+        $offers = JobOffer::query()->orderBy('title')->get(['id', 'title', 'title_en', 'company']);
 
         return view('admin.applications.index', compact('applications', 'offers'));
     }
@@ -44,7 +44,7 @@ class JobApplicationController extends Controller
             'status' => ['required', Rule::in(array_keys(JobApplication::STATUSES))],
         ]));
 
-        return back()->with('success', 'Statut mis à jour.');
+        return back()->with('success', __('admin.applications.updated'));
     }
 
     public function cv(JobApplication $application): StreamedResponse
@@ -59,6 +59,6 @@ class JobApplicationController extends Controller
         Storage::delete($application->cv_path);
         $application->delete();
 
-        return redirect()->route('admin.applications.index')->with('success', 'Candidature supprimée.');
+        return redirect()->route('admin.applications.index')->with('success', __('admin.applications.deleted'));
     }
 }

@@ -96,10 +96,10 @@ class AnalyticsController extends Controller
             ->get();
 
         $funnel = [
-            ['label' => 'Formulaire commencé', 'value' => $started],
-            ['label' => 'Étape 2 — localisation', 'value' => (clone $events)->where('name', 'form_step')->where('step', '>=', 2)->distinct()->count('visit_id')],
-            ['label' => 'Étape 3 — vérification', 'value' => (clone $events)->where('name', 'form_step')->where('step', '>=', 3)->distinct()->count('visit_id')],
-            ['label' => 'Demande envoyée', 'value' => $submitted],
+            ['label' => __('admin.analytics.funnel_step_started'), 'value' => $started],
+            ['label' => __('admin.analytics.funnel_step_location'), 'value' => (clone $events)->where('name', 'form_step')->where('step', '>=', 2)->distinct()->count('visit_id')],
+            ['label' => __('admin.analytics.funnel_step_review'), 'value' => (clone $events)->where('name', 'form_step')->where('step', '>=', 3)->distinct()->count('visit_id')],
+            ['label' => __('admin.analytics.funnel_step_sent'), 'value' => $submitted],
         ];
 
         $sessions = (clone $visits)
@@ -120,7 +120,16 @@ class AnalyticsController extends Controller
     private function countryName(?string $code): string
     {
         if (! $code) {
-            return 'Inconnu';
+            return __('admin.analytics.unknown_country');
+        }
+
+        // Nom du pays dans la langue de l'interface (extension intl), sinon la liste française.
+        if (class_exists(\Locale::class)) {
+            $name = \Locale::getDisplayRegion('-'.$code, app()->getLocale());
+
+            if ($name !== '' && $name !== $code) {
+                return $name;
+            }
         }
 
         return self::COUNTRIES[$code] ?? $code;

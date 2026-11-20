@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Models\Setting;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Lang;
 use Illuminate\View\View;
 
 class SettingController extends Controller
@@ -42,7 +43,7 @@ class SettingController extends Controller
         return view('admin.settings', [
             'values' => Setting::all_values(),
             'englishValues' => Setting::query()->whereIn('key', Setting::TRANSLATABLE)->pluck('value_en', 'key')->all(),
-            'labels' => self::LABELS,
+            'labels' => collect(self::LABELS)->map(fn (string $label, string $key): string => Lang::hasForLocale("admin.settings.labels.$key") ? __("admin.settings.labels.$key") : $label)->all(),
         ]);
     }
 
@@ -78,6 +79,6 @@ class SettingController extends Controller
             Setting::updateOrCreate(['key' => $key], $attributes);
         }
 
-        return back()->with('success', 'Paramètres enregistrés.');
+        return back()->with('success', __('admin.settings.saved'));
     }
 }

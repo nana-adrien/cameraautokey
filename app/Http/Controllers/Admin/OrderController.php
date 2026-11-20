@@ -68,13 +68,13 @@ class OrderController extends Controller
 
         $order->update($data);
 
-        return back()->with('success', 'Demande mise à jour.');
+        return back()->with('success', __('admin.orders.updated'));
     }
 
     public function destroy(Order $order): RedirectResponse
     {
         $order->delete();
 
-        return redirect()->route('admin.orders.index')->with('success', 'Demande supprimée.');
+        return redirect()->route('admin.orders.index')->with('success', __('admin.orders.deleted'));
     }
 }

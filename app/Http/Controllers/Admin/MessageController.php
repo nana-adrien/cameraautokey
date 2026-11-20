@@ -45,6 +45,6 @@ class MessageController extends Controller
     {
         $message->delete();
 
-        return redirect()->route('admin.messages.index')->with('success', 'Message supprimé.');
+        return redirect()->route('admin.messages.index')->with('success', __('admin.messages.deleted'));
     }
 }

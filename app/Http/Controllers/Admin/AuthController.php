@@ -33,14 +33,14 @@ class AuthController extends Controller
 
         if (RateLimiter::tooManyAttempts($throttleKey, 5)) {
             throw ValidationException::withMessages([
-                'email' => 'Trop de tentatives. Réessayez dans '.RateLimiter::availableIn($throttleKey).' secondes.',
+                'email' => __('admin.login.throttled', ['seconds' => RateLimiter::availableIn($throttleKey)]),
             ]);
         }
 
         if (! Auth::attempt($credentials + ['is_admin' => true], $request->boolean('remember'))) {
             RateLimiter::hit($throttleKey, 60);
 
-            throw ValidationException::withMessages(['email' => 'Identifiants incorrects.']);
+            throw ValidationException::withMessages(['email' => __('admin.login.failed')]);
         }
 
         RateLimiter::clear($throttleKey);

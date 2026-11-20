@@ -71,7 +71,7 @@ class DashboardController extends Controller
      * messages non lus et candidatures non lues, les urgences en premier.
      *
      * @param  array<string, bool>  $features
-     * @return Collection<int, array{kind: string, icon: string, title: string, subtitle: string, at: Carbon, url: string, flag: ?string}>
+     * @return Collection<int, array{kind: string, icon: string, title: string, subtitle: string, at: Carbon, url: string, flag: 'emergency'|'late'|null}>
      */
     private function inbox(array $features, Carbon $lateBefore): Collection
     {
@@ -80,13 +80,13 @@ class DashboardController extends Controller
         if ($features['orders']) {
             $items = $items->concat(Order::where('status', 'pending')->latest()->take(15)->get()
                 ->map(fn (Order $order): array => [
-                    'kind' => 'Demande',
+                    'kind' => __('admin.dashboard.kind_order'),
                     'icon' => '🧾',
                     'title' => $order->customer_name.' · '.$order->label('need'),
                     'subtitle' => trim($order->brand_model.' · '.$order->city.' · '.$order->customer_phone, ' ·'),
                     'at' => $order->created_at,
                     'url' => route('admin.orders.show', $order),
-                    'flag' => $order->emergency ? 'Urgence' : ($order->created_at < $lateBefore ? 'En retard' : null),
+                    'flag' => $order->emergency ? 'emergency' : ($order->created_at < $lateBefore ? 'late' : null),
                 ]));
         }
 
@@ -104,11 +104,11 @@ class DashboardController extends Controller
         }
 
         if ($features['recruitment']) {
-            $items = $items->concat(JobApplication::with('jobOffer:id,title')->whereNull('read_at')->latest()->take(15)->get()
+            $items = $items->concat(JobApplication::with('jobOffer:id,title,title_en')->whereNull('read_at')->latest()->take(15)->get()
                 ->map(fn (JobApplication $application): array => [
-                    'kind' => 'Candidature',
+                    'kind' => __('admin.dashboard.kind_application'),
                     'icon' => '📄',
-                    'title' => $application->name.' · '.$application->jobOffer?->title,
+                    'title' => $application->name.' · '.$application->jobOffer?->tr('title'),
                     'subtitle' => trim($application->email.' · '.$application->phone, ' ·'),
                     'at' => $application->created_at,
                     'url' => route('admin.applications.show', $application),

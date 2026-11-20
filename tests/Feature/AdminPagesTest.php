@@ -59,7 +59,7 @@ class AdminPagesTest extends TestCase
             ->assertOk()
             ->assertSee('CAMER AUTO KEY')
             ->assertSee('images/favicon-64.png')
-            ->assertSee('admin.css?v=5');
+            ->assertSee('admin.css?v=6');
     }
 
     public function test_confirmation_page_offers_pdf_download(): void
@@ -123,6 +123,39 @@ class AdminPagesTest extends TestCase
             ->assertOk()
             ->assertSee('Rien en attente')
             ->assertSee('Aucune offre en ligne');
+    }
+
+    public function test_admin_dashboard_and_forms_can_be_shown_in_english(): void
+    {
+        $admin = User::factory()->create(['is_admin' => true]);
+        $this->makeOrder();
+
+        $this->actingAs($admin)->withHeader('Accept-Language', 'en-US,en;q=0.9');
+
+        $this->get(route('admin.dashboard'))
+            ->assertOk()
+            ->assertSee('lang="en"', false)
+            ->assertSee('To handle now')
+            ->assertSee('Pending requests')
+            ->assertDontSee('À traiter maintenant');
+
+        $this->get(route('admin.job-offers.create'))
+            ->assertOk()
+            ->assertSee('Job title')
+            ->assertSee('Job title — English')
+            ->assertDontSee('Intitulé du poste');
+
+        $this->get(route('admin.orders.index'))->assertOk()->assertSee('Pending');
+    }
+
+    public function test_admin_language_switcher_is_shown(): void
+    {
+        $admin = User::factory()->create(['is_admin' => true]);
+
+        $this->actingAs($admin)->get(route('admin.dashboard'))
+            ->assertOk()
+            ->assertSee(route('locale.switch', 'en'), false)
+            ->assertSee('À traiter maintenant');
     }
 
     private function makeOrder(): Order

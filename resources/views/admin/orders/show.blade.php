@@ -1,14 +1,14 @@
 @extends('layouts.admin')
-@section('title', 'Demande '.$order->reference)
+@section('title', __('admin.orders.title_of', ['reference' => $order->reference]))
 
 @section('content')
 <div class="page-head">
     <div>
-        <a href="{{ route('admin.orders.index') }}" class="muted">← Demandes</a>
-        <h1 style="margin-top:6px">{{ $order->reference }} @if ($order->emergency)<span class="status status-pending">⚡ Urgence</span>@endif</h1>
+        <a href="{{ route('admin.orders.index') }}" class="muted">{{ __('admin.orders.back') }}</a>
+        <h1 style="margin-top:6px">{{ $order->reference }} @if ($order->emergency)<span class="status status-pending">{{ __('admin.orders.emergency') }}</span>@endif</h1>
     </div>
     <div class="actions">
-        <a href="{{ route('admin.orders.pdf', $order) }}" class="btn btn-dark">Télécharger le PDF</a>
+        <a href="{{ route('admin.orders.pdf', $order) }}" class="btn btn-dark">{{ __('admin.orders.download') }}</a>
         <span class="status status-{{ $order->status }}" style="font-size:.9rem">{{ $order->statusLabel() }}</span>
     </div>
 </div>
@@ -16,28 +16,28 @@
 <div class="grid-2">
     <div style="display:grid;gap:18px">
         <div class="card">
-            <div class="card-title">Prestation demandée</div>
+            <div class="card-title">{{ __('admin.orders.service') }}</div>
             <dl class="dl">
-                <dt>Véhicule</dt><dd>{{ $order->label('vehicle_type') }}</dd>
-                <dt>Besoin</dt><dd>{{ $order->label('need') }}</dd>
-                <dt>Type de clé</dt><dd>{{ $order->label('key_type') }}</dd>
-                <dt>Clé souhaitée</dt><dd>{{ $order->label('desired_key') }}</dd>
-                <dt>Quantité</dt><dd>{{ $order->quantity }}</dd>
-                <dt>Garantie 1 an</dt><dd>{{ $order->warranty_extension ? 'Oui' : 'Non' }}</dd>
-                <dt>Marque / modèle</dt><dd>{{ $order->brand_model }} ({{ $order->year }})</dd>
-                <dt>Plaque</dt><dd>{{ $order->plate }}</dd>
+                <dt>{{ __('admin.orders.vehicle') }}</dt><dd>{{ $order->label('vehicle_type') }}</dd>
+                <dt>{{ __('admin.orders.need') }}</dt><dd>{{ $order->label('need') }}</dd>
+                <dt>{{ __('admin.orders.key_type') }}</dt><dd>{{ $order->label('key_type') }}</dd>
+                <dt>{{ __('admin.orders.desired_key') }}</dt><dd>{{ $order->label('desired_key') }}</dd>
+                <dt>{{ __('admin.orders.quantity') }}</dt><dd>{{ $order->quantity }}</dd>
+                <dt>{{ __('admin.orders.warranty') }}</dt><dd>{{ $order->warranty_extension ? 'Oui' : 'Non' }}</dd>
+                <dt>{{ __('admin.orders.brand_model') }}</dt><dd>{{ $order->brand_model }} ({{ $order->year }})</dd>
+                <dt>{{ __('admin.orders.plate') }}</dt><dd>{{ $order->plate }}</dd>
             </dl>
         </div>
         <div class="card">
-            <div class="card-title">Client & adresse</div>
+            <div class="card-title">{!! __('admin.orders.client_address') !!}</div>
             <dl class="dl">
-                <dt>Nom</dt><dd>{{ $order->customer_name }}</dd>
-                <dt>Téléphone</dt><dd><a href="tel:{{ $order->customer_phone }}">{{ $order->customer_phone }}</a></dd>
-                <dt>E-mail</dt><dd><a href="mailto:{{ $order->customer_email }}">{{ $order->customer_email }}</a></dd>
-                <dt>Adresse</dt><dd>{{ $order->address }}, {{ $order->district }}, {{ $order->city }}</dd>
-                <dt>Précisions</dt><dd>{{ $order->notes ?: '—' }}</dd>
-                <dt>Créée le</dt><dd>{{ $order->created_at->format('d/m/Y à H:i') }}</dd>
-                @if ($order->completed_at)<dt>Terminée le</dt><dd>{{ $order->completed_at->format('d/m/Y à H:i') }}</dd>@endif
+                <dt>{{ __('admin.orders.name') }}</dt><dd>{{ $order->customer_name }}</dd>
+                <dt>{{ __('admin.orders.phone') }}</dt><dd><a href="tel:{{ $order->customer_phone }}">{{ $order->customer_phone }}</a></dd>
+                <dt>{{ __('admin.orders.email') }}</dt><dd><a href="mailto:{{ $order->customer_email }}">{{ $order->customer_email }}</a></dd>
+                <dt>{{ __('admin.orders.address') }}</dt><dd>{{ $order->address }}, {{ $order->district }}, {{ $order->city }}</dd>
+                <dt>{{ __('admin.orders.notes') }}</dt><dd>{{ $order->notes ?: '—' }}</dd>
+                <dt>{{ __('admin.orders.created') }}</dt><dd>{{ $order->created_at->format(__('admin.layout.datetime_format')) }}</dd>
+                @if ($order->completed_at)<dt>{{ __('admin.orders.completed') }}</dt><dd>{{ $order->completed_at->format(__('admin.layout.datetime_format')) }}</dd>@endif
             </dl>
         </div>
     </div>
@@ -45,34 +45,34 @@
     <div style="display:grid;gap:18px;align-content:start">
         <form method="POST" action="{{ route('admin.orders.update', $order) }}" class="card form">
             @csrf @method('PUT')
-            <div class="card-title" style="margin:0">Traitement</div>
+            <div class="card-title" style="margin:0">{{ __('admin.orders.processing') }}</div>
             <div class="field">
-                <label for="status">Statut</label>
+                <label for="status">{{ __('admin.orders.status') }}</label>
                 <select id="status" name="status">
-                    @foreach (\App\Models\Order::STATUSES as $key => $label)
+                    @foreach (__('common.orders.statuses') as $key => $label)
                         <option value="{{ $key }}" @selected($order->status === $key)>{{ $label }}</option>
                     @endforeach
                 </select>
             </div>
             <div class="field">
-                <label for="technician_id">Technicien</label>
+                <label for="technician_id">{{ __('admin.orders.technician') }}</label>
                 <select id="technician_id" name="technician_id">
-                    <option value="">— Non attribué —</option>
+                    <option value="">{{ __('admin.orders.unassigned') }}</option>
                     @foreach ($technicians as $tech)
                         <option value="{{ $tech->id }}" @selected($order->technician_id === $tech->id)>{{ $tech->name }} ({{ $tech->zone }})</option>
                     @endforeach
                 </select>
             </div>
             <div class="field">
-                <label for="estimated_price">Prix (FCFA)</label>
+                <label for="estimated_price">{{ __('admin.orders.price_fcfa') }}</label>
                 <input id="estimated_price" type="number" min="0" name="estimated_price" value="{{ old('estimated_price', $order->estimated_price) }}">
                 @error('estimated_price')<div class="err">{{ $message }}</div>@enderror
             </div>
-            <button class="btn btn-primary" style="justify-content:center">Enregistrer</button>
+            <button class="btn btn-primary" style="justify-content:center">{{ __('admin.crud.save') }}</button>
         </form>
-        <form method="POST" action="{{ route('admin.orders.destroy', $order) }}" onsubmit="return confirm('Supprimer définitivement cette demande ?')">
+        <form method="POST" action="{{ route('admin.orders.destroy', $order) }}" onsubmit="return confirm(__('admin.orders.delete_confirm'))">
             @csrf @method('DELETE')
-            <button class="btn btn-danger" style="width:100%;justify-content:center">Supprimer la demande</button>
+            <button class="btn btn-danger" style="width:100%;justify-content:center">{{ __('admin.orders.delete') }}</button>
         </form>
     </div>
 </div>
