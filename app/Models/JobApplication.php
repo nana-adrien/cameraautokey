@@ -34,7 +34,7 @@ class JobApplication extends Model
 
     public function statusLabel(): string
     {
-        $key = 'orders.application_statuses.'.$this->status;
+        $key = 'common.orders.application_statuses.'.$this->status;
 
         return __($key) !== $key ? __($key) : (string) $this->status;
     }

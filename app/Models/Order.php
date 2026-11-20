@@ -53,9 +53,9 @@ class Order extends Model
 
     public function statusLabel(): string
     {
-        $key = 'orders.statuses.'.$this->status;
+        $key = 'common.orders.statuses.'.$this->status;
 
-        return __($key) !== $key ? __($key) : ($this->status ?? __('orders.statuses.pending'));
+        return __($key) !== $key ? __($key) : ($this->status ?? __('common.orders.statuses.pending'));
     }
 
     public function label(string $field): string

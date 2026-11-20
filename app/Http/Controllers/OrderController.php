@@ -52,6 +52,7 @@ class OrderController extends Controller
 
         // Le prix est toujours recalculé côté serveur : on ne fait pas confiance au navigateur.
         $data['estimated_price'] = $calculator->estimate($data);
+        $data['locale'] = app()->getLocale();
 
         $order = Order::create($data);
 

@@ -122,6 +122,7 @@ return [
         'technician' => 'Technician',
         'assigned_pending' => 'Being assigned',
         'created' => 'Created on',
+        'date_format' => 'F j, Y \\a\\t g:i a',
     ],
 
     'confirmation' => [
@@ -149,6 +150,23 @@ return [
     ],
 
     'locked' => [
+        'features' => [
+            'tracking' => 'Online request tracking',
+            'pdf' => 'PDF summaries',
+            'analytics' => 'Audience statistics',
+            'telegram' => 'Telegram notifications',
+            'technicians' => 'Technician management',
+            'testimonials' => 'Customer review management',
+            'faqs' => 'FAQ management',
+            'recruitment' => 'Careers area',
+            'brands' => 'Brand pages',
+            'garage_services' => 'Garage service pages',
+            'info_pages' => 'Information pages',
+            'orders_admin' => 'Request management',
+            'messages_admin' => 'Received messages',
+            'catalog_admin' => 'Service and brand management',
+            'settings_admin' => 'Site settings',
+        ],
         'title' => 'Under <em>development</em>',
         'subtitle' => 'This feature will be available when the site is delivered.',
         'text' => 'This feature is under development and will be enabled when the site is delivered.',
@@ -199,6 +217,7 @@ return [
         'until' => 'Until :date',
         'see_offer' => 'View the offer and apply →',
         'missions' => 'Responsibilities',
+        'the_job' => 'The job',
         'profile' => 'Profile sought',
         'apply_until' => 'Applications until :date',
         'apply_title' => 'Apply for this offer',

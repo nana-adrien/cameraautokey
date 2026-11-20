@@ -41,6 +41,8 @@ class Brand extends Model
 
     public function categoryLabel(): string
     {
-        return self::CATEGORIES[$this->category] ?? $this->category;
+        $key = 'services.brands.category_'.$this->category;
+
+        return __($key) !== $key ? __($key) : (self::CATEGORIES[$this->category] ?? (string) $this->category);
     }
 }

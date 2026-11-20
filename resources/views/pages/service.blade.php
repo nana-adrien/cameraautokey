@@ -1,8 +1,8 @@
 @extends('layouts.site')
-@section('title', $service->tr('title').' à Douala')
-@section('description', \Illuminate\Support\Str::limit($service->tr('excerpt').' Boutique à Akwa, prix en FCFA annoncés avant intervention.', 152))
+@section('title', $service->tr('title').' '.__('services.show.suffix'))
+@section('description', \Illuminate\Support\Str::limit($service->tr('excerpt').' '.__('services.show.description_suffix'), 152))
 @push('jsonld')
-<script type="application/ld+json">{!! \App\Support\Seo::json(\App\Support\Seo::service($service->tr('title').' à Douala', $service->tr('excerpt'), $service->price_from)) !!}</script>
+<script type="application/ld+json">{!! \App\Support\Seo::json(\App\Support\Seo::service($service->tr('title').' '.__('services.show.suffix'), $service->tr('excerpt'), $service->price_from)) !!}</script>
 @endpush
 
 
@@ -10,14 +10,14 @@
 @include('partials.page-hero', ['image' => 'photos/cles-toyota-tundra-blanc.webp', 
     'alert' => true,
     'title' => $service->tr('title'),
-    'titleHtml' => e($service->tr('title')).'<br>à <em>Douala</em>',
-    'subtitle' => e($service->tr('excerpt')).' <strong>Prix confirmé avant de commencer, paiement après essai.</strong>',
-    'badges' => ['🔑 Clé neuve sans l’ancienne', '📍 Boutique à Akwa', '📱 Orange Money / MTN MoMo', '🛡️ Garantie 1 mois'],
+    'titleHtml' => e($service->tr('title')).'<br>'.__('services.show.suffix_html'),
+    'subtitle' => e($service->tr('excerpt')).' <strong>'.e(__('services.show.hero_subtitle')).'</strong>',
+    'badges' => [__('services.show.badges.0'), __('services.show.badges.1'), __('services.show.badges.2'), __('services.show.badges.3')],
     'crumb' => $service->tr('title'),
-    'breadcrumbItems' => [['Services', route('services.index')], [$service->tr('title'), null]],
+    'breadcrumbItems' => [[__('common.nav.services'), route('services.index')], [$service->tr('title'), null]],
 ])
 @include('partials.service-body', [
-    'lead' => '<strong>'.e($service->tr('title')).'</strong> — '.nl2br(e(\Illuminate\Support\Str::before($service->tr('content'), "\n\n"))).' À partir de <strong>'.\App\Support\Money::fcfa($service->price_from).'</strong> selon le modèle, tarif confirmé avant intervention.',
+    'lead' => '<strong>'.e($service->tr('title')).'</strong> — '.nl2br(e(\Illuminate\Support\Str::before($service->tr('content'), "\n\n"))).' '.__('services.show.lead_price', ['price' => '<strong>'.\App\Support\Money::fcfa($service->price_from).'</strong>']),
     'subject' => mb_strtolower($service->tr('title')),
     'priceFrom' => $service->price_from,
     'links' => $others->mapWithKeys(fn ($o) => [route('services.show', $o) => $o->tr('title')])->all(),

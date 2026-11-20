@@ -1,6 +1,6 @@
 @extends('layouts.site')
-@section('title', 'Clé '.$brand->name.' à Douala : copie, codage, remplacement')
-@section('description', \Illuminate\Support\Str::limit('Clé '.$brand->name.' perdue, cassée ou à dupliquer à Douala ? '.$brand->tr('description').' Prix en FCFA, boutique à Akwa.', 152))
+@section('title', __('services.brand.title', ['brand' => $brand->name]))
+@section('description', \Illuminate\Support\Str::limit(__('services.brand.description_prefix', ['brand' => $brand->name]).$brand->tr('description').__('services.brand.description_suffix'), 152))
 @push('jsonld')
 <script type="application/ld+json">{!! \App\Support\Seo::json(\App\Support\Seo::brandService($brand)) !!}</script>
 @endpush
@@ -10,18 +10,18 @@
 @include('partials.page-hero', ['image' => 'photos/cles-toyota-interieur.webp', 
     'alert' => true,
     'logo' => $brand->logoUrl(),
-    'title' => 'Reproduction clé '.$brand->name,
-    'titleHtml' => 'Votre clé <em>'.e($brand->name).'</em><br>refaite à Douala',
-    'subtitle' => e($brand->tr('description')).' <strong>Copie, remplacement, télécommande ou clé mains libres.</strong>',
-    'badges' => ['🔑 Copie de clé '.$brand->name, '💻 Codage sur place', '📍 Boutique à Akwa'],
-    'crumb' => 'Marques › '.$brand->name,
-    'breadcrumbItems' => [['Marques', route('brands.index')], ['Clé '.$brand->name, null]],
+    'title' => __('services.brand.hero_title', ['brand' => $brand->name]),
+    'titleHtml' => __('services.brand.hero_html', ['brand' => e($brand->name)]),
+    'subtitle' => e($brand->tr('description')).' <strong>'.e(__('services.brand.hero_subtitle_suffix')).'</strong>',
+    'badges' => [__('services.brand.badges.0', ['brand' => $brand->name]), __('services.brand.badges.1'), __('services.brand.badges.2')],
+    'crumb' => __('services.brand.crumb', ['brand' => $brand->name]),
+    'breadcrumbItems' => [[__('common.footer.brands_title'), route('brands.index')], [__('services.brand.breadcrumb', ['brand' => $brand->name]), null]],
 ])
 @include('partials.service-body', [
-    'lead' => 'Votre <strong>clé '.e($brand->name).'</strong> perdue, cassée ou à dupliquer ? Nos techniciens connaissent les systèmes antidémarrage '.e($brand->name).' ('.e(mb_strtolower($brand->categoryLabel())).') et fabriquent votre nouvelle clé directement à côté du véhicule.',
-    'subject' => 'clé '.$brand->name,
+    'lead' => __('services.brand.lead', ['brand' => e($brand->name), 'category' => e(mb_strtolower($brand->categoryLabel()))]),
+    'subject' => __('services.brand.subject', ['brand' => $brand->name]),
     'priceFrom' => 30000,
     'links' => $services->mapWithKeys(fn ($s) => [route('services.show', $s) => $s->tr('title')])->all(),
-    'linksTitle' => 'Prestations '.$brand->name,
+    'linksTitle' => __('services.brand.links_title', ['brand' => $brand->name]),
 ])
 @endsection

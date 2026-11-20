@@ -122,6 +122,7 @@ return [
         'technician' => 'Technicien',
         'assigned_pending' => 'En cours d’attribution',
         'created' => 'Créée le',
+        'date_format' => 'd F Y à H\\hi',
     ],
 
     'confirmation' => [
@@ -199,6 +200,7 @@ return [
         'until' => 'Jusqu’au :date',
         'see_offer' => 'Voir l’offre et postuler →',
         'missions' => 'Missions',
+        'the_job' => 'Le poste',
         'profile' => 'Profil recherché',
         'apply_until' => 'Candidatures jusqu’au :date',
         'apply_title' => 'Postuler à cette offre',

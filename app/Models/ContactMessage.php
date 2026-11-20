@@ -23,7 +23,7 @@ class ContactMessage extends Model
 
     public function typeLabel(): string
     {
-        $key = 'orders.message_types.'.$this->type;
+        $key = 'common.orders.message_types.'.$this->type;
 
         return __($key) !== $key ? __($key) : (string) $this->type;
     }

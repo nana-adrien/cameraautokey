@@ -164,8 +164,8 @@ class Seo
             '@type' => 'FAQPage',
             'mainEntity' => $faqs->map(fn ($faq) => [
                 '@type' => 'Question',
-                'name' => $faq->question,
-                'acceptedAnswer' => ['@type' => 'Answer', 'text' => $faq->answer],
+                'name' => method_exists($faq, 'tr') ? $faq->tr('question') : $faq->question,
+                'acceptedAnswer' => ['@type' => 'Answer', 'text' => method_exists($faq, 'tr') ? $faq->tr('answer') : $faq->answer],
             ])->all(),
         ];
     }

@@ -35,10 +35,10 @@
         </div>
     </div>
     @if ($svUrl)
-        <div class="location-switch" role="group" aria-label="Type de vue">
-            <button type="button" class="active" aria-pressed="true" data-view-target="{{ $viewId }}" data-view="map"><i class="fas fa-map"></i> Carte</button>
-            <button type="button" aria-pressed="false" data-view-target="{{ $viewId }}" data-view="street"><i class="fas fa-street-view"></i> Street View</button>
-            @if (! empty($sv['test']))<span class="location-test" title="Vue provisoire à remplacer dans config/streetview.php">Vue de test</span>@endif
+        <div class="location-switch" role="group" aria-label="{{ __('common.location.view_type') }}">
+            <button type="button" class="active" aria-pressed="true" data-view-target="{{ $viewId }}" data-view="map"><i class="fas fa-map"></i> {{ __('common.location.map') }}</button>
+            <button type="button" aria-pressed="false" data-view-target="{{ $viewId }}" data-view="street"><i class="fas fa-street-view"></i> {{ __('common.location.street_view') }}</button>
+            @if (! empty($sv['test']))<span class="location-test" title="Vue provisoire à remplacer dans config/streetview.php">{{ __('common.location.test_view') }}</span>@endif
         </div>
     @endif
     @if ($hasCoords)
@@ -49,11 +49,11 @@
             @endif
         </div>
     @else
-        <div class="location-nomap"><i class="fas fa-map-marked-alt"></i> Plan bientôt disponible — appelez-nous pour être guidé.</div>
+        <div class="location-nomap"><i class="fas fa-map-marked-alt"></i> {{ __('common.location.no_map') }}</div>
     @endif
     <div class="location-actions">
-        @if ($directions)<a href="{{ $directions }}" class="btn-red" target="_blank" rel="noopener"><i class="fas fa-route"></i> Itinéraire</a>@endif
-        @if ($openUrl)<a href="{{ $openUrl }}" class="btn-outline" target="_blank" rel="noopener"><i class="fab fa-google"></i> Google Maps</a>@endif
+        @if ($directions)<a href="{{ $directions }}" class="btn-red" target="_blank" rel="noopener"><i class="fas fa-route"></i> {{ __('common.location.directions') }}</a>@endif
+        @if ($openUrl)<a href="{{ $openUrl }}" class="btn-outline" target="_blank" rel="noopener"><i class="fab fa-google"></i> {{ __('common.location.google_maps') }}</a>@endif
         @if ($phoneHref)<a href="tel:{{ $phoneHref }}" class="btn-outline"><i class="fas fa-phone-alt"></i> {{ $phone }}</a>@endif
     </div>
 </div>

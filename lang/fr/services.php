@@ -2,7 +2,7 @@
 
 return [
     'index' => [
-        'title' => 'Services clés auto à Douala : copie, codage, ouverture',
+        'seo_title' => 'Services clés auto à Douala : copie, codage, ouverture',
         'description' => 'Remplacement de clés perdues, copie, codage antidémarrage, ouverture sans clé, réparation de télécommande et diagnostic : tous nos services de clés automobiles à Douala.',
         'hero_title' => 'Nos <em>services</em>',
         'title' => 'Nos services',
@@ -11,6 +11,7 @@ return [
 
     'show' => [
         'suffix' => 'à Douala',
+        'suffix_html' => 'à <em>Douala</em>',
         'description_suffix' => 'Boutique à Akwa, prix en FCFA annoncés avant intervention.',
         'hero_subtitle' => 'Prix confirmé avant de commencer, paiement après essai.',
         'badges' => ['🔑 Clé neuve sans l’ancienne', '📍 Boutique à Akwa', '📱 Orange Money / MTN MoMo', '🛡️ Garantie 1 mois'],

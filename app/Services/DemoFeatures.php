@@ -2,6 +2,8 @@
 
 namespace App\Services;
 
+use Illuminate\Support\Facades\Lang;
+
 class DemoFeatures
 {
     /**
@@ -17,6 +19,9 @@ class DemoFeatures
      */
     public static function label(string $feature): string
     {
-        return config("demo.features.$feature", $feature);
+        $key = "pages.locked.features.$feature";
+
+        // Libellé traduit si la langue le prévoit, sinon le libellé français de config/demo.php.
+        return Lang::hasForLocale($key) ? __($key) : config("demo.features.$feature", $feature);
     }
 }

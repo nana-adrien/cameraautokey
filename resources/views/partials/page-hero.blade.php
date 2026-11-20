@@ -4,7 +4,7 @@
 {{-- Bandeau de page : $title (HTML autorisé via $titleHtml), $subtitle, $cta (bool), $badges (array) --}}
 @php $tel = preg_replace('/\s+/', '', $settings['phone']); @endphp
 @if ($alert ?? false)
-    <div class="alert-bar">🔑 Bloqué sans clé ? Appelez le <a href="tel:{{ $tel }}">{{ $settings['phone'] }}</a> ou <a href="{{ route('home') }}#commande">décrivez votre clé en ligne</a> — boutique à Akwa, face à l’ex-direction BOCOM</div>
+    <div class="alert-bar">🔑 {!! __('common.alerts.stuck', ['phone' => '<a href="tel:'.e($tel).'">'.e($settings['phone']).'</a>', 'link' => '<a href="'.route('home').'#commande">'.e(__('common.alerts.describe_online')).'</a>']) !!}</div>
 @endif
 @php $heroImg = asset('images/'.($image ?? 'photos/atelier-cour.webp')); @endphp
 <section class="svc-hero">
@@ -17,7 +17,7 @@
         <h1>{!! $titleHtml ?? e($title) !!}</h1>
         @isset($subtitle)<p>{!! $subtitle !!}</p>@endisset
         @if ($cta ?? true)
-            <a href="{{ route('home') }}#commande" class="btn-red">Décrire ma clé</a>
+            <a href="{{ route('home') }}#commande" class="btn-red">{{ __('common.alerts.describe_key') }}</a>
         @endif
         @if (! empty($badges))
             <div class="hero-badges">
@@ -29,10 +29,10 @@
 </section>
 @if ($trust ?? true)
     <div class="trust-strip">
-        <span><i class="fas fa-map-marker-alt"></i> Boutique à Akwa, Douala</span>
-        <span><i class="fas fa-key"></i> Clé neuve même sans l’ancienne</span>
-        <span><i class="fas fa-ban"></i> Clés perdues effaçables</span>
-        <span><i class="fas fa-mobile-alt"></i> Mobile Money accepté</span>
+        <span><i class="fas fa-map-marker-alt"></i> {{ __('common.trust.shop') }}</span>
+        <span><i class="fas fa-key"></i> {{ __('common.trust.new_key') }}</span>
+        <span><i class="fas fa-ban"></i> {{ __('common.trust.erase_lost') }}</span>
+        <span><i class="fas fa-mobile-alt"></i> {{ __('common.trust.mobile_money') }}</span>
     </div>
 @endif
 <div class="breadcrumb"><a href="{{ ($breadcrumbRoot ?? null) ? $breadcrumbRoot[1] : route('home') }}">{{ ($breadcrumbRoot ?? null) ? $breadcrumbRoot[0] : 'Accueil' }}</a> › <b>{{ $crumb ?? strip_tags($title ?? '') }}</b></div>

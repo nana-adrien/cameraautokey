@@ -144,11 +144,11 @@
     <div class="container">
         <div class="ft-brands">
             <a href="{{ route('home') }}" class="ft-brand">
-                <img src="{{ asset('images/logo-camer-auto-key-160.png') }}" alt="Logo {{ $settings['company_name'] }}" width="64" height="64" loading="lazy">
+                <img src="{{ asset('images/logo-camer-auto-key-160.png') }}" alt="{{ __('common.brand.logo_alt', ['name' => $settings['company_name']]) }}" width="64" height="64" loading="lazy">
                 <span><b>{{ $settings['company_name'] }}</b>{{ __('common.footer.tagline_shop') }} · {{ $settings['phone'] }}</span>
             </a>
             <a href="{{ route('garage') }}" class="ft-brand">
-                <img src="{{ asset('images/logo-3k-auto-services.webp') }}" alt="Logo {{ $settings['garage_name'] }}" width="64" height="64" loading="lazy">
+                <img src="{{ asset('images/logo-3k-auto-services.webp') }}" alt="{{ __('common.brand.logo_alt', ['name' => $settings['garage_name']]) }}" width="64" height="64" loading="lazy">
                 <span><b>{{ $settings['garage_name'] }}</b>{{ __('common.footer.tagline_garage') }} · {{ $settings['garage_phone'] }}</span>
             </a>
         </div>

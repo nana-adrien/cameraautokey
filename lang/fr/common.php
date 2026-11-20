@@ -41,6 +41,7 @@ return [
         'garage_tagline' => 'Garage · Mécanique · Diagnostic',
         'shop_home' => ':name — accueil',
         'garage_home' => ':name — garage',
+        'logo_alt' => 'Logo :name',
     ],
 
     'footer' => [

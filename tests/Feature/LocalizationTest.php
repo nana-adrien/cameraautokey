@@ -2,7 +2,9 @@
 
 namespace Tests\Feature;
 
+use App\Models\Brand;
 use App\Models\Faq;
+use App\Models\JobOffer;
 use App\Models\Service;
 use App\Models\Setting;
 use App\Models\User;
@@ -87,5 +89,37 @@ class LocalizationTest extends TestCase
 
         app()->setLocale('en');
         $this->assertSame('Lost your car key?', Setting::translated('hero_title'));
+    }
+
+    public function test_every_public_page_renders_in_english(): void
+    {
+        $service = Service::create([
+            'title' => 'Codage de clé', 'slug' => 'programmation-cle-automobile', 'icon' => '💻',
+            'excerpt' => 'Résumé', 'content' => 'Contenu', 'price_from' => 40000, 'position' => 0,
+        ]);
+        $brand = Brand::create(['name' => 'Toyota', 'slug' => 'toyota', 'category' => 'auto']);
+        $offer = JobOffer::factory()->create(['title_en' => 'Key technician']);
+
+        $pages = [
+            route('home'), route('services.index'), route('services.show', $service), route('brands.index'),
+            route('brands.show', $brand), route('garage'), route('garage.service', 'freinage'), route('about'),
+            route('professionals'), route('become-technician'), route('careers.index'), route('careers.show', $offer),
+            route('faq'), route('contact'), route('orders.track'), route('terms'), route('legal'),
+        ];
+
+        $this->withHeader('Accept-Language', 'en-US,en;q=0.9');
+
+        foreach ($pages as $url) {
+            $this->get($url)->assertOk()->assertSee('lang="en-CM"', false);
+        }
+
+        $this->get(route('careers.show', $offer))->assertSee('Key technician');
+    }
+
+    public function test_validation_errors_are_in_french_on_the_french_site(): void
+    {
+        $this->from(route('contact'))
+            ->post(route('contact.send'), ['type' => 'contact'])
+            ->assertSessionHasErrors(['name' => 'Le champ nom est obligatoire.']);
     }
 }

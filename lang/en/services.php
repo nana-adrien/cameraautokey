@@ -2,7 +2,7 @@
 
 return [
     'index' => [
-        'title' => 'Car key services in Douala: copying, programming, opening',
+        'seo_title' => 'Car key services in Douala: copying, programming, opening',
         'description' => 'Replacement of lost keys, copying, immobiliser programming, keyless opening, remote repair and diagnostics: all our car key services in Douala.',
         'hero_title' => 'Our <em>services</em>',
         'title' => 'Our services',
@@ -11,6 +11,7 @@ return [
 
     'show' => [
         'suffix' => 'in Douala',
+        'suffix_html' => 'in <em>Douala</em>',
         'description_suffix' => 'Shop in Akwa, prices in FCFA quoted before the work starts.',
         'hero_subtitle' => 'Price confirmed before we start, payment after testing.',
         'badges' => ['🔑 New key without the old one', '📍 Shop in Akwa', '📱 Orange Money / MTN MoMo', '🛡️ 1-month warranty'],

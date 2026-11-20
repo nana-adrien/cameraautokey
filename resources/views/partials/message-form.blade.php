@@ -6,11 +6,11 @@
     @csrf
     <input type="hidden" name="type" value="{{ $type }}">
     <div class="inp-row two">
-        <div class="inp-wrap"><label class="inp-label" for="name">Nom complet <span class="req">*</span></label><input class="dkp-input" id="name" name="name" value="{{ old('name') }}" required autocomplete="name">@error('name')<span class="inp-err">{{ $message }}</span>@enderror</div>
-        <div class="inp-wrap"><label class="inp-label" for="email">E-mail <span class="req">*</span></label><input class="dkp-input" id="email" type="email" name="email" value="{{ old('email') }}" required autocomplete="email">@error('email')<span class="inp-err">{{ $message }}</span>@enderror</div>
-        <div class="inp-wrap"><label class="inp-label" for="phone">Téléphone</label><input class="dkp-input" id="phone" type="tel" name="phone" value="{{ old('phone') }}" autocomplete="tel"></div>
+        <div class="inp-wrap"><label class="inp-label" for="name">{{ __('pages.careers.name') }} <span class="req">*</span></label><input class="dkp-input" id="name" name="name" value="{{ old('name') }}" required autocomplete="name">@error('name')<span class="inp-err">{{ $message }}</span>@enderror</div>
+        <div class="inp-wrap"><label class="inp-label" for="email">{{ __('pages.contact.email') }} <span class="req">*</span></label><input class="dkp-input" id="email" type="email" name="email" value="{{ old('email') }}" required autocomplete="email">@error('email')<span class="inp-err">{{ $message }}</span>@enderror</div>
+        <div class="inp-wrap"><label class="inp-label" for="phone">{{ __('pages.contact.phone') }}</label><input class="dkp-input" id="phone" type="tel" name="phone" value="{{ old('phone') }}" autocomplete="tel"></div>
         @if (in_array($type, ['contact', 'garage']))
-            <div class="inp-wrap"><label class="inp-label" for="subject">Sujet</label><input class="dkp-input" id="subject" name="subject" value="{{ old('subject') }}"></div>
+            <div class="inp-wrap"><label class="inp-label" for="subject">{{ __('common.form.subject') }}</label><input class="dkp-input" id="subject" name="subject" value="{{ old('subject') }}"></div>
         @else
             <div class="inp-wrap"><label class="inp-label" for="company">{{ $type === 'intervenant' ? 'Société / statut' : 'Entreprise' }}</label><input class="dkp-input" id="company" name="company" value="{{ old('company') }}" autocomplete="organization"></div>
         @endif

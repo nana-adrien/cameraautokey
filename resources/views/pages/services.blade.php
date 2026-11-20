@@ -1,9 +1,9 @@
 @extends('layouts.site')
-@section('title', 'Services clés auto à Douala : copie, codage, ouverture')
-@section('description', 'Remplacement de clés perdues, copie, codage antidémarrage, ouverture sans clé, réparation de télécommande et diagnostic : tous nos services de clés automobiles à Douala.')
+@section('title', __('services.index.seo_title'))
+@section('description', __('services.index.description'))
 
 @section('content')
-@include('partials.page-hero', ['image' => 'photos/mecanicien-capot-toyota.webp', 'titleHtml' => 'Nos <em>services</em>', 'title' => 'Nos services', 'subtitle' => 'Copie, codage, ouverture et réparation de clés pour voitures, camions et deux-roues, en boutique ou chez vous.'])
+@include('partials.page-hero', ['image' => 'photos/mecanicien-capot-toyota.webp', 'titleHtml' => __('services.index.hero_title'), 'title' => __('services.index.title'), 'subtitle' => __('services.index.subtitle')])
 <div class="content-wrap">
     <div class="card-grid">
         @foreach ($services as $service)
@@ -11,7 +11,7 @@
                 <span class="ic">{{ $service->icon }}</span>
                 <b>{{ $service->tr('title') }}</b>
                 <p>{{ $service->tr('excerpt') }}</p>
-                <span>Découvrir →</span>
+                <span>{{ __('common.common.discover') }}</span>
             </a>
         @endforeach
     </div>

@@ -476,7 +476,7 @@
 <section class="garage-auto" id="garage-auto" data-brand-switch="garage" aria-labelledby="garage-auto-title">
     <div class="container">
         <div class="garage-auto-head">
-            <img src="{{ asset('images/logo-3k-auto-services.webp') }}" alt="Logo {{ $settings['garage_name'] }}" width="96" height="90" loading="lazy">
+            <img src="{{ asset('images/logo-3k-auto-services.webp') }}" alt="{{ __('common.brand.logo_alt', ['name' => $settings['garage_name']]) }}" width="96" height="90" loading="lazy">
             <div>
                 <span class="garage-auto-eyebrow"><i class="fas fa-tools"></i> {{ __('home.garage.eyebrow') }}</span>
                 <h2 id="garage-auto-title">{{ $settings['garage_name'] }}</h2>
