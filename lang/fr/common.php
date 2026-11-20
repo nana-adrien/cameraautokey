@@ -78,6 +78,7 @@ return [
         'rights' => 'Tous droits réservés',
         'whatsapp' => 'Écrivez-nous',
         'whatsapp_aria' => 'Écrivez-nous sur WhatsApp',
+        'social_aria' => ':company sur :network',
     ],
 
     'common' => [

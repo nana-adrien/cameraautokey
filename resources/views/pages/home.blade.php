@@ -17,24 +17,24 @@
         'card' => '<svg viewBox="0 0 64 64" fill="none"><g filter="url(#soft)"><rect x="4" y="15" width="56" height="34" rx="7" fill="url(#card)" stroke="#8fa0b7" stroke-width="1.3"/><path d="M4 23.5V22a7 7 0 0 1 7-7h42a7 7 0 0 1 7 7v1.5Z" fill="url(#plastic)"/><rect x="4" y="23.5" width="56" height="2.6" fill="url(#red)"/><rect x="8.5" y="29" width="18" height="12" rx="3" fill="#1a2f5e" stroke="#0b1322" stroke-opacity=".4"/><rect x="8.5" y="30.7" width="18" height="1.8" fill="#fff" fill-opacity=".14"/><path d="M11.8 35.5v-1.6a2.4 2.4 0 0 1 4.8 0v1.6M11 35.5h6.4v3.8H11z" stroke="#e8eef7" stroke-width="1.4" stroke-linejoin="round"/><path d="M20 35.5v-1.6a2.4 2.4 0 0 1 4.8 0v1.6M19.2 35.5h6.4v3.8h-6.4z" stroke="#e8eef7" stroke-width="1.4" stroke-linejoin="round"/><circle cx="52" cy="19.5" r="2.5" fill="#0b1322" stroke="url(#chrome)" stroke-width="1.7"/><rect x="31" y="30.5" width="21" height="3.2" rx="1.6" fill="#c7d2e0" opacity=".9"/><rect x="31" y="36" width="15" height="3.2" rx="1.6" fill="#d8e0ec" opacity=".85"/><path d="M8.5 43.5h47" stroke="#9aa8bd" stroke-opacity=".35" stroke-width=".9"/></g></svg>',
     ];
     $keyGallery = [
-        ['cles-toyota-tacoma.webp', 'Clés Toyota Tacoma'],
-        ['cles-acura-rdx.webp', 'Clés Acura RDX'],
-        ['cles-nissan-juke.webp', 'Clés Nissan Juke'],
-        ['cles-toyota-tundra-blanc.webp', 'Clés Toyota Tundra'],
-        ['cles-toyota-interieur.webp', 'Clés mains libres Toyota'],
-        ['cle-toyota-tundra.webp', 'Double de clé Toyota'],
-        ['atelier-camer-auto-key.webp', 'Clés RAM 1500'],
-        ['cle-lexus.webp', 'Nouvelle clé Lexus'],
+        ['cles-toyota-tacoma.webp', __('home.gallery.captions.key_tacoma')],
+        ['cles-acura-rdx.webp', __('home.gallery.captions.key_acura')],
+        ['cles-nissan-juke.webp', __('home.gallery.captions.key_juke')],
+        ['cles-toyota-tundra-blanc.webp', __('home.gallery.captions.key_tundra')],
+        ['cles-toyota-interieur.webp', __('home.gallery.captions.key_toyota')],
+        ['cle-toyota-tundra.webp', __('home.gallery.captions.key_spare')],
+        ['atelier-camer-auto-key.webp', __('home.gallery.captions.key_ram')],
+        ['cle-lexus.webp', __('home.gallery.captions.key_lexus')],
     ];
     $gallery = [
-        ['facade-camer-auto-key.webp', 'Notre boutique à Douala'],
-        ['equipe-camer-auto-key.webp', 'L’équipe CAMER AUTO KEY'],
-        ['taille-cle-condor.webp', 'Taille de clé sur machine'],
-        ['diagnostic-tablette.webp', 'Programmation par diagnostic'],
-        ['mecanicien-capot-toyota.webp', 'Diagnostic sous le capot'],
-        ['installation-camera-recul.webp', 'Installation caméra de recul 360°'],
-        ['f150-pont-elevateur.webp', 'Ford F-150 sur pont élévateur'],
-        ['atelier-cour.webp', 'Notre atelier'],
+        ['facade-camer-auto-key.webp', __('home.gallery.captions.workshop_facade')],
+        ['equipe-camer-auto-key.webp', __('home.gallery.captions.workshop_team')],
+        ['taille-cle-condor.webp', __('home.gallery.captions.workshop_cut')],
+        ['diagnostic-tablette.webp', __('home.gallery.captions.workshop_diag')],
+        ['mecanicien-capot-toyota.webp', __('home.gallery.captions.workshop_hood')],
+        ['installation-camera-recul.webp', __('home.gallery.captions.workshop_camera')],
+        ['f150-pont-elevateur.webp', __('home.gallery.captions.workshop_lift')],
+        ['atelier-cour.webp', __('home.gallery.captions.workshop_yard')],
     ];
     $vehicleImages = ['auto' => 'voiture.svg', 'pl' => 'camion.svg', 'moto' => 'moto.svg'];
 @endphp
@@ -93,20 +93,20 @@
     </div>
     <div class="hero-bg"></div>
     <div class="hero-content">
-        <h1>{{ $settings['hero_title'] }}<br>Une nouvelle clé en <span class="hl">30 minutes</span></h1>
-        <p><strong>Taille, codage et remplacement de clés</strong> pour voitures, camions et deux-roues — boutique à Douala, interventions à Yaoundé et dans tout le pays.<br>{{ $settings['hero_subtitle'] }}</p>
+        <h1>{{ $settings['hero_title'] }}<br>{!! __('home.hero.title_suffix') !!}</h1>
+        <p>{!! __('home.hero.intro') !!}<br>{{ $settings['hero_subtitle'] }}</p>
         <div class="hero-actions">
-            <a href="#form-area" class="hero-cta"><i class="fas fa-key"></i> Refaire ma clé</a>
+            <a href="#form-area" class="hero-cta"><i class="fas fa-key"></i> {{ __('home.hero.cta') }}</a>
             @if ($settings['whatsapp'])
-                <a href="https://wa.me/{{ $settings['whatsapp'] }}" class="hero-cta hero-cta-ghost" target="_blank" rel="noopener"><i class="fab fa-whatsapp"></i> Photo de ma clé sur WhatsApp</a>
+                <a href="https://wa.me/{{ $settings['whatsapp'] }}" class="hero-cta hero-cta-ghost" target="_blank" rel="noopener"><i class="fab fa-whatsapp"></i> {{ __('home.hero.whatsapp') }}</a>
             @endif
         </div>
         <div class="hero-badges">
-            <span class="hbadge"><i class="fas fa-key"></i> Clé refaite sans l’originale</span>
-            <span class="hbadge"><i class="fas fa-cut"></i> Taille &amp; programmation sur place</span>
-            <span class="hbadge"><i class="fas fa-car"></i> Plus de 100 marques</span>
-            <span class="hbadge"><i class="fas fa-shield-alt"></i> Garantie 1 mois</span>
-            <span class="hbadge"><i class="fas fa-mobile-alt"></i> Orange Money &amp; MTN MoMo</span>
+            <span class="hbadge"><i class="fas fa-key"></i> {{ __('home.hero.badges.0') }}</span>
+            <span class="hbadge"><i class="fas fa-cut"></i> {!! __('home.hero.badges.1') !!}</span>
+            <span class="hbadge"><i class="fas fa-car"></i> {{ __('home.hero.badges.2') }}</span>
+            <span class="hbadge"><i class="fas fa-shield-alt"></i> {{ __('home.hero.badges.3') }}</span>
+            <span class="hbadge"><i class="fas fa-mobile-alt"></i> {!! __('home.hero.badges.4') !!}</span>
         </div>
     </div>
 </section>
@@ -115,8 +115,8 @@
 <section class="keys-band" aria-labelledby="keys-band-title">
     <div class="container">
         <div class="keys-band-head">
-            <h2 id="keys-band-title">Quelle clé <em>avez-vous ?</em></h2>
-            <p>Touchez votre modèle pour préparer votre demande — même si vous n’avez plus la clé.</p>
+            <h2 id="keys-band-title">{!! __('home.keys.title') !!}</h2>
+            <p>{{ __('home.keys.subtitle') }}</p>
         </div>
         <div class="keys-band-grid">
             @foreach ($pricing['key_types'] as $key => $opt)
@@ -124,25 +124,25 @@
                     <span class="key-type-icon">{!! $keyIcons[$key] !!}</span>
                     <b>{{ $opt['label'] }}</b>
                     <small>{{ $opt['hint'] }}</small>
-                    <span class="key-type-price">Copie dès {{ \App\Support\Money::fcfa($pricing['needs']['double']['base'] + $opt['extra']) }}</span>
+                    <span class="key-type-price">{{ __('home.keys.copy_from', ['price' => \App\Support\Money::fcfa($pricing['needs']['double']['base'] + $opt['extra'])]) }}</span>
                 </a>
             @endforeach
             <a href="{{ route('services.show', 'reparation-telecommande-voiture') }}" class="key-type-card">
                 <span class="key-type-icon"><svg viewBox="0 0 64 64" fill="none"><g filter="url(#soft)"><g transform="translate(3.5 0) rotate(32 50 48)"><rect x="47.5" y="33" width="5" height="15" rx="1.8" fill="url(#metal)" stroke="#4a5a76" stroke-opacity=".55" stroke-width="1.2"/><rect x="45" y="46" width="10" height="11" rx="3.2" fill="url(#red)" stroke="#7d0f15" stroke-opacity=".6" stroke-width="1.2"/><path d="M48 49.5h4" stroke="#fff" stroke-opacity=".5" stroke-width="1.2" stroke-linecap="round"/></g><rect x="14.5" y="5" width="34" height="41" rx="10" fill="url(#plastic)" stroke="#0b1322" stroke-opacity=".6" stroke-width="1.4"/><rect x="18" y="8.5" width="27" height="34" rx="7" fill="none" stroke="#fff" stroke-opacity=".12" stroke-width="1.4"/><circle cx="32" cy="10.5" r="2.6" fill="#0b1322" stroke="url(#chrome)" stroke-width="1.8"/><circle cx="23" cy="13" r="1.4" fill="#e2493f"/><rect x="21" y="18" width="17" height="6.6" rx="3.3" fill="#0b1526" stroke="#fff" stroke-opacity=".14"/><rect x="21" y="26.5" width="17" height="6.6" rx="3.3" fill="#0b1526" stroke="#fff" stroke-opacity=".14"/><path d="M45.5 8l-5.5 9 4.5 6.5-6 8 3 10" stroke="#e2493f" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M46.3 8.4l-5.5 9 4.5 6.5-6 8 3 10" stroke="#fff" stroke-opacity=".22" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/></g></svg></span>
-                <b>Réparation de coque</b>
-                <small>Coque cassée, boutons usés, pile</small>
-                <span class="key-type-price">Dès {{ \App\Support\Money::fcfa(15000) }}</span>
+                <b>{{ __('home.keys.repair_title') }}</b>
+                <small>{{ __('home.keys.repair_hint') }}</small>
+                <span class="key-type-price">{{ __('home.keys.repair_from', ['price' => \App\Support\Money::fcfa(15000)]) }}</span>
             </a>
         </div>
     </div>
 </section>
 
 {{-- ─── BARRE D'ÉTAPES ─── --}}
-<nav class="step-bar" id="commande" aria-label="Étapes de la demande">
-    <div class="step-tab active" data-tab="1"><span class="sn">1</span><span class="sl">Votre clé</span></div>
-    <div class="step-tab step-future" data-tab="2"><span class="sn">2</span><span class="sl">Adresse</span></div>
-    <div class="step-tab step-future" data-tab="3"><span class="sn">3</span><span class="sl">Vérification</span></div>
-    <div class="step-tab step-future" data-tab="4"><span class="sn">4</span><span class="sl">Envoyé</span></div>
+<nav class="step-bar" id="commande" aria-label="{{ __('home.steps.aria') }}">
+    <div class="step-tab active" data-tab="1"><span class="sn">1</span><span class="sl">{{ __('home.steps.key') }}</span></div>
+    <div class="step-tab step-future" data-tab="2"><span class="sn">2</span><span class="sl">{{ __('home.steps.address') }}</span></div>
+    <div class="step-tab step-future" data-tab="3"><span class="sn">3</span><span class="sl">{{ __('home.steps.check') }}</span></div>
+    <div class="step-tab step-future" data-tab="4"><span class="sn">4</span><span class="sl">{{ __('home.steps.sent') }}</span></div>
 </nav>
 
 <form method="POST" action="{{ route('orders.store') }}" id="order-form" data-start-step="{{ $startStep }}" data-track-form="order" novalidate>
@@ -151,7 +151,7 @@
         <div class="form-col">
             @if ($errors->any())
                 <div class="flash-error">
-                    <b>Merci de corriger :</b>
+                    <b>{{ __('home.form.errors_title') }}</b>
                     <ul style="margin:6px 0 0 18px">@foreach ($errors->all() as $error)<li>{{ $error }}</li>@endforeach</ul>
                 </div>
             @endif
@@ -159,19 +159,19 @@
             {{-- ═════════ ÉTAPE 1 : CONFIGURATION ═════════ --}}
             <div class="step-panel" data-step="1">
                 <div class="sc">
-                    <div class="sc-head"><span class="sc-num ico">ℹ️</span><div><h2>Comment ça se passe ?</h2><p>Quatre étapes, et rien à payer d’avance</p></div></div>
+                    <div class="sc-head"><span class="sc-num ico">ℹ️</span><div><h2>{{ __('home.form.how_title') }}</h2><p>{{ __('home.form.how_sub') }}</p></div></div>
                     <div class="sc-body">
                         <div class="how-it-works-grid">
-                            <div class="hiw-card"><span class="hiw-icon"><i class="far fa-calendar-check"></i></span><div><div class="hiw-title">1. Vous décrivez votre clé</div><div class="hiw-desc">Quelques questions sur le véhicule et la clé, <strong>sans paiement</strong> ni engagement.</div></div></div>
-                            <div class="hiw-card"><span class="hiw-icon"><i class="fas fa-user-friends"></i></span><div><div class="hiw-title">2. On vous rappelle</div><div class="hiw-desc">Un conseiller confirme le prix et fixe le passage : <strong>tout de suite</strong> ou au moment qui vous arrange.</div></div></div>
-                            <div class="hiw-card"><span class="hiw-icon"><i class="fas fa-tools"></i></span><div><div class="hiw-title">3. On fabrique la clé</div><div class="hiw-desc">En boutique ou devant votre véhicule : taille de la lame, codage, essais.</div></div></div>
-                            <div class="hiw-card"><span class="hiw-icon"><i class="far fa-check-circle"></i></span><div><div class="hiw-title">4. Vous essayez, puis vous payez</div><div class="hiw-desc">La clé ouvre et démarre ? Vous réglez (Mobile Money, espèces, carte) et recevez <strong>votre facture</strong>.</div></div></div>
+                            <div class="hiw-card"><span class="hiw-icon"><i class="far fa-calendar-check"></i></span><div><div class="hiw-title">{{ __('home.form.how_1_title') }}</div><div class="hiw-desc">{!! __('home.form.how_1_text') !!}</div></div></div>
+                            <div class="hiw-card"><span class="hiw-icon"><i class="fas fa-user-friends"></i></span><div><div class="hiw-title">{{ __('home.form.how_2_title') }}</div><div class="hiw-desc">{!! __('home.form.how_2_text') !!}</div></div></div>
+                            <div class="hiw-card"><span class="hiw-icon"><i class="fas fa-tools"></i></span><div><div class="hiw-title">{{ __('home.form.how_3_title') }}</div><div class="hiw-desc">{{ __('home.form.how_3_text') }}</div></div></div>
+                            <div class="hiw-card"><span class="hiw-icon"><i class="far fa-check-circle"></i></span><div><div class="hiw-title">{{ __('home.form.how_4_title') }}</div><div class="hiw-desc">{!! __('home.form.how_4_text') !!}</div></div></div>
                         </div>
                     </div>
                 </div>
 
                 <div class="sc" data-section="vehicle_type">
-                    <div class="sc-head"><span class="sc-num">1</span><div><h3>Quel véhicule ? *</h3><p>Sélectionnez sa catégorie.</p></div></div>
+                    <div class="sc-head"><span class="sc-num">1</span><div><h3>{{ __('home.form.vehicle_title') }}</h3><p>{{ __('home.form.vehicle_sub') }}</p></div></div>
                     <div class="sc-body">
                         <div class="veh-cards">
                             @foreach ($pricing['vehicle_types'] as $key => $opt)
@@ -189,7 +189,7 @@
                 </div>
 
                 <div class="sc" data-section="need">
-                    <div class="sc-head"><span class="sc-num">2</span><div><h3>Votre situation *</h3></div></div>
+                    <div class="sc-head"><span class="sc-num">2</span><div><h3>{{ __('home.form.need_title') }}</h3></div></div>
                     <div class="sc-body">
                         <div class="opt-list">
                             @foreach ($pricing['needs'] as $key => $opt)
@@ -205,7 +205,7 @@
                 </div>
 
                 <div class="sc" data-section="key_type">
-                    <div class="sc-head"><span class="sc-num">3</span><div><h3>Votre clé actuelle *</h3><p>Repérez le modèle le plus proche de la clé que vous avez — ou que vous aviez.</p></div></div>
+                    <div class="sc-head"><span class="sc-num">3</span><div><h3>{{ __('home.form.key_title') }}</h3><p>{{ __('home.form.key_sub') }}</p></div></div>
                     <div class="sc-body">
                         <div class="key-grid">
                             @foreach ($pricing['key_types'] as $key => $opt)
@@ -226,14 +226,14 @@
                 </div>
 
                 <div class="sc" data-section="desired_key">
-                    <div class="sc-head"><span class="sc-num">4</span><div><h3>Gamme de la nouvelle clé *</h3><p>Compatible : qualité pro au juste prix. Origine : pièce du constructeur.</p></div></div>
+                    <div class="sc-head"><span class="sc-num">4</span><div><h3>{{ __('home.form.desired_title') }}</h3><p>{{ __('home.form.desired_sub') }}</p></div></div>
                     <div class="sc-body">
                         <div class="opt-list">
                             @foreach ($pricing['desired_keys'] as $key => $opt)
                                 <label class="opt-row" data-group="desired_key">
                                     <input class="dkp-hidden-input" type="radio" name="desired_key" value="{{ $key }}" @checked($v('desired_key', 'generic') === $key)>
                                     <span class="opt-radio"></span>
-                                    <span class="opt-content"><span class="opt-name">{{ $opt['label'] }}</span>@if ($key === 'generic')<span class="opt-rec">Le plus choisi</span>@endif<span class="opt-desc" style="display:block">({{ $opt['hint'] }})</span></span>
+                                    <span class="opt-content"><span class="opt-name">{{ $opt['label'] }}</span>@if ($key === 'generic')<span class="opt-rec">{{ __('home.form.recommended') }}</span>@endif<span class="opt-desc" style="display:block">({{ $opt['hint'] }})</span></span>
                                 </label>
                             @endforeach
                         </div>
@@ -241,52 +241,52 @@
                 </div>
 
                 <div class="sc" data-section="quantity">
-                    <div class="sc-head"><span class="sc-num">5</span><div><h3>Combien de clés ? *</h3><p>Conseil : gardez toujours une clé de secours — la deuxième coûte {{ $pricing['second_key_discount'] * 100 }} % de moins.</p></div></div>
+                    <div class="sc-head"><span class="sc-num">5</span><div><h3>{{ __('home.form.qty_title') }}</h3><p>{{ __('home.form.qty_sub', ['discount' => $pricing['second_key_discount'] * 100]) }}</p></div></div>
                     <div class="sc-body">
                         <div class="count-grid">
                             <label class="count-card" data-group="quantity">
                                 <input class="dkp-hidden-input" type="radio" name="quantity" value="1" @checked((string) $v('quantity', '1') === '1')>
-                                <span class="kchk">✓</span><div class="count-big">1</div><div class="count-lbl">Clé</div>
+                                <span class="kchk">✓</span><div class="count-big">1</div><div class="count-lbl">{{ __('home.form.qty_one') }}</div>
                             </label>
                             <label class="count-card" data-group="quantity">
                                 <input class="dkp-hidden-input" type="radio" name="quantity" value="2" @checked((string) $v('quantity') === '2')>
-                                <span class="kchk">✓</span><div class="count-big">2</div><div class="count-lbl">Clés</div>
-                                <span class="count-badge">−{{ $pricing['second_key_discount'] * 100 }} % sur la 2ᵉ</span>
+                                <span class="kchk">✓</span><div class="count-big">2</div><div class="count-lbl">{{ __('home.form.qty_two') }}</div>
+                                <span class="count-badge">{{ __('home.form.qty_badge', ['discount' => $pricing['second_key_discount'] * 100]) }}</span>
                             </label>
                         </div>
                     </div>
                 </div>
 
                 <div class="sc">
-                    <div class="sc-head"><span class="sc-num">6</span><div><h3>Garantie <span class="sc-tag">Au choix</span></h3><p>Chaque clé est couverte 1 mois. Passez à 12 mois si vous le souhaitez.</p></div></div>
+                    <div class="sc-head"><span class="sc-num">6</span><div><h3>{{ __('home.form.warranty_title') }} <span class="sc-tag">{{ __('home.form.optional') }}</span></h3><p>{{ __('home.form.warranty_sub') }}</p></div></div>
                     <div class="sc-body">
-                        <div class="gar-incl"><i class="fas fa-shield-alt"></i> Inclus : 1 mois de garantie sur chaque clé</div>
+                        <div class="gar-incl"><i class="fas fa-shield-alt"></i> {{ __('home.form.warranty_included') }}</div>
                         <label class="tog-row" data-toggle>
                             <input class="dkp-hidden-input" type="checkbox" name="warranty_extension" value="1" @checked($v('warranty_extension'))>
                             <span class="tog-sw"><span class="tog-knob"></span></span>
-                            <span class="tog-txt"><span class="tog-name" style="display:block">Garantie 12 mois</span><span class="tog-desc" style="display:block">Pannes électroniques prises en charge pendant un an</span></span>
+                            <span class="tog-txt"><span class="tog-name" style="display:block">{{ __('home.form.warranty_toggle') }}</span><span class="tog-desc" style="display:block">{{ __('home.form.warranty_toggle_desc') }}</span></span>
                         </label>
                     </div>
                 </div>
 
                 <div class="sc">
-                    <div class="sc-head"><span class="sc-num">7</span><div><h3>Délai <span class="sc-tag">Au choix</span></h3></div></div>
+                    <div class="sc-head"><span class="sc-num">7</span><div><h3>{{ __('home.form.delay_title') }} <span class="sc-tag">{{ __('home.form.optional') }}</span></h3></div></div>
                     <div class="sc-body">
                         <label class="tog-row" data-toggle>
                             <input class="dkp-hidden-input" type="checkbox" name="emergency" value="1" @checked($v('emergency'))>
                             <span class="tog-sw"><span class="tog-knob"></span></span>
-                            <span class="tog-txt"><span class="tog-name" style="display:block">Passage express</span><span class="tog-desc" style="display:block">Le soir, le dimanche ou dès que possible</span></span>
+                            <span class="tog-txt"><span class="tog-name" style="display:block">{{ __('home.form.delay_toggle') }}</span><span class="tog-desc" style="display:block">{{ __('home.form.delay_toggle_desc') }}</span></span>
                         </label>
                     </div>
                 </div>
 
                 <div class="sc" data-section="vehicle_info">
-                    <div class="sc-head"><span class="sc-num">8</span><div><h3>Votre véhicule</h3></div></div>
+                    <div class="sc-head"><span class="sc-num">8</span><div><h3>{{ __('home.form.vehicle_info_title') }}</h3></div></div>
                     <div class="sc-body">
                         <div class="inp-row">
-                            <div class="inp-wrap"><label class="inp-label" for="plate">Immatriculation <span class="req">*</span></label><input class="dkp-input" id="plate" name="plate" value="{{ $v('plate') }}" placeholder="LT 123 AB" autocomplete="off"></div>
-                            <div class="inp-wrap"><label class="inp-label" for="brand_model">Marque / modèle <span class="req">*</span></label><input class="dkp-input" id="brand_model" name="brand_model" value="{{ $v('brand_model') }}" placeholder="Toyota Corolla" list="brand-list"></div>
-                            <div class="inp-wrap"><label class="inp-label" for="year">Année <span class="req">*</span></label><input class="dkp-input" id="year" name="year" type="number" inputmode="numeric" min="1970" max="{{ now()->year + 1 }}" value="{{ $v('year') }}" placeholder="2022"></div>
+                            <div class="inp-wrap"><label class="inp-label" for="plate">{{ __('home.form.plate') }} <span class="req">*</span></label><input class="dkp-input" id="plate" name="plate" value="{{ $v('plate') }}" placeholder="LT 123 AB" autocomplete="off"></div>
+                            <div class="inp-wrap"><label class="inp-label" for="brand_model">{{ __('home.form.brand_model') }} <span class="req">*</span></label><input class="dkp-input" id="brand_model" name="brand_model" value="{{ $v('brand_model') }}" placeholder="Toyota Corolla" list="brand-list"></div>
+                            <div class="inp-wrap"><label class="inp-label" for="year">{{ __('home.form.year') }} <span class="req">*</span></label><input class="dkp-input" id="year" name="year" type="number" inputmode="numeric" min="1970" max="{{ now()->year + 1 }}" value="{{ $v('year') }}" placeholder="2022"></div>
                         </div>
                         <datalist id="city-list">@foreach (['Douala', 'Yaoundé', 'Bafoussam', 'Kribi', 'Limbé', 'Buea', 'Edéa', 'Bamenda', 'Garoua', 'Ngaoundéré', 'Bertoua', 'Ebolowa'] as $c)<option value="{{ $c }}">@endforeach</datalist>
                         <datalist id="district-list">@foreach (['Akwa', 'Bonanjo', 'Bonapriso', 'Bali', 'Deïdo', 'Bonabéri', 'Bonamoussadi', 'Makepe', 'Kotto', 'Logpom', 'Ndokoti', 'Bassa', 'PK14', 'Logbaba', 'New-Bell', 'Bastos', 'Mvan', 'Biyem-Assi', 'Omnisport', 'Nlongkak'] as $d)<option value="{{ $d }}">@endforeach</datalist>
@@ -299,35 +299,35 @@
             {{-- ═════════ ÉTAPE 2 : LOCALISATION ═════════ --}}
             <div class="step-panel" data-step="2">
                 <div class="sc" data-section="address">
-                    <div class="sc-head"><span class="sc-num ico"><i class="fas fa-map-marker-alt"></i></span><div><h3>Où êtes-vous ?</h3><p>L’endroit où se trouve le véhicule.</p></div></div>
+                    <div class="sc-head"><span class="sc-num ico"><i class="fas fa-map-marker-alt"></i></span><div><h3>{{ __('home.form.address_title') }}</h3><p>{{ __('home.form.address_sub') }}</p></div></div>
                     <div class="sc-body">
                         <button type="button" class="geo-btn" id="geo-btn">
                             <span class="geo-icon">📍</span>
-                            <span class="geo-title" style="display:block">Utiliser ma position actuelle</span>
-                            <span class="geo-sub">Remplit automatiquement l’adresse d’intervention</span>
+                            <span class="geo-title" style="display:block">{{ __('home.form.geo_title') }}</span>
+                            <span class="geo-sub">{{ __('home.form.geo_sub') }}</span>
                         </button>
                         <div class="gps-status-msg" id="gps-msg" role="status"></div>
-                        <div class="or-sep">ou saisissez l’adresse</div>
+                        <div class="or-sep">{{ __('home.form.or') }}</div>
                         <div class="inp-row two">
                             <div class="inp-wrap full ac-wrap">
-                                <label class="inp-label" for="address">Adresse <span class="req">*</span></label>
-                                <input class="dkp-input" id="address" name="address" value="{{ $v('address') }}" placeholder="Rue ou repère (ex. face pharmacie du Centre)" autocomplete="street-address">
+                                <label class="inp-label" for="address">{{ __('home.steps.address') }} <span class="req">*</span></label>
+                                <input class="dkp-input" id="address" name="address" value="{{ $v('address') }}" placeholder="{{ __('home.form.address_ph') }}" autocomplete="street-address">
                                 <div class="ac-list" id="ac-list"></div>
                             </div>
-                            <div class="inp-wrap"><label class="inp-label" for="district">Quartier <span class="req">*</span></label><input class="dkp-input" id="district" name="district" value="{{ $v('district') }}" placeholder="Akwa" list="district-list" autocomplete="address-level3"></div>
-                            <div class="inp-wrap"><label class="inp-label" for="city">Ville <span class="req">*</span></label><input class="dkp-input" id="city" name="city" value="{{ $v('city') }}" placeholder="Douala" list="city-list" autocomplete="address-level2"></div>
+                            <div class="inp-wrap"><label class="inp-label" for="district">{{ __('home.form.district') }} <span class="req">*</span></label><input class="dkp-input" id="district" name="district" value="{{ $v('district') }}" placeholder="Akwa" list="district-list" autocomplete="address-level3"></div>
+                            <div class="inp-wrap"><label class="inp-label" for="city">{{ __('home.form.city') }} <span class="req">*</span></label><input class="dkp-input" id="city" name="city" value="{{ $v('city') }}" placeholder="Douala" list="city-list" autocomplete="address-level2"></div>
                         </div>
                         <div class="section-error"></div>
                     </div>
                 </div>
                 <div class="sc" data-section="contact">
-                    <div class="sc-head"><span class="sc-num ico"><i class="far fa-user"></i></span><div><h3>Vos coordonnées</h3><p>Pour vous rappeler et confirmer le prix.</p></div></div>
+                    <div class="sc-head"><span class="sc-num ico"><i class="far fa-user"></i></span><div><h3>{{ __('home.form.contact_title') }}</h3><p>{{ __('home.form.contact_sub') }}</p></div></div>
                     <div class="sc-body">
                         <div class="inp-row two">
-                            <div class="inp-wrap"><label class="inp-label" for="customer_name">Nom complet <span class="req">*</span></label><input class="dkp-input" id="customer_name" name="customer_name" value="{{ $v('customer_name') }}" autocomplete="name"></div>
-                            <div class="inp-wrap"><label class="inp-label" for="customer_phone">Téléphone <span class="req">*</span></label><input class="dkp-input" id="customer_phone" name="customer_phone" type="tel" value="{{ $v('customer_phone') }}" autocomplete="tel" placeholder="+237 6XX XX XX XX"></div>
-                            <div class="inp-wrap full"><label class="inp-label" for="customer_email">E-mail <span class="req">*</span></label><input class="dkp-input" id="customer_email" name="customer_email" type="email" value="{{ $v('customer_email') }}" autocomplete="email" placeholder="vous@exemple.com"></div>
-                            <div class="inp-wrap full"><label class="inp-label" for="notes">Précisions (facultatif)</label><textarea class="dkp-textarea" id="notes" name="notes" rows="3" placeholder="Parking, étage, disponibilités…">{{ $v('notes') }}</textarea></div>
+                            <div class="inp-wrap"><label class="inp-label" for="customer_name">{{ __('home.form.name') }} <span class="req">*</span></label><input class="dkp-input" id="customer_name" name="customer_name" value="{{ $v('customer_name') }}" autocomplete="name"></div>
+                            <div class="inp-wrap"><label class="inp-label" for="customer_phone">{{ __('home.form.phone') }} <span class="req">*</span></label><input class="dkp-input" id="customer_phone" name="customer_phone" type="tel" value="{{ $v('customer_phone') }}" autocomplete="tel" placeholder="+237 6XX XX XX XX"></div>
+                            <div class="inp-wrap full"><label class="inp-label" for="customer_email">{{ __('home.form.email') }} <span class="req">*</span></label><input class="dkp-input" id="customer_email" name="customer_email" type="email" value="{{ $v('customer_email') }}" autocomplete="email" placeholder="{{ __('home.form.email_ph') }}"></div>
+                            <div class="inp-wrap full"><label class="inp-label" for="notes">{{ __('home.form.notes') }}</label><textarea class="dkp-textarea" id="notes" name="notes" rows="3" placeholder="{{ __('home.form.notes_ph') }}">{{ $v('notes') }}</textarea></div>
                         </div>
                         <div class="section-error"></div>
                     </div>
@@ -337,17 +337,17 @@
             {{-- ═════════ ÉTAPE 3 : VALIDATION ═════════ --}}
             <div class="step-panel" data-step="3">
                 <div class="sc">
-                    <div class="sc-head"><span class="sc-num ico"><i class="fas fa-car"></i></span><div><h3>Véhicule &amp; prestation</h3></div></div>
+                    <div class="sc-head"><span class="sc-num ico"><i class="fas fa-car"></i></span><div><h3>{!! __('home.form.confirm_vehicle') !!}</h3></div></div>
                     <div class="sc-body"><div class="vinfo-grid" id="vinfo-vehicle"></div></div>
                 </div>
                 <div class="sc">
-                    <div class="sc-head"><span class="sc-num ico"><i class="fas fa-map-marker-alt"></i></span><div><h3>Adresse &amp; contact</h3></div></div>
+                    <div class="sc-head"><span class="sc-num ico"><i class="fas fa-map-marker-alt"></i></span><div><h3>{!! __('home.form.confirm_contact') !!}</h3></div></div>
                     <div class="sc-body"><div class="vinfo-grid" id="vinfo-contact"></div></div>
                 </div>
                 <div class="sc">
-                    <div class="sc-head"><span class="sc-num ico"><i class="fas fa-file-invoice"></i></span><div><h3>Tarif &amp; règlement</h3></div></div>
+                    <div class="sc-head"><span class="sc-num ico"><i class="fas fa-file-invoice"></i></span><div><h3>{!! __('home.form.confirm_price') !!}</h3></div></div>
                     <div class="sc-body">
-                        <div class="gar-incl" style="margin:0"><i class="fas fa-check-circle"></i> Rien à payer maintenant : le prix vous est confirmé par téléphone, et vous réglez une fois la clé essayée.</div>
+                        <div class="gar-incl" style="margin:0"><i class="fas fa-check-circle"></i> {{ __('home.form.pay_later') }}</div>
                     </div>
                 </div>
             </div>
@@ -357,31 +357,31 @@
         <aside>
             <div class="sidebar-sticky">
                 <div class="recap-wrap">
-                    <div class="rh"><h3>Récapitulatif</h3><span class="rc-badge" id="rc-count">0</span></div>
+                    <div class="rh"><h3>{{ __('home.form.recap_title') }}</h3><span class="rc-badge" id="rc-count">0</span></div>
                     <div class="rb" id="recap">
-                        <div class="recap-empty"><span class="recap-empty-icon">🔑</span>Vos choix<br>s’afficheront ici</div>
+                        <div class="recap-empty"><span class="recap-empty-icon">🔑</span>{!! __('home.form.recap_empty') !!}</div>
                     </div>
                 </div>
                 <label class="terms-box" id="terms-box">
                     <input type="checkbox" name="accept_terms" value="1" id="accept_terms" @checked($v('accept_terms'))>
-                    <span>J’accepte les <a href="{{ route('terms') }}" target="_blank">conditions générales d’intervention</a>.</span>
+                    <span>{!! __('home.form.terms', ['url' => route('terms')]) !!}</span>
                 </label>
-                <button type="button" class="btn-cta" id="btn-next">Étape suivante : l’adresse →</button>
-                <button type="button" class="btn-back" id="btn-back" hidden>← Retour</button>
-                <button type="button" class="btn-clear-draft" id="btn-clear">Tout recommencer</button>
-                <div class="pay-row" aria-label="Moyens de paiement acceptés après intervention : Orange Money, MTN Mobile Money, espèces, carte">
+                <button type="button" class="btn-cta" id="btn-next">{{ __('home.form.next') }}</button>
+                <button type="button" class="btn-back" id="btn-back" hidden>{{ __('home.form.back') }}</button>
+                <button type="button" class="btn-clear-draft" id="btn-clear">{{ __('home.form.clear') }}</button>
+                <div class="pay-row" aria-label="{{ __('home.form.payments_aria') }}">
                     <span class="pay-chip pay-om">Orange<br>Money</span>
                     <span class="pay-chip pay-momo">MTN<br>MoMo</span>
-                    <span class="pay-chip">ESPÈCES</span>
+                    <span class="pay-chip">{{ __('home.form.cash') }}</span>
                     <span class="pay-chip"><i class="fab fa-cc-visa"></i></span>
                     <span class="pay-chip"><i class="fab fa-cc-mastercard"></i></span>
                 </div>
                 <div class="trust-list">
-                    <span class="trust-item"><span class="tdot"></span>Vous payez seulement une fois la clé essayée</span>
-                    <span class="trust-item"><span class="tdot"></span>1 mois de garantie sur chaque clé</span>
-                    <span class="trust-item"><span class="tdot"></span>Prix confirmé par téléphone avant le déplacement</span>
-                    <span class="trust-item"><span class="tdot"></span>Changement d’avis ? Annulation sans frais avant le départ</span>
-                    <span class="trust-item"><span class="tdot"></span>Techniciens formés, assurés en responsabilité civile</span>
+                    <span class="trust-item"><span class="tdot"></span>{{ __('home.form.trust.0') }}</span>
+                    <span class="trust-item"><span class="tdot"></span>{{ __('home.form.trust.1') }}</span>
+                    <span class="trust-item"><span class="tdot"></span>{{ __('home.form.trust.2') }}</span>
+                    <span class="trust-item"><span class="tdot"></span>{{ __('home.form.trust.3') }}</span>
+                    <span class="trust-item"><span class="tdot"></span>{{ __('home.form.trust.4') }}</span>
                 </div>
             </div>
         </aside>
@@ -392,26 +392,26 @@
 <section class="refonte-section" id="refonte-cles">
     <div class="container refonte-grid">
         <div class="refonte-media">
-            <img src="{{ asset('images/photos/taille-cle-atelier.webp') }}?v=2" alt="Taille d’une clé sur machine dans l’atelier CAMER AUTO KEY" width="1024" height="506" loading="lazy">
-            <div class="refonte-badge"><b>30 min</b><span>en moyenne pour<br>une clé complète</span></div>
+            <img src="{{ asset('images/photos/taille-cle-atelier.webp') }}?v=2" alt="{{ __('home.refonte.alt') }}" width="1024" height="506" loading="lazy">
+            <div class="refonte-badge"><b>{{ __('home.refonte.badge_value') }}</b><span>{!! __('home.refonte.badge_text') !!}</span></div>
         </div>
         <div class="refonte-content">
-            <span class="eyebrow"><i class="fas fa-key"></i> Notre spécialité</span>
-            <h2>Refonte et reproduction de clés auto</h2>
-            <p>Clé perdue, cassée, usée ou qui ne démarre plus le véhicule : nous fabriquons une <strong>clé neuve identique</strong> — lame taillée sur machine, puce antidémarrage et télécommande programmées — <strong>même sans la clé d’origine</strong>.</p>
+            <span class="eyebrow"><i class="fas fa-key"></i> {{ __('home.refonte.eyebrow') }}</span>
+            <h2>{{ __('home.refonte.title') }}</h2>
+            <p>{!! __('home.refonte.intro') !!}</p>
             <ol class="refonte-steps">
-                <li><span>1</span><div><b>Identification</b>Lecture du véhicule et de la clé (carte grise demandée).</div></li>
-                <li><span>2</span><div><b>Taille de la lame</b>Découpe à l’identique sur machine électronique.</div></li>
-                <li><span>3</span><div><b>Programmation</b>Puce antidémarrage, télécommande ou clé mains libres.</div></li>
-                <li><span>4</span><div><b>Test &amp; remise</b>Ouverture et démarrage testés devant vous, garantie 1 mois.</div></li>
+                <li><span>1</span><div><b>{{ __('home.refonte.step_1') }}</b>{{ __('home.refonte.step_1_text') }}</div></li>
+                <li><span>2</span><div><b>{{ __('home.refonte.step_2') }}</b>{{ __('home.refonte.step_2_text') }}</div></li>
+                <li><span>3</span><div><b>{{ __('home.refonte.step_3') }}</b>{{ __('home.refonte.step_3_text') }}</div></li>
+                <li><span>4</span><div><b>{!! __('home.refonte.step_4') !!}</b>{{ __('home.refonte.step_4_text') }}</div></li>
             </ol>
             <div class="refonte-stats">
-                <div><b>100+</b><span>marques</span></div>
-                <div><b>Toutes</b><span>clés : simple, puce, télécommande, smart</span></div>
-                <div><b>1 mois</b><span>de garantie</span></div>
+                <div><b>100+</b><span>{{ __('home.refonte.stat_brands') }}</span></div>
+                <div><b>{{ __('home.refonte.stat_keys_value') }}</b><span>{{ __('home.refonte.stat_keys') }}</span></div>
+                <div><b>{{ __('home.refonte.stat_warranty_value') }}</b><span>{{ __('home.refonte.stat_warranty') }}</span></div>
             </div>
             <div class="hero-actions">
-                <a href="#form-area" class="btn-red"><i class="fas fa-key"></i> Refaire ma clé</a>
+                <a href="#form-area" class="btn-red"><i class="fas fa-key"></i> {{ __('home.hero.cta') }}</a>
                 <a href="tel:{{ preg_replace('/\s+/', '', $settings['phone']) }}" class="btn-outline"><i class="fas fa-phone-alt"></i> {{ $settings['phone'] }}</a>
             </div>
         </div>
@@ -421,8 +421,8 @@
 <section class="keys-gallery">
     <div class="container">
         <div class="section-title" style="margin-bottom:30px">
-            <span class="sub-title">Clés réalisées</span>
-            <h2 class="main-title">Ils ont refait leurs clés chez nous</h2>
+            <span class="sub-title">{{ __('home.gallery.keys_sub') }}</span>
+            <h2 class="main-title">{{ __('home.gallery.keys_title') }}</h2>
         </div>
         <div class="gallery-grid">
             @foreach ($keyGallery as [$file, $caption])
@@ -450,8 +450,8 @@
 <section class="gallery-section">
     <div class="container">
         <div class="section-title">
-            <span class="sub-title">Notre atelier</span>
-            <h2 class="main-title">Nos techniciens au travail</h2>
+            <span class="sub-title">{{ __('home.gallery.workshop_sub') }}</span>
+            <h2 class="main-title">{{ __('home.gallery.workshop_title') }}</h2>
         </div>
         <div class="gallery-grid">
             @foreach ($gallery as [$file, $caption])
@@ -464,7 +464,7 @@
     </div>
 </section>
 <div class="lightbox" id="lightbox" hidden>
-    <button type="button" class="lightbox-close" aria-label="Fermer">&times;</button>
+    <button type="button" class="lightbox-close" aria-label="{{ __('common.nav.close') }}">&times;</button>
     <figure><img src="" alt=""><figcaption></figcaption></figure>
 </div>
 
@@ -478,9 +478,9 @@
         <div class="garage-auto-head">
             <img src="{{ asset('images/logo-3k-auto-services.webp') }}" alt="Logo {{ $settings['garage_name'] }}" width="96" height="90" loading="lazy">
             <div>
-                <span class="garage-auto-eyebrow"><i class="fas fa-tools"></i> Garage auto</span>
+                <span class="garage-auto-eyebrow"><i class="fas fa-tools"></i> {{ __('home.garage.eyebrow') }}</span>
                 <h2 id="garage-auto-title">{{ $settings['garage_name'] }}</h2>
-                <p>Le garage de l’équipe, à <strong>Ndogsimbi (derrière Overline Voyages)</strong> : mécanique, entretien, diagnostic et équipements pour voitures, 4x4 et pick-up.</p>
+                <p>{!! __('home.garage.intro') !!}</p>
             </div>
         </div>
 
@@ -491,9 +491,9 @@
                 @endforeach
             </div>
             <div class="garage-auto-photos">
-                <img src="{{ asset('images/photos/thumbs/f150-pont-elevateur.webp') }}" alt="Ford F-150 sur pont élévateur au garage 3K" width="800" height="600" loading="lazy" class="ga-photo-main">
-                <img src="{{ asset('images/photos/thumbs/mecanicien-capot-toyota.webp') }}" alt="Diagnostic sous le capot d’un Toyota" width="800" height="600" loading="lazy">
-                <img src="{{ asset('images/photos/thumbs/vidange-moteur.webp') }}" alt="Vidange moteur" width="800" height="600" loading="lazy">
+                <img src="{{ asset('images/photos/thumbs/f150-pont-elevateur.webp') }}" alt="{{ __('home.garage.photo_lift') }}" width="800" height="600" loading="lazy" class="ga-photo-main">
+                <img src="{{ asset('images/photos/thumbs/mecanicien-capot-toyota.webp') }}" alt="{{ __('home.garage.photo_hood') }}" width="800" height="600" loading="lazy">
+                <img src="{{ asset('images/photos/thumbs/vidange-moteur.webp') }}" alt="{{ __('home.garage.photo_oil') }}" width="800" height="600" loading="lazy">
             </div>
         </div>
 
@@ -503,12 +503,12 @@
             <span><i class="fas fa-phone-alt"></i> <a href="tel:{{ $gTel }}">{{ $settings['garage_phone'] }}</a></span>
         </div>
         <div class="garage-auto-actions">
-            <a href="{{ route('garage') }}" class="ga-btn ga-btn-primary">Découvrir le garage 3K →</a>
+            <a href="{{ route('garage') }}" class="ga-btn ga-btn-primary">{{ __('home.garage.discover') }}</a>
             @if ($settings['garage_whatsapp'])
-                <a href="https://wa.me/{{ $settings['garage_whatsapp'] }}" class="ga-btn" target="_blank" rel="noopener"><i class="fab fa-whatsapp"></i> Rendez-vous</a>
+                <a href="https://wa.me/{{ $settings['garage_whatsapp'] }}" class="ga-btn" target="_blank" rel="noopener"><i class="fab fa-whatsapp"></i> {{ __('home.garage.appointment') }}</a>
             @endif
             @if (is_numeric($settings['garage_lat']) && is_numeric($settings['garage_lng']))
-                <a href="https://www.google.com/maps/dir/?api=1&amp;destination={{ $settings['garage_lat'] }},{{ $settings['garage_lng'] }}" class="ga-btn" target="_blank" rel="noopener"><i class="fas fa-route"></i> Itinéraire</a>
+                <a href="https://www.google.com/maps/dir/?api=1&amp;destination={{ $settings['garage_lat'] }},{{ $settings['garage_lng'] }}" class="ga-btn" target="_blank" rel="noopener"><i class="fas fa-route"></i> {{ __('home.garage.directions') }}</a>
             @endif
         </div>
     </div>
@@ -518,8 +518,8 @@
 <section class="testimonials-section">
     <div class="container">
         <div class="section-title">
-            <span class="sub-title">Avis clients</span>
-            <h2 class="main-title">Ce que disent nos clients</h2>
+            <span class="sub-title">{{ __('home.testimonials.sub') }}</span>
+            <h2 class="main-title">{{ __('home.testimonials.title') }}</h2>
         </div>
         <div class="swiper testimonial-swiper">
             <div class="swiper-wrapper">
@@ -529,10 +529,10 @@
                             <div class="testimonial-avtar">
                                 <div class="initials">{{ $t->initials() }}</div>
                                 <div class="testimonial-name">{{ $t->name }}</div>
-                                <span>Client | {{ $t->city }}</span>
+                                <span>{{ __('home.testimonials.label') }} | {{ $t->city }}</span>
                             </div>
                             <div class="testimonial-content">
-                                <p>{{ $t->content }}</p>
+                                <p>{{ $t->tr('content') }}</p>
                                 <i class="fas fa-quote-right"></i>
                             </div>
                         </div>
@@ -548,64 +548,64 @@
 <section class="seo-section">
     <div class="seo-inner">
         <div class="seo-head">
-            <h2>{{ $settings['company_name'] }}, l’atelier de la clé automobile à Douala</h2>
-            <p>Depuis notre boutique de Douala, nous <strong>taillons, codons et remplaçons</strong> les clés de voitures, de camions et de deux-roues pour les particuliers, les garages et les entreprises de Douala et de tout le Cameroun.</p>
+            <h2>{{ __('home.seo.title', ['company' => $settings['company_name']]) }}</h2>
+            <p>{!! __('home.seo.intro') !!}</p>
         </div>
         <div class="seo-grid">
             <div class="seo-card">
-                <h3>Plus aucune clé ? On repart de zéro</h3>
-                <p>Clés perdues au marché, volées ou tombées en panne en même temps : nos techniciens lisent les données du véhicule et <strong>fabriquent une clé neuve</strong>, puis effacent les anciennes de la mémoire du véhicule si vous le demandez.</p>
-                <p class="note">Une urgence ? Appelez le {{ $settings['phone'] }}.</p>
+                <h3>{{ __('home.seo.card_1_title') }}</h3>
+                <p>{!! __('home.seo.card_1_text') !!}</p>
+                <p class="note">{{ __('home.seo.card_1_note', ['phone' => $settings['phone']]) }}</p>
             </div>
             <div class="seo-card">
-                <h3>Une clé de secours, avant la panne</h3>
-                <p>Une seule clé pour le véhicule familial ou de service ? Faites-en une <strong>deuxième pendant qu’elle fonctionne</strong> : c’est plus rapide, et bien moins cher qu’après une perte.</p>
-                <p class="note">−30 % sur la deuxième clé.</p>
+                <h3>{{ __('home.seo.card_2_title') }}</h3>
+                <p>{!! __('home.seo.card_2_text') !!}</p>
+                <p class="note">{{ __('home.seo.card_2_note') }}</p>
             </div>
             <div class="seo-card">
-                <h3>Codage et antidémarrage</h3>
-                <p>Clé qui ouvre mais ne démarre plus, voyant d’antidémarrage allumé, télécommande désynchronisée : nous relisons et <strong>recodons</strong> la clé avec nos outils de diagnostic.</p>
-                <p class="note">Souvent réglé en moins d’une heure.</p>
+                <h3>{{ __('home.seo.card_3_title') }}</h3>
+                <p>{!! __('home.seo.card_3_text') !!}</p>
+                <p class="note">{{ __('home.seo.card_3_note') }}</p>
             </div>
             <div class="seo-card">
-                <h3>Clés enfermées dans le véhicule</h3>
-                <p>Portières verrouillées avec les clés à l’intérieur ? Nous ouvrons <strong>sans forcer ni abîmer</strong> la serrure, puis nous pouvons fabriquer une clé de secours sur place.</p>
-                <p class="note">Le soir et le dimanche aussi, sur demande.</p>
+                <h3>{{ __('home.seo.card_4_title') }}</h3>
+                <p>{!! __('home.seo.card_4_text') !!}</p>
+                <p class="note">{{ __('home.seo.card_4_note') }}</p>
             </div>
             <div class="seo-card">
-                <h3>Toyota, Hyundai, Mercedes… et camions</h3>
-                <p>Corolla, RAV4, Hilux, Prado, Land Cruiser, mais aussi Hyundai, Kia, Nissan, Mercedes, Ford, ainsi que <strong>camions et motos</strong> : nous avons les outils pour la grande majorité des véhicules qui roulent au Cameroun.</p>
-                <p class="note"><a href="{{ route('brands.index') }}" style="color:var(--navy);font-weight:700">Voir les marques →</a></p>
+                <h3>{{ __('home.seo.card_5_title') }}</h3>
+                <p>{!! __('home.seo.card_5_text') !!}</p>
+                <p class="note"><a href="{{ route('brands.index') }}" style="color:var(--navy);font-weight:700">{{ __('home.seo.see_brands') }}</a></p>
             </div>
             <div class="seo-card">
-                <h3>Des prix en FCFA, connus d’avance</h3>
-                <p>Le prix dépend du véhicule, de la clé et de la gamme choisie. Envoyez-nous la carte grise ou une photo de la clé : <strong>vous connaissez le montant avant</strong> que l’on commence.</p>
-                <p class="note">Orange Money, MTN Mobile Money, espèces ou carte.</p>
+                <h3>{{ __('home.seo.card_6_title') }}</h3>
+                <p>{!! __('home.seo.card_6_text') !!}</p>
+                <p class="note">{{ __('home.seo.card_6_note') }}</p>
             </div>
         </div>
         <div class="seo-cta">
-            <h3>Vous avez perdu votre seule clé ?</h3>
-            <p>Ce n’est pas une raison pour remorquer le véhicule chez le concessionnaire : nous créons une <strong>clé neuve sans l’ancienne</strong>, directement en boutique ou là où se trouve votre véhicule.</p>
+            <h3>{{ __('home.seo.cta_title') }}</h3>
+            <p>{!! __('home.seo.cta_text') !!}</p>
             <a href="tel:{{ $tel }}" class="btn-white"><i class="fas fa-phone-alt"></i> {{ $settings['phone'] }}</a>
         </div>
 
         @if ($faqs->isNotEmpty())
             <div class="seo-sub">
-                <h3>Vos questions</h3>
+                <h3>{{ __('home.seo.questions') }}</h3>
                 <div class="faq-list">
                     @foreach ($faqs as $faq)
-                        <details class="faq-item"><summary>{{ $faq->question }}</summary><div class="faq-a">{{ $faq->answer }}</div></details>
+                        <details class="faq-item"><summary>{{ $faq->tr('question') }}</summary><div class="faq-a">{{ $faq->tr('answer') }}</div></details>
                     @endforeach
                 </div>
             </div>
         @endif
 
         <div class="seo-sub">
-            <h3>Pour aller plus loin</h3>
+            <h3>{{ __('home.seo.more') }}</h3>
             <div class="res-grid">
-                <a class="res-card" href="{{ route('services.index') }}"><b>Toutes nos prestations</b><span>Perte totale, double, ouverture, programmation, réparation.</span></a>
-                <a class="res-card" href="{{ route('brands.index') }}"><b>Clés par marque</b><span>Retrouvez votre constructeur et nos solutions dédiées.</span></a>
-                <a class="res-card" href="{{ route('faq') }}"><b>FAQ complète</b><span>Tarifs, délais, documents à fournir, garantie.</span></a>
+                <a class="res-card" href="{{ route('services.index') }}"><b>{{ __('home.seo.res_services') }}</b><span>{{ __('home.seo.res_services_desc') }}</span></a>
+                <a class="res-card" href="{{ route('brands.index') }}"><b>{{ __('home.seo.res_brands') }}</b><span>{{ __('home.seo.res_brands_desc') }}</span></a>
+                <a class="res-card" href="{{ route('faq') }}"><b>{{ __('home.seo.res_faq') }}</b><span>{{ __('home.seo.res_faq_desc') }}</span></a>
             </div>
         </div>
     </div>
@@ -627,7 +627,8 @@
             if (input) { input.checked = true; input.dispatchEvent(new Event('change', { bubbles: true })); }
         }));
         window.PRICING = @json($pricing);
+        window.ORDER_I18N = @json(__('home.js'));
     </script>
     <script src="{{ asset('js/lightbox.js') }}?v=1"></script>
-    <script src="{{ asset('js/configurator.js') }}?v=4"></script>
+    <script src="{{ asset('js/configurator.js') }}?v=5"></script>
 @endpush

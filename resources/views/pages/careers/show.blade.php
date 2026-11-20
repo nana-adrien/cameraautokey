@@ -1,31 +1,31 @@
 @extends('layouts.site')
-@section('title', $offer->title.' — '.$offer->companyLabel())
-@section('description', \Illuminate\Support\Str::limit($offer->summary, 155))
+@section('title', $offer->tr('title').' — '.$offer->companyLabel())
+@section('description', \Illuminate\Support\Str::limit($offer->tr('summary'), 155))
 
 @section('content')
-@include('partials.page-hero', ['image' => 'photos/installation-camera-recul.webp', 'titleHtml' => e($offer->title), 'title' => $offer->title, 'subtitle' => e($offer->companyLabel()).' · '.e($offer->contract_type).' · '.e($offer->location), 'cta' => false, 'trust' => false])
+@include('partials.page-hero', ['image' => 'photos/installation-camera-recul.webp', 'titleHtml' => e($offer->tr('title')), 'title' => $offer->tr('title'), 'subtitle' => e($offer->companyLabel()).' · '.e($offer->tr('contract_type')).' · '.e($offer->tr('location')), 'cta' => false, 'trust' => false])
 <div class="content-wrap grid">
     <div>
         <x-sc num="1" title="Le poste">
-            <p>{{ $offer->summary }}</p>
+            <p>{{ $offer->tr('summary') }}</p>
             <h3 class="job-h3">Missions</h3>
             <ul class="job-list">
-                @foreach (preg_split('/\R/', trim($offer->description)) as $line)
+                @foreach (preg_split('/\R/', trim($offer->tr('description'))) as $line)
                     @if (trim($line) !== '')<li><i class="fas fa-check-circle"></i> {{ trim($line, " \t-•") }}</li>@endif
                 @endforeach
             </ul>
-            @if ($offer->requirements)
+            @if ($offer->tr('requirements'))
                 <h3 class="job-h3">Profil recherché</h3>
                 <ul class="job-list">
-                    @foreach (preg_split('/\R/', trim($offer->requirements)) as $line)
+                    @foreach (preg_split('/\R/', trim($offer->tr('requirements'))) as $line)
                         @if (trim($line) !== '')<li><i class="fas fa-user-check"></i> {{ trim($line, " \t-•") }}</li>@endif
                     @endforeach
                 </ul>
             @endif
             <div class="job-meta" style="margin-top:14px">
                 <span><i class="fas fa-building"></i> {{ $offer->companyLabel() }}</span>
-                <span><i class="fas fa-file-signature"></i> {{ $offer->contract_type }}</span>
-                <span><i class="fas fa-map-marker-alt"></i> {{ $offer->location }}</span>
+                <span><i class="fas fa-file-signature"></i> {{ $offer->tr('contract_type') }}</span>
+                <span><i class="fas fa-map-marker-alt"></i> {{ $offer->tr('location') }}</span>
                 @if ($offer->closes_at)<span><i class="far fa-calendar"></i> Candidatures jusqu’au {{ $offer->closes_at->format('d/m/Y') }}</span>@endif
             </div>
         </x-sc>

@@ -26,6 +26,7 @@ class TestimonialController extends CrudController
             'name' => ['label' => 'Nom du client', 'type' => 'text', 'rules' => ['required', 'string', 'max:100']],
             'city' => ['label' => 'Ville', 'type' => 'text', 'rules' => ['required', 'string', 'max:100']],
             'content' => ['label' => 'Avis', 'type' => 'textarea', 'rules' => ['required', 'string', 'max:1000']],
+            'content_en' => ['label' => 'Avis — anglais', 'type' => 'textarea', 'rules' => ['nullable', 'string', 'max:1000'], 'help' => 'Version anglaise ; laisser vide pour afficher le français.'],
             'rating' => ['label' => 'Note (1 à 5)', 'type' => 'number', 'rules' => ['required', 'integer', 'between:1,5']],
             'is_published' => ['label' => 'Publié', 'type' => 'checkbox', 'rules' => ['boolean']],
         ];

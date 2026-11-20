@@ -37,7 +37,7 @@ button { font: inherit; }
 .lang-pick { position: relative; }
 .lang-arr { font-size: 9px; opacity: .6; }
 .lang-drop { position: absolute; top: calc(100% + 6px); right: 0; background: #fff; border: 1px solid var(--border); border-radius: 8px; padding: 6px; min-width: 160px; box-shadow: var(--sh); opacity: 0; visibility: hidden; transform: translateY(-4px); transition: all .18s; z-index: 9999; }
-.lang-pick:hover .lang-drop { opacity: 1; visibility: visible; transform: none; }
+.lang-pick:hover .lang-drop, .lang-pick:focus-within .lang-drop { opacity: 1; visibility: visible; transform: none; }
 .lang-opt { display: flex; align-items: center; gap: 8px; padding: 8px 10px; border-radius: 6px; font-size: 13px; font-weight: 500; color: var(--text); }
 .lang-opt:hover { background: var(--off); }
 .lang-opt.active { background: rgba(26,47,94,.06); color: var(--navy); font-weight: 600; }

@@ -37,6 +37,7 @@ class DatabaseSeeder extends Seeder
         $this->seedTestimonials();
         $this->seedFaqs();
         $this->seedTechniciansAndOrders();
+        $this->call(EnglishContentSeeder::class);
 
         ContactMessage::firstOrCreate(['email' => 'julien.martin@example.com'], [
             'type' => 'contact',

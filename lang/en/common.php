@@ -78,6 +78,7 @@ return [
         'rights' => 'All rights reserved',
         'whatsapp' => 'Message us',
         'whatsapp_aria' => 'Message us on WhatsApp',
+        'social_aria' => ':company on :network',
     ],
 
     'common' => [

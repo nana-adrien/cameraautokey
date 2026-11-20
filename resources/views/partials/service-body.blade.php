@@ -56,7 +56,7 @@
             <x-sc num="3" title="Questions fréquentes">
                 <div class="faq-list wide">
                     @foreach ($faqs as $faq)
-                        <details class="faq-item" @if ($loop->first) open @endif><summary>{{ $faq->question }}</summary><div class="faq-a">{{ $faq->answer }}</div></details>
+                        <details class="faq-item" @if ($loop->first) open @endif><summary>{{ $faq->tr('question') }}</summary><div class="faq-a">{{ $faq->tr('answer') }}</div></details>
                     @endforeach
                 </div>
             </x-sc>
@@ -79,7 +79,7 @@
             <x-sc num="6" title="Avis clients">
                 <div class="steps-grid">
                     @foreach ($testimonials as $t)
-                        <div class="step-card"><span style="color:#f59e0b">★★★★★</span><p style="margin:6px 0 8px;color:var(--text)">« {{ $t->content }} »</p><b style="font-size:13px">{{ $t->name }} — {{ $t->city }}</b></div>
+                        <div class="step-card"><span style="color:#f59e0b">★★★★★</span><p style="margin:6px 0 8px;color:var(--text)">« {{ $t->tr('content') }} »</p><b style="font-size:13px">{{ $t->name }} — {{ $t->city }}</b></div>
                     @endforeach
                 </div>
             </x-sc>

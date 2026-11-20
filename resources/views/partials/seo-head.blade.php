@@ -17,7 +17,7 @@
     <meta name="theme-color" content="{{ $seoDefaults['theme'] }}">
     {{-- Aperçus WhatsApp / Facebook / X --}}
     <meta property="og:type" content="website">
-    <meta property="og:locale" content="fr_CM">
+    <meta property="og:locale" content="{{ app()->getLocale() }}_CM">
     <meta property="og:site_name" content="{{ $seoDefaults['site_name'] }}">
     <meta property="og:title" content="{{ $seoTitle }}">
     <meta property="og:description" content="{{ $seoDescription }}">
@@ -39,6 +39,6 @@
     <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700;800;900&family=Barlow+Condensed:wght@600;700;800;900&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
     @stack('head')
-    <link rel="stylesheet" href="{{ asset('css/site.css') }}?v=24">
+    <link rel="stylesheet" href="{{ asset('css/site.css') }}?v=25">
     <link rel="icon" type="image/png" href="{{ asset($seoDefaults['icon']) }}">
     <link rel="apple-touch-icon" href="{{ asset($seoDefaults['touch_icon']) }}">

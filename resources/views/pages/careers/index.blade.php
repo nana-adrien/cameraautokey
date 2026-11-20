@@ -21,13 +21,13 @@
             @foreach ($offers as $offer)
                 <a class="svc-card job-card" href="{{ route('careers.show', $offer) }}">
                     <span class="job-company">{{ $offer->companyLabel() }}</span>
-                    <b>{{ $offer->title }}</b>
+                    <b>{{ $offer->tr('title') }}</b>
                     <div class="job-meta">
-                        <span><i class="fas fa-file-signature"></i> {{ $offer->contract_type }}</span>
-                        <span><i class="fas fa-map-marker-alt"></i> {{ $offer->location }}</span>
+                        <span><i class="fas fa-file-signature"></i> {{ $offer->tr('contract_type') }}</span>
+                        <span><i class="fas fa-map-marker-alt"></i> {{ $offer->tr('location') }}</span>
                         @if ($offer->closes_at)<span><i class="far fa-calendar"></i> Jusqu’au {{ $offer->closes_at->format('d/m/Y') }}</span>@endif
                     </div>
-                    <p>{{ $offer->summary }}</p>
+                    <p>{{ $offer->tr('summary') }}</p>
                     <span>Voir l’offre et postuler →</span>
                 </a>
             @endforeach

@@ -12,12 +12,16 @@
     if (!form) return;
 
     const P = window.PRICING || {};
+    // Textes traduits fournis par la page (lang/{locale}/home.php → js) ; le français sert de secours.
+    const I18N = window.ORDER_I18N || {};
+    const t = (key, fallback, vars = {}) => Object.entries(vars).reduce((s, [k, v]) => s.replace(`:${k}`, v), I18N[key] || fallback);
+    const LANG = (document.documentElement.lang || 'fr').slice(0, 2);
     const DRAFT_KEY = 'cak-order-draft';
     const panels = form.querySelectorAll('.step-panel');
     const tabs = document.querySelectorAll('.step-bar .step-tab');
     const btnNext = document.getElementById('btn-next');
     const btnBack = document.getElementById('btn-back');
-    const labels = { 1: 'Continuer vers la localisation →', 2: 'Vérifier ma demande →', 3: 'Envoyer ma demande ✓' };
+    const labels = { 1: t('next_1', 'Continuer vers la localisation →'), 2: t('next_2', 'Vérifier ma demande →'), 3: t('next_3', 'Envoyer ma demande ✓') };
     let current = parseInt(form.dataset.startStep || '1', 10);
     let trackedStart = false;
     let trackedSubmit = false;
@@ -53,17 +57,17 @@
     function recapItems() {
         const items = [];
         const add = (l, v) => v && items.push([l, v]);
-        add('Véhicule', label('vehicle_types', val('vehicle_type')));
-        add('Besoin', label('needs', val('need')));
-        add('Type de clé', label('key_types', val('key_type')));
-        add('Clé souhaitée', label('desired_keys', val('desired_key')));
-        add('Quantité', val('quantity') === '2' ? '2 clés (2ᵉ clé −30 %)' : (val('quantity') ? '1 clé' : ''));
-        if (checked('warranty_extension')) add('Protection', 'Extension de garantie 1 an');
-        if (checked('emergency')) add('Option', 'Intervention d’urgence');
+        add(t('vehicle', 'Véhicule'), label('vehicle_types', val('vehicle_type')));
+        add(t('need', 'Besoin'), label('needs', val('need')));
+        add(t('key_type', 'Type de clé'), label('key_types', val('key_type')));
+        add(t('desired_key', 'Clé souhaitée'), label('desired_keys', val('desired_key')));
+        add(t('quantity', 'Quantité'), val('quantity') === '2' ? t('qty_two', '2 clés (2ᵉ clé −:discount %)', { discount: Math.round((P.second_key_discount || 0.3) * 100) }) : (val('quantity') ? t('qty_one', '1 clé') : ''));
+        if (checked('warranty_extension')) add(t('protection', 'Protection'), t('warranty_extension', 'Extension de garantie 1 an'));
+        if (checked('emergency')) add(t('option', 'Option'), t('emergency', 'Intervention d’urgence'));
         const veh = [val('brand_model'), val('year'), val('plate').toUpperCase()].filter(Boolean).join(' · ');
-        add('Véhicule renseigné', veh);
+        add(t('vehicle_info', 'Véhicule renseigné'), veh);
         const addr = [val('address'), val('district'), val('city')].filter(Boolean).join(', ');
-        add('Adresse', addr);
+        add(t('address', 'Adresse'), addr);
         return items;
     }
 
@@ -73,7 +77,7 @@
         document.getElementById('rc-count').textContent = items.length;
         box.innerHTML = '';
         if (!items.length) {
-            box.innerHTML = '<div class="recap-empty"><span class="recap-empty-icon">🔑</span>Sélectionnez vos options<br>pour voir votre récapitulatif</div>';
+            box.innerHTML = '<div class="recap-empty"><span class="recap-empty-icon">🔑</span>' + t('recap_empty', 'Sélectionnez vos options<br>pour voir votre récapitulatif') + '</div>';
             return;
         }
         items.forEach(([l, v]) => {
@@ -101,34 +105,34 @@
             });
         };
         fill('vinfo-vehicle', [
-            ['Plaque', val('plate').toUpperCase(), false, true],
-            ['Marque / modèle', `${val('brand_model')} (${val('year')})`],
-            ['Type de véhicule', label('vehicle_types', val('vehicle_type'))],
-            ['Besoin', label('needs', val('need'))],
-            ['Type de clé', label('key_types', val('key_type'))],
-            ['Clé souhaitée', `${label('desired_keys', val('desired_key'))} × ${val('quantity') || 1}`],
-            ['Options', [checked('warranty_extension') && 'Garantie 1 an', checked('emergency') && 'Urgence'].filter(Boolean).join(' · ') || 'Aucune', true],
+            [t('plate', 'Plaque'), val('plate').toUpperCase(), false, true],
+            [t('brand_model', 'Marque / modèle'), `${val('brand_model')} (${val('year')})`],
+            [t('vehicle_type', 'Type de véhicule'), label('vehicle_types', val('vehicle_type'))],
+            [t('need', 'Besoin'), label('needs', val('need'))],
+            [t('key_type', 'Type de clé'), label('key_types', val('key_type'))],
+            [t('desired_key', 'Clé souhaitée'), `${label('desired_keys', val('desired_key'))} × ${val('quantity') || 1}`],
+            [t('options', 'Options'), [checked('warranty_extension') && t('warranty_short', 'Garantie 1 an'), checked('emergency') && t('emergency_short', 'Urgence')].filter(Boolean).join(' · ') || t('none', 'Aucune'), true],
         ]);
         fill('vinfo-contact', [
-            ['Adresse', `${val('address')}, ${val('district')}, ${val('city')}`, true],
-            ['Nom', val('customer_name')],
-            ['Téléphone', val('customer_phone')],
-            ['E-mail', val('customer_email'), true],
-            ['Précisions', val('notes'), true],
+            [t('address', 'Adresse'), `${val('address')}, ${val('district')}, ${val('city')}`, true],
+            [t('name', 'Nom'), val('customer_name')],
+            [t('phone', 'Téléphone'), val('customer_phone')],
+            [t('email', 'E-mail'), val('customer_email'), true],
+            [t('notes', 'Précisions'), val('notes'), true],
         ]);
     }
 
     /* ---------- Validation par section ---------- */
     const rules = {
         1: [
-            ['vehicle_type', () => !!val('vehicle_type'), 'Choisissez le type de véhicule.'],
-            ['need', () => !!val('need'), 'Indiquez votre besoin.'],
-            ['key_type', () => !!val('key_type'), 'Choisissez le type de clé de votre véhicule.'],
-            ['vehicle_info', () => val('plate') && val('brand_model') && /^\d{4}$/.test(val('year')), 'Renseignez la plaque, la marque / le modèle et l’année (4 chiffres).'],
+            ['vehicle_type', () => !!val('vehicle_type'), t('err_vehicle_type', 'Choisissez le type de véhicule.')],
+            ['need', () => !!val('need'), t('err_need', 'Indiquez votre besoin.')],
+            ['key_type', () => !!val('key_type'), t('err_key_type', 'Choisissez le type de clé de votre véhicule.')],
+            ['vehicle_info', () => val('plate') && val('brand_model') && /^\d{4}$/.test(val('year')), t('err_vehicle_info', 'Renseignez la plaque, la marque / le modèle et l’année (4 chiffres).')],
         ],
         2: [
-            ['address', () => val('address') && val('district') && val('city'), 'Renseignez l’adresse ou un repère, le quartier et la ville.'],
-            ['contact', () => val('customer_name') && val('customer_phone') && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val('customer_email')), 'Renseignez votre nom, votre téléphone et un e-mail valide.'],
+            ['address', () => val('address') && val('district') && val('city'), t('err_address', 'Renseignez l’adresse ou un repère, le quartier et la ville.')],
+            ['contact', () => val('customer_name') && val('customer_phone') && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val('customer_email')), t('err_contact', 'Renseignez votre nom, votre téléphone et un e-mail valide.')],
         ],
     };
 
@@ -155,11 +159,11 @@
     function show(step, scroll = true) {
         current = step;
         panels.forEach((p) => p.classList.toggle('vis', +p.dataset.step === step));
-        tabs.forEach((t) => {
-            const n = +t.dataset.tab;
-            t.classList.toggle('active', n === step);
-            t.classList.toggle('done', n < step);
-            t.classList.toggle('step-future', n > step);
+        tabs.forEach((tab) => {
+            const n = +tab.dataset.tab;
+            tab.classList.toggle('active', n === step);
+            tab.classList.toggle('done', n < step);
+            tab.classList.toggle('step-future', n > step);
         });
         btnNext.textContent = labels[step];
         btnBack.hidden = step === 1;
@@ -179,7 +183,7 @@
             trackedSubmit = true;
             track('form_submit', { form: 'order', step: 3 });
             btnNext.disabled = true;
-            btnNext.textContent = 'Envoi en cours…';
+            btnNext.textContent = t('sending', 'Envoi en cours…');
             try { localStorage.removeItem(DRAFT_KEY); } catch (e) {}
             form.submit();
         }
@@ -188,10 +192,10 @@
         track('form_step', { form: 'order', step: current - 1 });
         show(current - 1);
     });
-    tabs.forEach((t) => t.addEventListener('click', () => {
-        if (t.classList.contains('done')) {
-            track('form_step', { form: 'order', step: +t.dataset.tab });
-            show(+t.dataset.tab);
+    tabs.forEach((tab) => tab.addEventListener('click', () => {
+        if (tab.classList.contains('done')) {
+            track('form_step', { form: 'order', step: +tab.dataset.tab });
+            show(+tab.dataset.tab);
         }
     }));
     form.addEventListener('keydown', (e) => {
@@ -248,24 +252,24 @@
 
     document.getElementById('geo-btn').addEventListener('click', () => {
         gpsMsg.className = 'gps-status-msg';
-        if (!navigator.geolocation) { gpsMsg.textContent = 'La géolocalisation n’est pas disponible sur cet appareil.'; gpsMsg.classList.add('err'); return; }
+        if (!navigator.geolocation) { gpsMsg.textContent = t('gps_unavailable', 'La géolocalisation n’est pas disponible sur cet appareil.'); gpsMsg.classList.add('err'); return; }
         gpsMsg.textContent = 'Recherche de votre position…'; gpsMsg.classList.add('ok');
         navigator.geolocation.getCurrentPosition(async (pos) => {
             const { latitude, longitude } = pos.coords;
-            form.notes.value = [form.notes.value.trim(), `Position GPS : https://maps.google.com/?q=${latitude.toFixed(6)},${longitude.toFixed(6)}`].filter(Boolean).join('\n');
+            form.notes.value = [form.notes.value.trim(), `${t('gps_note', 'Position GPS :')} https://maps.google.com/?q=${latitude.toFixed(6)},${longitude.toFixed(6)}`].filter(Boolean).join('\n');
             try {
-                const r = await fetch(`${PHOTON}/reverse?lon=${longitude}&lat=${latitude}&lang=fr`);
+                const r = await fetch(`${PHOTON}/reverse?lon=${longitude}&lat=${latitude}&lang=${LANG}`);
                 const f = ((await r.json()).features || [])[0];
                 if (!f || !isCameroon(f.properties)) throw new Error();
                 setAddress(f.properties);
-                gpsMsg.textContent = '✓ Position détectée et ajoutée aux précisions. Vérifiez la rue, le quartier et la ville.';
+                gpsMsg.textContent = t('gps_found', '✓ Position détectée et ajoutée aux précisions. Vérifiez la rue, le quartier et la ville.');
             } catch (e) {
                 refresh(); saveDraft();
-                gpsMsg.textContent = '✓ Position GPS ajoutée aux précisions. Complétez la rue ou un repère, le quartier et la ville.';
+                gpsMsg.textContent = t('gps_added', '✓ Position GPS ajoutée aux précisions. Complétez la rue ou un repère, le quartier et la ville.');
             }
         }, () => {
             gpsMsg.className = 'gps-status-msg err';
-            gpsMsg.textContent = 'Position refusée ou indisponible. Merci de saisir l’adresse ci-dessous.';
+            gpsMsg.textContent = t('gps_denied', 'Position refusée ou indisponible. Merci de saisir l’adresse ci-dessous.');
         }, { timeout: 10000 });
     });
 
@@ -277,7 +281,7 @@
         if (q.length < 4) { acList.classList.remove('open'); return; }
         acTimer = setTimeout(async () => {
             try {
-                const r = await fetch(`${PHOTON}/api/?q=${encodeURIComponent(q)}&limit=6&lang=fr&bbox=${CM_BBOX}`);
+                const r = await fetch(`${PHOTON}/api/?q=${encodeURIComponent(q)}&limit=6&lang=${LANG}&bbox=${CM_BBOX}`);
                 const features = ((await r.json()).features || []).filter((f) => isCameroon(f.properties)).slice(0, 5);
                 acList.innerHTML = '';
                 features.forEach((f) => {

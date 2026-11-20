@@ -26,7 +26,9 @@ class FaqController extends CrudController
     {
         return [
             'question' => ['label' => 'Question', 'type' => 'text', 'rules' => ['required', 'string', 'max:255']],
+            'question_en' => ['label' => 'Question — anglais', 'type' => 'text', 'rules' => ['nullable', 'string', 'max:255'], 'help' => 'Version anglaise ; laisser vide pour afficher le français.'],
             'answer' => ['label' => 'Réponse', 'type' => 'textarea', 'rules' => ['required', 'string', 'max:3000']],
+            'answer_en' => ['label' => 'Réponse — anglais', 'type' => 'textarea', 'rules' => ['nullable', 'string', 'max:3000'], 'help' => 'Version anglaise ; laisser vide pour afficher le français.'],
             'position' => ['label' => 'Ordre d’affichage', 'type' => 'number', 'rules' => ['required', 'integer', 'min:0']],
             'is_published' => ['label' => 'Publiée', 'type' => 'checkbox', 'rules' => ['boolean']],
         ];

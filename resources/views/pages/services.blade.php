@@ -9,8 +9,8 @@
         @foreach ($services as $service)
             <a class="svc-card" href="{{ route('services.show', $service) }}">
                 <span class="ic">{{ $service->icon }}</span>
-                <b>{{ $service->title }}</b>
-                <p>{{ $service->excerpt }}</p>
+                <b>{{ $service->tr('title') }}</b>
+                <p>{{ $service->tr('excerpt') }}</p>
                 <span>Découvrir →</span>
             </a>
         @endforeach

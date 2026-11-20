@@ -39,7 +39,11 @@ class SettingController extends Controller
 
     public function edit(): View
     {
-        return view('admin.settings', ['values' => Setting::all_values(), 'labels' => self::LABELS]);
+        return view('admin.settings', [
+            'values' => Setting::all_values(),
+            'englishValues' => Setting::query()->whereIn('key', Setting::TRANSLATABLE)->pluck('value_en', 'key')->all(),
+            'labels' => self::LABELS,
+        ]);
     }
 
     public function update(Request $request): RedirectResponse
@@ -56,8 +60,22 @@ class SettingController extends Controller
         $rules['garage_maps_url'] = ['nullable', 'url', 'max:300'];
         $rules['shop_maps_url'] = ['nullable', 'url', 'max:300'];
 
-        foreach ($request->validate($rules) as $key => $value) {
-            Setting::updateOrCreate(['key' => $key], ['value' => $value]);
+        foreach (Setting::TRANSLATABLE as $key) {
+            $rules['en.'.$key] = ['nullable', 'string', 'max:300'];
+        }
+
+        $validated = $request->validate($rules);
+        $english = $validated['en'] ?? [];
+        unset($validated['en']);
+
+        foreach ($validated as $key => $value) {
+            $attributes = ['value' => $value];
+
+            if (in_array($key, Setting::TRANSLATABLE, true)) {
+                $attributes['value_en'] = $english[$key] ?? null;
+            }
+
+            Setting::updateOrCreate(['key' => $key], $attributes);
         }
 
         return back()->with('success', 'Paramètres enregistrés.');

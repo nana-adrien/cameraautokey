@@ -13,7 +13,7 @@
         <x-sc icon="far fa-question-circle" title="Vos questions">
             <div class="faq-list wide">
                 @foreach ($faqs as $faq)
-                    <details class="faq-item" @if ($loop->first) open @endif><summary>{{ $faq->question }}</summary><div class="faq-a">{{ $faq->answer }}</div></details>
+                    <details class="faq-item" @if ($loop->first) open @endif><summary>{{ $faq->tr('question') }}</summary><div class="faq-a">{{ $faq->tr('answer') }}</div></details>
                 @endforeach
             </div>
         </x-sc>
