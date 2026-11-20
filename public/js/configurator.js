@@ -1,5 +1,5 @@
 /*
- * Formulaire de demande CAMERAUTOKEY (accueil).
+ * Formulaire de demande CAMER AUTO KEY (accueil).
  * - états visuels des cartes (sélection, interrupteurs)
  * - 3 étapes avec validation par section
  * - récapitulatif « Vos sélections »

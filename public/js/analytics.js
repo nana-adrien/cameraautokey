@@ -1,5 +1,5 @@
 /*
- * Mesure d'audience CAMERAUTOKEY — first-party, sans dépendance externe.
+ * Mesure d'audience CAMER AUTO KEY — first-party, sans dépendance externe.
  * - temps passé par page (page_leave)
  * - formulaires génériques : début, envoi, abandon
  * - le formulaire de demande est suivi par configurator.js (étapes + envoi)

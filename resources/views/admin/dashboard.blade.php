@@ -3,7 +3,7 @@
 
 @section('content')
 <div class="page-head">
-    <div><h1>Bonjour {{ auth()->user()->name }} 👋</h1><p class="muted" style="margin:4px 0 0">Le centre de contrôle de CAMERAUTOKEY : ce qui attend une action, puis l’activité.</p></div>
+    <div><h1>Bonjour {{ auth()->user()->name }} 👋</h1><p class="muted" style="margin:4px 0 0">Le centre de contrôle de CAMER AUTO KEY : ce qui attend une action, puis l’activité.</p></div>
     <div class="quick-actions">
         @if ($features['recruitment'])
             <a href="{{ route('admin.job-offers.create') }}" class="btn btn-dark">＋ Publier une offre</a>

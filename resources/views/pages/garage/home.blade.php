@@ -23,7 +23,7 @@
 
 @push('jsonld')
 <script type="application/ld+json">{!! \App\Support\Seo::json(\App\Support\Seo::garage()) !!}</script>
-<script type="application/ld+json">{!! \App\Support\Seo::json(\App\Support\Seo::faqFromArray(config('garage.faqs'))) !!}</script>
+<script type="application/ld+json">{!! \App\Support\Seo::json(\App\Support\Seo::faqFromArray(\App\Support\Garage::faqs())) !!}</script>
 @endpush
 
 @section('content')
@@ -136,30 +136,6 @@
     </div>
 </section>
 
-{{-- ─── RECRUTEMENT ─── --}}
-<section class="g-section" id="recrutement">
-    <div class="container">
-        <div class="recruit g-recruit">
-            <button type="button" class="gallery-item recruit-flyer" data-full="{{ asset('images/photos/recrutement-mecanicien-3k.webp') }}" data-caption="Recrutement — mécanicien automobile">
-                <img src="{{ asset('images/photos/recrutement-mecanicien-3k.webp') }}" alt="Affiche de recrutement d’un mécanicien automobile chez {{ $settings['garage_name'] }}" width="1600" height="1600" loading="lazy">
-            </button>
-            <div>
-                <span class="garage-auto-eyebrow"><i class="fas fa-briefcase"></i> Nous recrutons</span>
-                <h2 class="g-h2">Mécanicien automobile</h2>
-                <ul class="recruit-list">
-                    <li><i class="fas fa-check-circle"></i> Permis de conduire</li>
-                    <li><i class="fas fa-check-circle"></i> 4 années d’expérience</li>
-                    <li><i class="fas fa-check-circle"></i> Formation reconnue en mécanique automobile</li>
-                </ul>
-                <p style="font-size:14px;margin:16px 0 10px"><b>Envoyez votre CV :</b></p>
-                <div class="hero-actions" style="margin:0">
-                    @if ($gWa)<a href="https://wa.me/{{ $gWa }}" class="btn-red" target="_blank" rel="noopener"><i class="fab fa-whatsapp"></i> {{ $settings['garage_phone'] }}</a>@endif
-                    <a href="mailto:{{ $settings['email'] }}?subject={{ rawurlencode('Candidature mécanicien automobile') }}" class="btn-outline"><i class="far fa-envelope"></i> {{ $settings['email'] }}</a>
-                </div>
-            </div>
-        </div>
-    </div>
-</section>
 
 {{-- ─── FAQ + ACCÈS ─── --}}
 <section class="g-section g-alt">
@@ -170,7 +146,7 @@
                 <h2 class="main-title" style="font-size:28px">Avant de venir au garage</h2>
             </div>
             <div class="faq-list wide">
-                @foreach (config('garage.faqs') as $i => [$q, $a])
+                @foreach (\App\Support\Garage::faqs() as $i => [$q, $a])
                     <details class="faq-item" @if ($i === 0) open @endif><summary>{{ $q }}</summary><div class="faq-a">{{ $a }}</div></details>
                 @endforeach
             </div>

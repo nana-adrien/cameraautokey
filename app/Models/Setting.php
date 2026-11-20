@@ -35,7 +35,24 @@ class Setting extends Model
         'hero_subtitle' => 'Passez sans rendez-vous à la boutique, ou faites venir un technicien.',
     ];
 
-    protected $fillable = ['key', 'value'];
+    /** Réglages dont le texte se traduit (champ EN dans l'administration). */
+    public const TRANSLATABLE = ['address', 'garage_address', 'garage_hours', 'opening_hours', 'hero_title', 'hero_subtitle'];
+
+    public const DEFAULTS_EN = [
+        'company_name' => 'CAMER AUTO KEY',
+        'phone' => '+237 694 02 85 96',
+        'email' => 'camerautokeyy@gmail.com',
+        'garage_name' => '3K AUTO SERVICES SARL',
+        'garage_phone' => '+237 678 12 00 47',
+        'address' => 'Boulevard de la République, Akwa (opposite the former BOCOM head office), Douala',
+        'garage_address' => 'Ndogsimbi, behind the Overline Voyages agency, Douala 5e',
+        'garage_hours' => 'Open from 8:00 am to 5:30 pm',
+        'opening_hours' => 'Open from 8:00 am to 6:00 pm',
+        'hero_title' => 'Key lost, damaged or down to a single copy?',
+        'hero_subtitle' => 'Walk into the shop, or have a technician come to you.',
+    ];
+
+    protected $fillable = ['key', 'value', 'value_en'];
 
     /** @return array<string, string> */
     public static function all_values(): array
@@ -50,9 +67,48 @@ class Setting extends Model
         return (string) (self::all_values()[$key] ?? '');
     }
 
+    /**
+     * Réglages traduits dans la langue courante (l'anglais retombe sur le
+     * français quand la traduction n'a pas été saisie).
+     *
+     * @return array<string, string>
+     */
+    public static function translated_values(): array
+    {
+        $values = self::all_values();
+
+        if (app()->getLocale() === 'fr') {
+            return $values;
+        }
+
+        return array_merge($values, self::en_values());
+    }
+
+    public static function translated(string $key): string
+    {
+        return (string) (self::translated_values()[$key] ?? '');
+    }
+
+    /** @return array<string, string> */
+    public static function en_values(): array
+    {
+        return Cache::rememberForever('settings_en', function () {
+            return array_filter(
+                array_merge(self::DEFAULTS_EN, static::query()->pluck('value_en', 'key')->filter()->all()),
+                fn ($value) => filled($value),
+            );
+        });
+    }
+
     protected static function booted(): void
     {
-        static::saved(fn () => Cache::forget('settings'));
-        static::deleted(fn () => Cache::forget('settings'));
+        static::saved(function () {
+            Cache::forget('settings');
+            Cache::forget('settings_en');
+        });
+        static::deleted(function () {
+            Cache::forget('settings');
+            Cache::forget('settings_en');
+        });
     }
 }

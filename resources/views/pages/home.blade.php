@@ -471,7 +471,7 @@
 {{-- ─── GARAGE AUTO : 3K AUTO SERVICES (le logo de l'en-tête bascule sur 3K dans cette section) ─── --}}
 @php
     $gTel = preg_replace('/\s+/', '', $settings['garage_phone']);
-    $garageServices = array_slice(config('garage.services'), 0, 6, true);
+    $garageServices = array_slice(\App\Support\Garage::services(), 0, 6, true);
 @endphp
 <section class="garage-auto" id="garage-auto" data-brand-switch="garage" aria-labelledby="garage-auto-title">
     <div class="container">

@@ -2,18 +2,21 @@
 
 namespace App\Models;
 
+use App\Models\Concerns\HasTranslations;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 
 class Brand extends Model
 {
+    use HasTranslations;
+
     public const CATEGORIES = [
         'auto' => 'Automobiles',
         'pl' => 'Poids lourds',
         'moto' => 'Motos',
     ];
 
-    protected $fillable = ['name', 'slug', 'category', 'description', 'is_active'];
+    protected $fillable = ['name', 'slug', 'category', 'description', 'description_en', 'is_active'];
 
     protected function casts(): array
     {

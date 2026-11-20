@@ -20,7 +20,7 @@ class Order extends Model
         'reference', 'vehicle_type', 'need', 'key_type', 'desired_key', 'quantity',
         'warranty_extension', 'emergency', 'plate', 'brand_model', 'year',
         'customer_name', 'customer_phone', 'customer_email', 'address', 'district', 'city',
-        'notes', 'estimated_price', 'status', 'technician_id', 'completed_at',
+        'notes', 'estimated_price', 'status', 'technician_id', 'completed_at', 'locale',
     ];
 
     // Le statut est aussi défini côté base, mais l'instance créée en mémoire doit
@@ -53,11 +53,15 @@ class Order extends Model
 
     public function statusLabel(): string
     {
-        return self::STATUSES[$this->status] ?? $this->status ?? 'En attente';
+        $key = 'orders.statuses.'.$this->status;
+
+        return __($key) !== $key ? __($key) : ($this->status ?? __('orders.statuses.pending'));
     }
 
     public function label(string $field): string
     {
-        return config("pricing.{$field}s.{$this->{$field}}.label", $this->{$field});
+        $key = "pricing.{$field}s.{$this->{$field}}.label";
+
+        return __($key) !== $key ? __($key) : (string) $this->{$field};
     }
 }

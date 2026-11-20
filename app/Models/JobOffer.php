@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Models\Concerns\HasTranslations;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -10,7 +11,7 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class JobOffer extends Model
 {
-    use HasFactory;
+    use HasFactory, HasTranslations;
 
     public const COMPANIES = [
         'cak' => 'CAMER AUTO KEY',
@@ -18,8 +19,9 @@ class JobOffer extends Model
     ];
 
     protected $fillable = [
-        'company', 'title', 'slug', 'contract_type', 'location', 'summary',
-        'description', 'requirements', 'closes_at', 'is_published',
+        'company', 'title', 'title_en', 'slug', 'contract_type', 'contract_type_en',
+        'location', 'location_en', 'summary', 'summary_en',
+        'description', 'description_en', 'requirements', 'requirements_en', 'closes_at', 'is_published',
     ];
 
     protected function casts(): array

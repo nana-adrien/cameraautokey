@@ -22,33 +22,33 @@ class Seo
     /** CAMER AUTO KEY — boutique de clés (Akwa). */
     public static function shop(): array
     {
-        $s = Setting::all_values();
+        $s = Setting::translated_values();
 
         return array_filter([
             '@context' => 'https://schema.org',
             '@type' => ['Locksmith', 'AutomotiveBusiness'],
             '@id' => url('/').'#camer-auto-key',
             'name' => $s['company_name'],
-            'description' => 'Copie, codage et remplacement de clés de voitures, camions et motos à Douala : clé mécanique, à puce, télécommande, mains libres et carte de démarrage.',
+            'description' => __('seo.shop.description'),
             'url' => url('/'),
             'logo' => asset('images/logo-camer-auto-key.png'),
             'image' => [asset(config('seo.og_image')), asset('images/photos/facade-camer-auto-key.webp')],
             'telephone' => self::phone($s['phone']),
             'email' => $s['email'] ?: null,
-            'address' => self::address('Boulevard de la République (en face de l’ancienne direction de BOCOM), Akwa'),
+            'address' => self::address(__('seo.shop.street')),
             'geo' => self::geo($s['shop_lat'], $s['shop_lng']),
             'hasMap' => $s['shop_maps_url'] ?: null,
             'areaServed' => self::areaServed(),
             'currenciesAccepted' => 'XAF',
-            'paymentAccepted' => 'Espèces, Orange Money, MTN Mobile Money, Carte bancaire',
-            'priceRange' => 'À partir de 25 000 FCFA',
+            'paymentAccepted' => __('seo.shop.payment'),
+            'priceRange' => __('seo.shop.price_range'),
             'sameAs' => self::sameAs($s),
             'hasOfferCatalog' => [
                 '@type' => 'OfferCatalog',
-                'name' => 'Prestations clés automobiles',
+                'name' => __('seo.shop.catalog'),
                 'itemListElement' => Service::active()->get()->map(fn (Service $service) => [
                     '@type' => 'Offer',
-                    'itemOffered' => ['@type' => 'Service', 'name' => $service->title, 'url' => route('services.show', $service)],
+                    'itemOffered' => ['@type' => 'Service', 'name' => $service->tr('title'), 'url' => route('services.show', $service)],
                     'priceSpecification' => ['@type' => 'PriceSpecification', 'minPrice' => $service->price_from, 'priceCurrency' => 'XAF'],
                 ])->all(),
             ],
@@ -58,25 +58,25 @@ class Seo
     /** 3K AUTO SERVICES — garage (Ndogsimbi). */
     public static function garage(): array
     {
-        $s = Setting::all_values();
+        $s = Setting::translated_values();
 
         return array_filter([
             '@context' => 'https://schema.org',
             '@type' => 'AutoRepair',
             '@id' => route('garage').'#3k-auto-services',
             'name' => $s['garage_name'],
-            'description' => 'Garage automobile à Douala : mécanique générale, entretien et vidange, diagnostic électronique, freinage, alarme, GPS et caméras.',
+            'description' => __('seo.garage.description'),
             'url' => route('garage'),
             'logo' => asset('images/logo-3k-auto-services.webp'),
             'image' => [asset(config('seo.og_image_garage')), asset('images/photos/atelier-cour.webp')],
             'telephone' => self::phone($s['garage_phone']),
-            'address' => self::address('Ndogsimbi, derrière l’agence Overline Voyages, Douala 5e'),
+            'address' => self::address(__('seo.garage.street')),
             'geo' => self::geo($s['garage_lat'], $s['garage_lng']),
             'hasMap' => $s['garage_maps_url'] ?: null,
             'areaServed' => self::areaServed(),
             'currenciesAccepted' => 'XAF',
-            'paymentAccepted' => 'Espèces, Orange Money, MTN Mobile Money',
-            'makesOffer' => collect(config('garage.services'))
+            'paymentAccepted' => __('seo.garage.payment'),
+            'makesOffer' => collect(Garage::services())
                 ->map(fn ($gs, $slug) => ['@type' => 'Offer', 'itemOffered' => ['@type' => 'Service', 'name' => $gs['title'], 'url' => route('garage.service', $slug)]])
                 ->values()->all(),
             'sameAs' => array_values(array_filter([$s['garage_maps_url'] ?? null])) ?: null,
@@ -91,18 +91,18 @@ class Seo
             '@id' => url('/').'#website',
             'name' => Setting::get('company_name'),
             'url' => url('/'),
-            'inLanguage' => 'fr-CM',
+            'inLanguage' => app()->getLocale() === 'fr' ? 'fr-CM' : 'en-CM',
             'publisher' => ['@id' => url('/').'#camer-auto-key'],
         ];
     }
 
     /**
-     * @param array<int, array{0:string, 1:?string}> $items [libellé, url] — le dernier élément est la page courante
-     * @param array{0:string, 1:string}|null $root racine (par défaut : accueil du site des clés)
+     * @param  array<int, array{0:string, 1:?string}>  $items  [libellé, url] — le dernier élément est la page courante
+     * @param  array{0:string, 1:string}|null  $root  racine (par défaut : accueil du site des clés)
      */
     public static function breadcrumb(array $items, ?array $root = null): array
     {
-        $items = array_merge([$root ?? ['Accueil', url('/')]], $items);
+        $items = array_merge([$root ?? [__('common.nav.home'), url('/')]], $items);
 
         return [
             '@context' => 'https://schema.org',
@@ -123,17 +123,17 @@ class Seo
             '@type' => 'Service',
             'name' => $name,
             'description' => $description,
-            'serviceType' => 'Serrurerie automobile',
+            'serviceType' => __('seo.service.service_type'),
             'provider' => ['@id' => url('/').'#camer-auto-key'],
             'areaServed' => self::areaServed(),
             'url' => url()->current(),
-            'offers' => $priceFrom ? ['@type' => 'Offer', 'priceCurrency' => 'XAF', 'price' => $priceFrom, 'description' => 'Prix de départ, confirmé avant intervention'] : null,
+            'offers' => $priceFrom ? ['@type' => 'Offer', 'priceCurrency' => 'XAF', 'price' => $priceFrom, 'description' => __('seo.service.price_note')] : null,
         ]);
     }
 
     public static function brandService(Brand $brand): array
     {
-        return self::service('Clé '.$brand->name.' à Douala', (string) $brand->description);
+        return self::service(__('seo.brand.service_name', ['brand' => $brand->name]), $brand->tr('description'));
     }
 
     /** Prestation du garage : fournie par 3K Auto Services. */

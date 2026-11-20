@@ -8,6 +8,7 @@ use App\Models\JobApplication;
 use App\Models\Order;
 use App\Models\Service;
 use App\Models\Setting;
+use App\Support\Garage;
 use Illuminate\Pagination\Paginator;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\View;
@@ -22,13 +23,13 @@ class AppServiceProvider extends ServiceProvider
 
     public function boot(): void
     {
-        Carbon::setLocale('fr');
+        Carbon::setLocale(config('app.locale'));
         Paginator::defaultView('partials.pagination');
 
         View::composer('layouts.site', function ($view) {
             $view->with([
-                'settings' => Setting::all_values(),
-                'navServices' => Service::active()->get(['title', 'slug']),
+                'settings' => Setting::translated_values(),
+                'navServices' => Service::active()->get(['title', 'title_en', 'slug']),
                 'navBrands' => Brand::active()->get(['name', 'slug', 'category'])->groupBy('category'),
             ]);
         });
@@ -41,11 +42,11 @@ class AppServiceProvider extends ServiceProvider
             ]);
         });
 
-        View::composer('pages.*', fn ($view) => $view->with('settings', Setting::all_values()));
+        View::composer('pages.*', fn ($view) => $view->with('settings', Setting::translated_values()));
 
         View::composer(['layouts.site', 'pages.garage.*'], fn ($view) => $view->with([
-            'settings' => Setting::all_values(),
-            'garageServices' => config('garage.services'),
+            'settings' => Setting::translated_values(),
+            'garageServices' => Garage::services(),
         ]));
     }
 }

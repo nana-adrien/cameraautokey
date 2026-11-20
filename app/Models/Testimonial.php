@@ -2,11 +2,14 @@
 
 namespace App\Models;
 
+use App\Models\Concerns\HasTranslations;
 use Illuminate\Database\Eloquent\Model;
 
 class Testimonial extends Model
 {
-    protected $fillable = ['name', 'city', 'content', 'rating', 'is_published'];
+    use HasTranslations;
+
+    protected $fillable = ['name', 'city', 'content', 'content_en', 'rating', 'is_published'];
 
     protected function casts(): array
     {

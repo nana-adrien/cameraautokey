@@ -2,12 +2,15 @@
 
 namespace App\Models;
 
+use App\Models\Concerns\HasTranslations;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 
 class Service extends Model
 {
-    protected $fillable = ['title', 'slug', 'icon', 'excerpt', 'content', 'price_from', 'position', 'is_active'];
+    use HasTranslations;
+
+    protected $fillable = ['title', 'title_en', 'slug', 'icon', 'excerpt', 'excerpt_en', 'content', 'content_en', 'price_from', 'position', 'is_active'];
 
     protected function casts(): array
     {
