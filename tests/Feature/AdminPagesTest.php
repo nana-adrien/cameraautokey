@@ -3,6 +3,8 @@
 namespace Tests\Feature;
 
 use App\Models\ContactMessage;
+use App\Models\JobApplication;
+use App\Models\JobOffer;
 use App\Models\Order;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -57,7 +59,7 @@ class AdminPagesTest extends TestCase
             ->assertOk()
             ->assertSee('CAMER AUTO KEY')
             ->assertSee('images/favicon-64.png')
-            ->assertSee('admin.css?v=4');
+            ->assertSee('admin.css?v=5');
     }
 
     public function test_confirmation_page_offers_pdf_download(): void
@@ -84,6 +86,43 @@ class AdminPagesTest extends TestCase
         $response->assertOk();
         $response->assertHeader('Content-Type', 'application/pdf');
         $this->assertStringStartsWith('%PDF-', $response->getContent());
+    }
+
+    public function test_dashboard_lists_everything_waiting_for_an_action(): void
+    {
+        $admin = User::factory()->create(['is_admin' => true]);
+        $this->makeOrder()->forceFill(['emergency' => true])->save();
+        ContactMessage::create([
+            'type' => 'professionnel',
+            'name' => 'Garage Akwa',
+            'email' => 'pro@example.com',
+            'message' => 'Nous cherchons un partenaire.',
+        ]);
+        $offer = JobOffer::factory()->create(['title' => 'Technicien clés auto']);
+        JobApplication::factory()->for($offer)->create(['name' => 'Paul Candidat']);
+        JobApplication::factory()->for($offer)->create(['read_at' => now()]);
+        JobOffer::factory()->create(['is_published' => false]);
+
+        $this->actingAs($admin)->get(route('admin.dashboard'))
+            ->assertOk()
+            ->assertSee('À traiter maintenant')
+            ->assertSee('Jean Test')
+            ->assertSee('Urgence')
+            ->assertSee('Garage Akwa')
+            ->assertSee('Paul Candidat · Technicien clés auto')
+            ->assertSee('Technicien clés auto')
+            ->assertSee('1 brouillon(s)')
+            ->assertSee(route('admin.job-offers.create'));
+    }
+
+    public function test_dashboard_shows_empty_inbox_when_nothing_is_waiting(): void
+    {
+        $admin = User::factory()->create(['is_admin' => true]);
+
+        $this->actingAs($admin)->get(route('admin.dashboard'))
+            ->assertOk()
+            ->assertSee('Rien en attente')
+            ->assertSee('Aucune offre en ligne');
     }
 
     private function makeOrder(): Order
