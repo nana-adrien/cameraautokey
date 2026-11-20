@@ -35,6 +35,7 @@
     </div>
     <div class="tb-right">
         <a class="tb-phone" href="tel:{{ $tel }}"><i class="fas fa-phone-alt"></i> {{ $settings['phone'] }}</a>
+        @include('partials.theme-toggle')
         <div class="lang-pick">
             <button type="button" class="lang-btn" aria-label="{{ __('common.lang.switch') }}">{{ __('common.lang.short_'.app()->getLocale()) }} <span class="lang-arr">▾</span></button>
             <div class="lang-drop">
@@ -254,6 +255,7 @@
 @endif
 
 <script src="{{ asset('js/site.js') }}?v=2"></script>
+<script src="{{ asset('js/theme.js') }}?v=1"></script>
 @stack('scripts')
 </body>
 </html>
