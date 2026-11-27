@@ -37,19 +37,7 @@
     <div class="card">
         <div class="card-title">{{ __('admin.analytics.per_day') }} <span class="muted" style="font-weight:600;font-size:.8rem">{{ $visitors }} visiteur(s)</span></div>
         @if ($visitors > 0)
-            @php $max = max(1, $chart->max('value')); @endphp
-            <div class="chart {{ $days > 30 ? 'compact' : '' }}">
-                @foreach ($chart as $point)
-                    <div class="col">
-                        <div class="bar" style="height: {{ max(2, $point['value'] / $max * 85) }}%">@if ($point['value'])<span>{{ $point['value'] }}</span>@endif</div>
-                        @if ($days === 7 || $loop->index % ($days > 30 ? 7 : 3) === 0)
-                            <div class="lbl">{{ $point['label'] }}</div>
-                        @else
-                            <div class="lbl">&nbsp;</div>
-                        @endif
-                    </div>
-                @endforeach
-            </div>
+            <x-admin.bar-chart :points="$chart" :compact="$days > 30" :label-every="$days === 7 ? 1 : ($days > 30 ? 7 : 3)" />
         @else
             <p class="muted" style="margin:0">{{ __('admin.analytics.no_visits') }}</p>
         @endif

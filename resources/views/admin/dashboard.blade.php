@@ -116,15 +116,7 @@
 <div class="grid-2">
     <div class="card">
         <div class="card-title">{{ __('admin.dashboard.chart_title') }}</div>
-        @php $max = max(1, $chart->max('value')); @endphp
-        <div class="chart">
-            @foreach ($chart as $point)
-                <div class="col">
-                    <div class="bar" style="height: {{ max(2, $point['value'] / $max * 85) }}%">@if ($point['value'])<span>{{ $point['value'] }}</span>@endif</div>
-                    <div class="lbl">{{ $point['label'] }}</div>
-                </div>
-            @endforeach
-        </div>
+        <x-admin.bar-chart :points="$chart" />
     </div>
     <div class="card">
         <div class="card-title">{{ __('admin.dashboard.status_title') }}</div>

@@ -9,6 +9,7 @@ use App\Models\JobOffer;
 use App\Models\Order;
 use App\Services\DemoFeatures;
 use App\Services\TelegramNotifier;
+use App\Support\DailySeries;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Collection;
 use Illuminate\View\View;
@@ -153,10 +154,6 @@ class DashboardController extends Controller
             ->groupBy(fn (Order $o) => $o->created_at->toDateString())
             ->map->count();
 
-        return collect(range(0, 13))->map(function (int $i) use ($since, $perDay): array {
-            $day = $since->copy()->addDays($i);
-
-            return ['label' => $day->translatedFormat('d M'), 'value' => $perDay[$day->toDateString()] ?? 0];
-        });
+        return DailySeries::fill($since, 14, $perDay);
     }
 }

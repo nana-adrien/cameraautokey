@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Models\AnalyticsEvent;
 use App\Models\AnalyticsPageView;
 use App\Models\AnalyticsVisit;
+use App\Support\DailySeries;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
 
@@ -46,12 +47,16 @@ class AnalyticsController extends Controller
         $pageViewsCount = (clone $pageViews)->count();
         $averageDuration = (clone $pageViews)->whereNotNull('duration_ms')->avg('duration_ms');
 
-        $started = (clone $events)->where('name', 'form_start')->distinct()->count('visit_id');
-        $submitted = (clone $events)->where('name', 'form_submit')->distinct()->count('visit_id');
-        $startedBeforeGrace = (clone $events)->where('name', 'form_start')
-            ->where('occurred_at', '<=', now()->subMinutes(30))
+        // Nombre de visites distinctes ayant déclenché l'événement (filtre optionnel).
+        $visitsWith = fn (string $name, ?callable $filter = null): int => (clone $events)
+            ->where('name', $name)
+            ->when($filter, $filter)
             ->distinct()
             ->count('visit_id');
+
+        $started = $visitsWith('form_start');
+        $submitted = $visitsWith('form_submit');
+        $startedBeforeGrace = $visitsWith('form_start', fn ($q) => $q->where('occurred_at', '<=', now()->subMinutes(30)));
         $abandoned = max(0, $startedBeforeGrace - $submitted);
         $conversionRate = $started > 0 ? (int) round($submitted / $started * 100) : 0;
 
@@ -60,14 +65,7 @@ class AnalyticsController extends Controller
             ->groupBy('day')
             ->pluck('total', 'day');
 
-        $chart = collect(range(0, $days - 1))->map(function (int $i) use ($from, $perDay, $days) {
-            $day = $from->copy()->addDays($i);
-
-            return [
-                'label' => $day->translatedFormat($days > 30 ? 'd/m' : 'd M'),
-                'value' => (int) ($perDay[$day->toDateString()] ?? 0),
-            ];
-        });
+        $chart = DailySeries::fill($from, $days, $perDay, $days > 30 ? 'd/m' : 'd M');
 
         $topPages = (clone $pageViews)
             ->selectRaw('path, COUNT(*) as views, AVG(duration_ms) as avg_duration')
@@ -97,8 +95,8 @@ class AnalyticsController extends Controller
 
         $funnel = [
             ['label' => __('admin.analytics.funnel_step_started'), 'value' => $started],
-            ['label' => __('admin.analytics.funnel_step_location'), 'value' => (clone $events)->where('name', 'form_step')->where('step', '>=', 2)->distinct()->count('visit_id')],
-            ['label' => __('admin.analytics.funnel_step_review'), 'value' => (clone $events)->where('name', 'form_step')->where('step', '>=', 3)->distinct()->count('visit_id')],
+            ['label' => __('admin.analytics.funnel_step_location'), 'value' => $visitsWith('form_step', fn ($q) => $q->where('step', '>=', 2))],
+            ['label' => __('admin.analytics.funnel_step_review'), 'value' => $visitsWith('form_step', fn ($q) => $q->where('step', '>=', 3))],
             ['label' => __('admin.analytics.funnel_step_sent'), 'value' => $submitted],
         ];
 
