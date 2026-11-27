@@ -44,9 +44,9 @@ class CatalogController extends Controller
     private function sharedBlocks(): array
     {
         return [
-            'faqs' => Faq::where('is_published', true)->orderBy('position')->take(5)->get(),
+            'faqs' => Faq::published()->take(5)->get(),
             'brands' => Brand::active()->get(),
-            'testimonials' => Testimonial::where('is_published', true)->latest()->take(2)->get(),
+            'testimonials' => Testimonial::published()->take(2)->get(),
         ];
     }
 }

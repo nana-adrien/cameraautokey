@@ -29,7 +29,7 @@ class PageController extends Controller
 
     public function faq(): View
     {
-        return view('pages.faq', ['faqs' => Faq::where('is_published', true)->orderBy('position')->get()]);
+        return view('pages.faq', ['faqs' => Faq::published()->get()]);
     }
 
     public function contact(): View

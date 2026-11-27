@@ -44,8 +44,8 @@ class DashboardController extends Controller
                 'orders_late' => Order::where('status', 'pending')->where('created_at', '<', $lateBefore)->count(),
                 'orders_emergency' => Order::where('status', 'pending')->where('emergency', true)->count(),
                 'orders_in_progress' => ($statusCounts['assigned'] ?? 0) + ($statusCounts['in_progress'] ?? 0),
-                'messages_unread' => ContactMessage::whereNull('read_at')->count(),
-                'applications_new' => JobApplication::whereNull('read_at')->count(),
+                'messages_unread' => ContactMessage::unread()->count(),
+                'applications_new' => JobApplication::unread()->count(),
                 'offers_open' => JobOffer::open()->count(),
             ],
             'inbox' => $this->inbox($features, $lateBefore),
@@ -91,7 +91,7 @@ class DashboardController extends Controller
         }
 
         if ($features['messages']) {
-            $items = $items->concat(ContactMessage::whereNull('read_at')->latest()->take(15)->get()
+            $items = $items->concat(ContactMessage::unread()->latest()->take(15)->get()
                 ->map(fn (ContactMessage $message): array => [
                     'kind' => $message->typeLabel(),
                     'icon' => '✉️',
@@ -104,7 +104,7 @@ class DashboardController extends Controller
         }
 
         if ($features['recruitment']) {
-            $items = $items->concat(JobApplication::with('jobOffer:id,title,title_en')->whereNull('read_at')->latest()->take(15)->get()
+            $items = $items->concat(JobApplication::with('jobOffer:id,title,title_en')->unread()->latest()->take(15)->get()
                 ->map(fn (JobApplication $application): array => [
                     'kind' => __('admin.dashboard.kind_application'),
                     'icon' => '📄',
@@ -131,7 +131,7 @@ class DashboardController extends Controller
     {
         return [
             'offers' => JobOffer::open()
-                ->withCount(['applications', 'applications as new_applications_count' => fn ($q) => $q->whereNull('read_at')])
+                ->withCount(['applications', 'applications as new_applications_count' => fn ($q) => $q->unread()])
                 ->orderByRaw('closes_at is null, closes_at')
                 ->take(6)
                 ->get(),

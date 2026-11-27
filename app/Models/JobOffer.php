@@ -46,6 +46,11 @@ class JobOffer extends Model
             ->where(fn (Builder $q) => $q->whereNull('closes_at')->orWhereDate('closes_at', '>=', today()));
     }
 
+    public function isOpen(): bool
+    {
+        return static::query()->open()->whereKey($this->getKey())->exists();
+    }
+
     public function companyLabel(): string
     {
         return self::COMPANIES[$this->company] ?? $this->company;

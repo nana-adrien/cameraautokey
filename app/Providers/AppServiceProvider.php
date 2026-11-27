@@ -37,8 +37,8 @@ class AppServiceProvider extends ServiceProvider
         View::composer('layouts.admin', function ($view) {
             $view->with([
                 'pendingOrders' => Order::where('status', 'pending')->count(),
-                'unreadMessages' => ContactMessage::whereNull('read_at')->count(),
-                'newApplications' => JobApplication::whereNull('read_at')->count(),
+                'unreadMessages' => ContactMessage::unread()->count(),
+                'newApplications' => JobApplication::unread()->count(),
             ]);
         });
 

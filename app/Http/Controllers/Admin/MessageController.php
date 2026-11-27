@@ -25,9 +25,7 @@ class MessageController extends Controller
 
     public function show(ContactMessage $message): View
     {
-        if (! $message->read_at) {
-            $message->update(['read_at' => now()]);
-        }
+        $message->markAsRead();
 
         return view('admin.messages.show', compact('message'));
     }

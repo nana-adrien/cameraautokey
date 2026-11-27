@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use App\Models\Concerns\HasTranslations;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 
 class Testimonial extends Model
@@ -14,6 +15,11 @@ class Testimonial extends Model
     protected function casts(): array
     {
         return ['is_published' => 'boolean', 'rating' => 'integer'];
+    }
+
+    public function scopePublished(Builder $query): Builder
+    {
+        return $query->where('is_published', true)->latest();
     }
 
     public function initials(): string
