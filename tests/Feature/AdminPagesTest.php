@@ -88,6 +88,27 @@ class AdminPagesTest extends TestCase
         $this->assertStringStartsWith('%PDF-', $response->getContent());
     }
 
+    public function test_delete_buttons_ask_for_a_translated_confirmation(): void
+    {
+        $admin = User::factory()->create(['is_admin' => true]);
+        $order = $this->makeOrder();
+        $message = ContactMessage::create([
+            'type' => 'contact',
+            'name' => 'Marie Test',
+            'email' => 'marie@example.com',
+            'message' => 'Bonjour, je souhaite un devis.',
+        ]);
+
+        $this->actingAs($admin);
+
+        foreach ([route('admin.orders.show', $order), route('admin.messages.show', $message)] as $url) {
+            $this->get($url)
+                ->assertOk()
+                ->assertSee('onsubmit="return confirm(\'Supprimer', false)
+                ->assertDontSee('confirm(__(', false);
+        }
+    }
+
     public function test_dashboard_lists_everything_waiting_for_an_action(): void
     {
         $admin = User::factory()->create(['is_admin' => true]);

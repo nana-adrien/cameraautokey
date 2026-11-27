@@ -30,10 +30,7 @@
                 @endforeach
                 <td class="actions">
                     <a href="{{ route("admin.$routeName.edit", $record->id) }}" class="btn btn-light btn-sm">{{ __('admin.crud.edit') }}</a>
-                    <form method="POST" action="{{ route("admin.$routeName.destroy", $record->id) }}" onsubmit="return confirm(__('admin.crud.delete_confirm'))">
-                        @csrf @method('DELETE')
-                        <button class="btn btn-danger btn-sm">{{ __('admin.crud.delete') }}</button>
-                    </form>
+                    <x-admin.delete-form :action="route('admin.'.$routeName.'.destroy', $record->id)" :confirm="__('admin.crud.delete_confirm')" button-class="btn btn-danger btn-sm" />
                 </td>
             </tr>
         @empty

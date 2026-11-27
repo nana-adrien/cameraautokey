@@ -70,10 +70,7 @@
             </div>
             <button class="btn btn-primary" style="justify-content:center">{{ __('admin.crud.save') }}</button>
         </form>
-        <form method="POST" action="{{ route('admin.orders.destroy', $order) }}" onsubmit="return confirm(__('admin.orders.delete_confirm'))">
-            @csrf @method('DELETE')
-            <button class="btn btn-danger" style="width:100%;justify-content:center">{{ __('admin.orders.delete') }}</button>
-        </form>
+        <x-admin.delete-form :action="route('admin.orders.destroy', $order)" :confirm="__('admin.orders.delete_confirm')" :label="__('admin.orders.delete')" button-style="width:100%;justify-content:center" />
     </div>
 </div>
 @endsection

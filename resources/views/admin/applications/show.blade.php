@@ -7,7 +7,7 @@
     <div class="actions">
         <a href="{{ route('admin.applications.cv', $application) }}" class="btn btn-dark">{{ __('admin.applications.download_cv') }}</a>
         <a href="mailto:{{ $application->email }}" class="btn btn-light">{{ __('admin.messages.reply') }}</a>
-        <form method="POST" action="{{ route('admin.applications.destroy', $application) }}" onsubmit="return confirm(__('admin.applications.delete_confirm'))">@csrf @method('DELETE')<button class="btn btn-danger">{{ __('admin.crud.delete') }}</button></form>
+        <x-admin.delete-form :action="route('admin.applications.destroy', $application)" :confirm="__('admin.applications.delete_confirm')" />
     </div>
 </div>
 <div class="card">
