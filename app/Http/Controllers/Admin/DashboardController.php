@@ -8,6 +8,7 @@ use App\Models\JobApplication;
 use App\Models\JobOffer;
 use App\Models\Order;
 use App\Services\DemoFeatures;
+use App\Services\TelegramNotifier;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Collection;
 use Illuminate\View\View;
@@ -58,8 +59,7 @@ class DashboardController extends Controller
             'statusCounts' => $statusCounts,
             'chart' => $this->ordersChart(),
             'telegram' => [
-                'configured' => (string) config('services.telegram.bot_token') !== ''
-                    && (string) config('services.telegram.chat_id') !== '',
+                'configured' => app(TelegramNotifier::class)->isConfigured(),
                 'locked' => DemoFeatures::isLocked('telegram'),
             ],
             'lockedFeatures' => collect(config('demo.locked'))->map(fn (string $feature): string => DemoFeatures::label($feature)),
