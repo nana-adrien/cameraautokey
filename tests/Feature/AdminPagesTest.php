@@ -85,6 +85,7 @@ class AdminPagesTest extends TestCase
 
         $response->assertOk();
         $response->assertHeader('Content-Type', 'application/pdf');
+        $response->assertHeader('Content-Disposition', 'attachment; filename="message-'.$message->id.'.pdf"');
         $this->assertStringStartsWith('%PDF-', $response->getContent());
     }
 

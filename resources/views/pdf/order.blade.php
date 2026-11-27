@@ -8,37 +8,14 @@
     ];
     $statusColor = $statusColors[$order->status] ?? '#5b6478';
 @endphp
-<!DOCTYPE html>
-<html lang="fr">
-<head>
-    <meta charset="utf-8">
-    <title>Demande {{ $order->reference }}</title>
-    <style>
-        @page { margin: 30px 34px 58px; }
-        * { box-sizing: border-box; }
-        body { margin: 0; font-family: "DejaVu Sans", sans-serif; font-size: 10.5px; color: #1a2540; line-height: 1.45; }
-        .header { width: 100%; border-collapse: collapse; margin-bottom: 18px; }
-        .header td { vertical-align: middle; }
-        .logo { width: 58px; height: 58px; }
-        .brand { font-size: 17px; font-weight: bold; color: #1a2f5e; letter-spacing: .4px; }
-        .brand small { display: block; font-size: 8.5px; font-weight: normal; color: #6b7a99; letter-spacing: .2px; margin-top: 2px; }
-        .company { text-align: right; font-size: 8.6px; color: #6b7a99; line-height: 1.55; }
-        .rule { height: 3px; background: #d6262e; margin: 0 0 20px; }
-        .title { font-size: 18px; font-weight: bold; color: #1a2f5e; margin: 0 0 2px; }
-        .subtitle { color: #6b7a99; font-size: 9.5px; margin: 0 0 16px; }
-        .meta { width: 100%; border-collapse: collapse; margin-bottom: 18px; }
-        .meta td { background: #f5f6fa; border: 1px solid #dde3ee; padding: 8px 10px; }
-        .meta .label { display: block; font-size: 7.6px; text-transform: uppercase; letter-spacing: .08em; color: #6b7a99; }
-        .meta .value { display: block; font-size: 11px; font-weight: bold; color: #1a2f5e; margin-top: 2px; }
-        .section { margin-bottom: 14px; page-break-inside: avoid; }
-        .section-title { font-size: 8.2px; font-weight: bold; text-transform: uppercase; letter-spacing: .1em; color: #1a2f5e; border-bottom: 1px solid #dde3ee; padding-bottom: 4px; margin-bottom: 8px; }
+@extends('pdf.layout')
+
+@section('title', 'Demande '.$order->reference)
+
+@section('styles')
         .grid { width: 100%; border-collapse: collapse; }
         .grid td { width: 50%; vertical-align: top; padding-right: 14px; }
         .grid td:last-child { padding-right: 0; padding-left: 14px; }
-        .kv { width: 100%; border-collapse: collapse; }
-        .kv td { padding: 3px 0; vertical-align: top; font-size: 9.8px; }
-        .kv .k { width: 38%; color: #6b7a99; }
-        .kv .v { font-weight: bold; color: #1a2540; }
         .items { width: 100%; border-collapse: collapse; margin-top: 4px; }
         .items th { background: #1a2f5e; color: #fff; text-align: left; font-size: 8px; text-transform: uppercase; letter-spacing: .07em; padding: 7px 9px; }
         .items td { border-bottom: 1px solid #dde3ee; padding: 7px 9px; font-size: 9.8px; }
@@ -50,28 +27,9 @@
         .note { background: #f5f6fa; border-left: 3px solid #d6262e; padding: 8px 10px; color: #1a2540; font-size: 9.4px; white-space: pre-line; }
         .status { display: inline-block; padding: 3px 9px; border-radius: 9px; font-size: 8.6px; font-weight: bold; color: #fff; background: {{ $statusColor }}; }
         .terms { margin-top: 16px; font-size: 8.4px; color: #6b7a99; line-height: 1.55; }
-        .footer { position: fixed; bottom: -38px; left: 0; right: 0; border-top: 1px solid #dde3ee; padding-top: 7px; font-size: 7.8px; color: #6b7a99; }
-        .footer .right { text-align: right; }
-    </style>
-</head>
-<body>
-    <table class="header">
-        <tr>
-            <td style="width:70px">
-                @if ($logo)<img class="logo" src="{{ $logo }}" alt="">@endif
-            </td>
-            <td>
-                <div class="brand">{{ $settings['company_name'] }}<small>Clés auto · Programmation · Douala</small></div>
-            </td>
-            <td class="company">
-                {{ $settings['address'] }}<br>
-                {{ $settings['phone'] }} · {{ $settings['email'] }}<br>
-                {{ $settings['opening_hours'] }}
-            </td>
-        </tr>
-    </table>
-    <div class="rule"></div>
+@endsection
 
+@section('content')
     <h1 class="title">Fiche de demande d’intervention</h1>
     <p class="subtitle">Document récapitulatif de la demande enregistrée sur {{ $settings['company_name'] }}.</p>
 
@@ -173,14 +131,4 @@
         La carte grise du véhicule et une pièce d’identité au même nom sont demandées. Garantie : 1 mois, ou 12 mois avec l’option.
         Ce document est un récapitulatif de demande, il ne vaut pas facture.
     </div>
-
-    <div class="footer">
-        <table style="width:100%">
-            <tr>
-                <td>{{ $settings['company_name'] }} · {{ $settings['phone'] }} · {{ $settings['email'] }}</td>
-                <td class="right">Généré le {{ $generatedAt->translatedFormat('d/m/Y à H:i') }}</td>
-            </tr>
-        </table>
-    </div>
-</body>
-</html>
+@endsection

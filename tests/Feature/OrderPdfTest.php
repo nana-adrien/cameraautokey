@@ -31,6 +31,8 @@ class OrderPdfTest extends TestCase
 
         $response->assertOk();
         $response->assertHeader('Content-Type', 'application/pdf');
+        $response->assertHeader('Content-Disposition', 'inline; filename="demande-'.$order->reference.'.pdf"');
+        $response->assertHeader('Cache-Control', 'no-store, private');
         $this->assertStringStartsWith('%PDF-', $response->getContent());
     }
 
@@ -43,6 +45,7 @@ class OrderPdfTest extends TestCase
 
         $response->assertOk();
         $response->assertHeader('Content-Type', 'application/pdf');
+        $response->assertHeader('Content-Disposition', 'attachment; filename="demande-'.$order->reference.'.pdf"');
     }
 
     private function makeOrder(): Order
