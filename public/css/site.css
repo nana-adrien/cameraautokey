@@ -689,6 +689,7 @@ a.chip:hover { border-color: var(--red); color: var(--red); }
 .site-footer a:hover { color: #fff; }
 .site-footer p { margin: 0 0 15px; line-height: 1.8; }
 .ft-widgets { display: grid; grid-template-columns: 1fr 1fr 1.6fr 1.2fr; gap: 30px; padding: 40px 0 35px; }
+.ft-widgets-garage { grid-template-columns: 1fr 1.1fr 1.1fr 1.2fr; }
 .ft-title { color: #fff; font-family: var(--fb); font-size: 14px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 25px; padding-bottom: 15px; position: relative; }
 .ft-title::after { content: ""; position: absolute; bottom: 0; left: 0; width: 22px; height: 2px; background: var(--red); }
 .ft-links { list-style: none; }

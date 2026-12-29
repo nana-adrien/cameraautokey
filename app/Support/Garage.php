@@ -12,7 +12,7 @@ use Illuminate\Http\Request;
 class Garage
 {
     /** Pages communes aux deux entreprises : « ?entreprise=3k » les affiche avec le menu du garage. */
-    public const SHARED_ROUTES = ['contact', 'careers.index', 'about', 'professionals', 'become-technician'];
+    public const SHARED_ROUTES = ['contact', 'careers.index', 'about', 'professionals', 'become-technician', 'legal'];
 
     /** Domaine propre au garage (GARAGE_DOMAIN), ou null s'il reste sur le site de la boutique. */
     public static function domain(): ?string

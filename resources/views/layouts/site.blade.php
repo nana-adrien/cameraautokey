@@ -1,5 +1,4 @@
 @php
-    $tel = preg_replace('/\s+/', '', $settings['phone']);
     $telBe = preg_replace('/\s+/', '', $settings['phone_secondary']);
     // Entreprise affichée : elle choisit la barre du haut, le logo, le menu et l'icône d'onglet.
     $isGarage = \App\Support\Garage::isCurrent(request());
@@ -105,66 +104,28 @@
 {{-- ─── FOOTER ─── --}}
 <footer class="site-footer">
     <div class="container">
+        {{-- L'entreprise affichée d'abord, l'autre ensuite --}}
         <div class="ft-brands">
-            <a href="{{ route('home') }}" class="ft-brand">
-                <img src="{{ asset('images/logo-camer-auto-key-160.png') }}" alt="{{ __('common.brand.logo_alt', ['name' => $settings['company_name']]) }}" width="64" height="64" loading="lazy">
-                <span><b>{{ $settings['company_name'] }}</b>{{ __('common.footer.tagline_shop') }} · {{ $settings['phone'] }}</span>
-            </a>
-            <a href="{{ route('garage') }}" class="ft-brand">
-                <img src="{{ asset('images/logo-3k-auto-services.webp') }}" alt="{{ __('common.brand.logo_alt', ['name' => $settings['garage_name']]) }}" width="64" height="64" loading="lazy">
-                <span><b>{{ $settings['garage_name'] }}</b>{{ __('common.footer.tagline_garage') }} · {{ $settings['garage_phone'] }}</span>
-            </a>
+            @foreach ($isGarage ? ['garage', 'shop'] : ['shop', 'garage'] as $company)
+                @php($companyName = $settings[$company === 'garage' ? 'garage_name' : 'company_name'])
+                <a href="{{ route($company === 'garage' ? 'garage' : 'home') }}" class="ft-brand">
+                    <img src="{{ asset($company === 'garage' ? 'images/logo-3k-auto-services.webp' : 'images/logo-camer-auto-key-160.png') }}" alt="{{ __('common.brand.logo_alt', ['name' => $companyName]) }}" width="64" height="64" loading="lazy">
+                    <span><b>{{ $companyName }}</b>{{ __('common.footer.tagline_'.$company) }} · {{ $settings[$company === 'garage' ? 'garage_phone' : 'phone'] }}</span>
+                </a>
+            @endforeach
         </div>
-        <div class="ft-widgets">
-            <div>
-                <div class="ft-title">{{ __('common.footer.navigation') }}</div>
-                <ul class="ft-links">
-                    <li><a href="{{ route('home') }}">– {{ __('common.footer.home') }}</a></li>
-                    <li><a href="{{ route('orders.track') }}">– {{ __('common.footer.track') }}</a></li>
-                    <li><a href="{{ \App\Support\Garage::sharedRoute('about') }}">– {{ __('common.footer.about') }}</a></li>
-                    <li><a href="{{ route('terms') }}">– {{ __('common.footer.terms') }}</a></li>
-                    <li><a href="{{ route('brands.index') }}">– {{ __('common.footer.brands') }}</a></li>
-                    <li><a href="{{ $isGarage ? route('garage.faq') : route('faq') }}">– {{ __('common.footer.faq') }}</a></li>
-                    <li><a href="{{ \App\Support\Garage::sharedRoute('contact') }}">– {{ __('common.footer.contact') }}</a></li>
-                    <li><a href="{{ \App\Support\Garage::sharedRoute('careers.index') }}">– {{ __('common.footer.careers') }}</a></li>
-                    <li><a href="{{ \App\Support\Garage::sharedRoute('become-technician') }}">– {{ __('common.footer.become') }}</a></li>
-                    <li><a href="{{ route('legal') }}">– {{ __('common.footer.legal') }}</a></li>
-                </ul>
-            </div>
-            <div>
-                <div class="ft-title">{{ __('common.footer.services') }}</div>
-                <ul class="ft-links">
-                    @foreach ($navServices as $s)
-                        <li><a href="{{ route('services.show', $s) }}">– {{ $s->tr('title') }}</a></li>
-                    @endforeach
-                    <li><a href="{{ route('garage') }}">– {{ __('common.footer.garage') }}</a></li>
-                    <li><a href="{{ \App\Support\Garage::sharedRoute('professionals') }}">– {{ __('common.footer.professionals') }}</a></li>
-                </ul>
-            </div>
-            <div>
-                <div class="ft-title">{{ __('common.footer.brands_title') }}</div>
-                <div class="ft-sub">{{ __('common.footer.cars') }}</div>
-                <div class="bt-pills">
-                    @foreach ($navBrands['auto'] ?? [] as $b)
-                        <a href="{{ route('brands.show', $b) }}">{{ $b->name }}</a>
-                    @endforeach
-                </div>
-                <div class="ft-sub">{{ __('common.footer.trucks_bikes') }}</div>
-                <div class="bt-pills">
-                    @foreach (collect($navBrands['pl'] ?? [])->merge($navBrands['moto'] ?? []) as $b)
-                        <a href="{{ route('brands.show', $b) }}">{{ $b->name }}</a>
-                    @endforeach
-                </div>
-            </div>
+        <div @class(['ft-widgets', 'ft-widgets-garage' => $isGarage])>
+            @include($isGarage ? 'partials.footer.garage-columns' : 'partials.footer.shop-columns')
             <div>
                 <div class="ft-title">{{ __('common.footer.reach') }}</div>
                 <ul class="ft-address">
-                    <li><i class="fas fa-phone-alt"></i><a href="tel:{{ $tel }}">{{ $settings['phone'] }}</a></li>
-                    @if ($settings['phone_secondary'])
+                    <li><i class="fas fa-phone-alt"></i><a href="tel:{{ preg_replace('/\s+/', '', $barPhone) }}">{{ $barPhone }}</a></li>
+                    @if (! $isGarage && $settings['phone_secondary'])
                         <li><i class="fas fa-phone-alt"></i><a href="tel:{{ $telBe }}">{{ $settings['phone_secondary'] }}</a></li>
                     @endif
                     <li><i class="fas fa-envelope"></i><a href="mailto:{{ $barEmail }}">{{ $barEmail }}</a></li>
-                    <li><i class="fas fa-map-marker-alt"></i><span>{{ $settings['address'] }}</span></li>
+                    <li><i class="fas fa-map-marker-alt"></i><span>{{ $settings[$isGarage ? 'garage_address' : 'address'] }}</span></li>
+                    <li><i class="far fa-clock"></i><span>{{ $settings[$isGarage ? 'garage_hours' : 'opening_hours'] }}</span></li>
                 </ul>
                 <p style="margin:16px 0 0">{{ __('common.footer.newsletter') }}</p>
                 <form class="ft-news" method="POST" action="{{ route('newsletter') }}" data-track-form="newsletter">
@@ -175,13 +136,16 @@
                 @if (session('newsletter'))
                     <p style="color:#4ade80;margin:0">{{ session('newsletter') }}</p>
                 @endif
-                <div class="ft-social">
-                    @foreach (['facebook' => 'fab fa-facebook-f', 'instagram' => 'fab fa-instagram', 'tiktok' => 'fab fa-tiktok', 'youtube' => 'fab fa-youtube'] as $network => $icon)
-                        @if ($settings['social_'.$network])
-                            <a href="{{ $settings['social_'.$network] }}" aria-label="{{ __('common.footer.social_aria', ['company' => $settings['company_name'], 'network' => ucfirst($network)]) }}" target="_blank" rel="noopener me"><i class="{{ $icon }}"></i></a>
-                        @endif
-                    @endforeach
-                </div>
+                {{-- Les réseaux sociaux enregistrés sont ceux de la boutique --}}
+                @unless ($isGarage)
+                    <div class="ft-social">
+                        @foreach (['facebook' => 'fab fa-facebook-f', 'instagram' => 'fab fa-instagram', 'tiktok' => 'fab fa-tiktok', 'youtube' => 'fab fa-youtube'] as $network => $icon)
+                            @if ($settings['social_'.$network])
+                                <a href="{{ $settings['social_'.$network] }}" aria-label="{{ __('common.footer.social_aria', ['company' => $settings['company_name'], 'network' => ucfirst($network)]) }}" target="_blank" rel="noopener me"><i class="{{ $icon }}"></i></a>
+                            @endif
+                        @endforeach
+                    </div>
+                @endunless
             </div>
         </div>
 
@@ -189,14 +153,14 @@
             <div class="ft-box">
                 <div>
                     <h4>{{ __('common.footer.technician_title') }}</h4>
-                    <p>{{ __('common.footer.technician_text', ['company' => $settings[$isGarage ? 'garage_name' : 'company_name']]) }}</p>
+                    <p>{{ __($isGarage ? 'common.footer.technician_text_garage' : 'common.footer.technician_text', ['company' => $settings[$isGarage ? 'garage_name' : 'company_name']]) }}</p>
                 </div>
                 <a href="{{ \App\Support\Garage::sharedRoute('become-technician') }}" class="btn-ft">{{ __('common.footer.technician_cta') }}</a>
             </div>
             <div class="ft-box">
                 <div>
                     <h4>{{ __('common.footer.pros_title') }}</h4>
-                    <p>{{ __('common.footer.pros_text') }}</p>
+                    <p>{{ __($isGarage ? 'common.footer.pros_text_garage' : 'common.footer.pros_text') }}</p>
                 </div>
                 <a href="{{ \App\Support\Garage::sharedRoute('professionals') }}" class="btn-ft">{{ __('common.footer.pros_cta') }}</a>
             </div>
@@ -204,10 +168,10 @@
     </div>
     <div class="ft-trust">
         <span><i class="fas fa-shield-alt"></i>{{ __('common.footer.trust_insured') }}</span>
-        <span><i class="fas fa-map-marker-alt"></i>{{ __('common.footer.trust_area') }}</span>
+        <span><i class="fas fa-map-marker-alt"></i>{{ __($isGarage ? 'common.footer.trust_area_garage' : 'common.footer.trust_area') }}</span>
         <span><i class="fas fa-star"></i>{{ __('common.footer.trust_clients') }}</span>
     </div>
-    <div class="ft-copy">© Copyright {{ date('Y') }} {{ $settings['company_name'] }} — {{ __('common.footer.rights') }} · <a href="{{ route('legal') }}">{{ __('common.footer.legal') }}</a></div>
+    <div class="ft-copy">© Copyright {{ date('Y') }} {{ $settings[$isGarage ? 'garage_name' : 'company_name'] }} — {{ __('common.footer.rights') }} · <a href="{{ \App\Support\Garage::sharedRoute('legal') }}">{{ __('common.footer.legal') }}</a></div>
 </footer>
 
 @if ($barWhatsapp = $settings[$isGarage ? 'garage_whatsapp' : 'whatsapp'])

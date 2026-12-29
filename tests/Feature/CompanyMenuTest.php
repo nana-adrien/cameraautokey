@@ -26,6 +26,7 @@ class CompanyMenuTest extends TestCase
             'professionnels' => ['professionals', []],
             'devenir intervenant' => ['become-technician', []],
             'FAQ' => ['faq', []],
+            'mentions légales' => ['legal', []],
             'toutes les offres' => ['careers.index', []],
             'offres CAMER AUTO KEY' => ['careers.index', ['entreprise' => 'cak']],
         ];
@@ -45,6 +46,7 @@ class CompanyMenuTest extends TestCase
             'FAQ du garage' => ['garage.faq', []],
             'rendez-vous' => ['garage.appointment', []],
             'réalisations' => ['garage.gallery', []],
+            'mentions légales du garage' => ['legal', ['entreprise' => '3k']],
         ];
     }
 
@@ -73,10 +75,31 @@ class CompanyMenuTest extends TestCase
         foreach (['home' => [], 'garage' => ['entreprise' => '3k']] as $home => $parameters) {
             preg_match('/<ul class="nav-links".*?<\/header>/s', $this->get(route($home))->assertOk()->getContent(), $menu);
 
-            foreach (Garage::SHARED_ROUTES as $route) {
+            // Les mentions légales sont dans le pied de page, pas dans le menu.
+            foreach (array_diff(Garage::SHARED_ROUTES, ['legal']) as $route) {
                 $this->assertStringContainsString('href="'.route($route, $parameters).'"', $menu[0]);
             }
         }
+    }
+
+    public function test_footer_follows_the_displayed_company(): void
+    {
+        $garage = $this->footer(route('contact', ['entreprise' => '3k']));
+        $this->assertStringContainsString('href="tel:+237678120047"', $garage);
+        $this->assertStringContainsString('Ndogsimbi, derrière', $garage);
+        $this->assertStringContainsString('href="'.route('garage.service', 'freinage').'"', $garage);
+        $this->assertStringContainsString('href="'.route('legal', ['entreprise' => '3k']).'"', $garage);
+        $this->assertMatchesRegularExpression('/© Copyright \d{4} 3K AUTO SERVICES SARL/', $garage);
+        $this->assertStringNotContainsString('href="'.route('orders.track').'"', $garage);
+        $this->assertStringNotContainsString('href="'.route('brands.index').'"', $garage);
+        $this->assertStringNotContainsString('facebook.com/camerautokeyy', $garage);
+
+        $shop = $this->footer(route('contact'));
+        $this->assertStringContainsString('href="tel:+237694028596"', $shop);
+        $this->assertStringContainsString('href="'.route('brands.index').'"', $shop);
+        $this->assertStringContainsString('facebook.com/camerautokeyy', $shop);
+        $this->assertMatchesRegularExpression('/© Copyright \d{4} CAMER AUTO KEY/', $shop);
+        $this->assertStringNotContainsString('href="'.route('garage.service', 'freinage').'"', $shop);
     }
 
     public function test_message_sent_from_the_garage_names_the_garage(): void
@@ -110,6 +133,13 @@ class CompanyMenuTest extends TestCase
     {
         $this->get(route('become-technician', ['entreprise' => '3k']))->assertSee('name="subject" value="3K AUTO SERVICES SARL"', false);
         $this->get(route('become-technician'))->assertDontSee('name="subject"', false);
+    }
+
+    private function footer(string $url): string
+    {
+        preg_match('/<footer class="site-footer">.*?<\/footer>/s', $this->get($url)->assertOk()->getContent(), $footer);
+
+        return $footer[0];
     }
 
     private function assertShopMenu(string $url): void
