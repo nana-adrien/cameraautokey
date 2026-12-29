@@ -1,0 +1,17 @@
+# Hébergement mutualisé (LWS) : la racine du domaine est la racine du projet.
+# Tout passe par public/ ; .env, .git, storage/ et le code restent inaccessibles.
+Options -Indexes
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # Validation des certificats Let's Encrypt
+    RewriteRule ^\.well-known/acme-challenge/ - [L]
+
+    RewriteRule ^(?!public/)(.*)$ public/$1 [L]
+</IfModule>
+
+# Sans réécriture d'URL, rien ne doit être servi.
+<IfModule !mod_rewrite.c>
+    Require all denied
+</IfModule>
