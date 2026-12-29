@@ -183,6 +183,16 @@ return [
         ],
     ],
 
+    'not_found' => [
+        'seo_title' => 'Page not found',
+        'shop_title' => 'This key doesn’t open any door',
+        'garage_title' => 'You took the wrong exit',
+        'text' => 'The page you’re looking for doesn’t exist or has moved. Start again from the home page, or call us and we’ll help.',
+        'shop_cta' => 'Back to home',
+        'garage_cta' => 'Back to the garage',
+        'links' => 'Useful pages',
+    ],
+
     'flash' => [
         'newsletter' => 'Thank you, you are subscribed!',
         'contact_sent' => 'Thank you! Your message has been sent. We will reply shortly.',

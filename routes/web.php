@@ -134,3 +134,6 @@ Route::prefix('admin')->name('admin.')->group(function () {
         });
     });
 });
+
+// Adresse inconnue : passer par une route garde la langue du visiteur sur la page 404.
+Route::fallback(fn () => abort(404));

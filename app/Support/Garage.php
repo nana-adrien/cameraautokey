@@ -12,12 +12,12 @@ use Illuminate\Http\Request;
 class Garage
 {
     /**
-     * La page affichée appartient-elle au garage 3K ? Pages du garage,
-     * liste de recrutement filtrée sur 3K et offres d'emploi du garage.
+     * La page affichée appartient-elle au garage 3K ? Pages du garage
+     * (adresses inconnues comprises), liste de recrutement filtrée sur 3K et offres d'emploi du garage.
      */
     public static function isCurrent(Request $request): bool
     {
-        if ($request->routeIs('garage', 'garage.*')) {
+        if ($request->routeIs('garage', 'garage.*') || $request->is('garage-3k-auto-services/*')) {
             return true;
         }
 

@@ -183,6 +183,16 @@ return [
         ],
     ],
 
+    'not_found' => [
+        'seo_title' => 'Page introuvable',
+        'shop_title' => 'Cette clé n’ouvre aucune porte',
+        'garage_title' => 'Vous avez pris la mauvaise sortie',
+        'text' => 'La page demandée n’existe pas ou a changé d’adresse. Repartez de l’accueil ou appelez-nous, on vous aide.',
+        'shop_cta' => 'Retour à l’accueil',
+        'garage_cta' => 'Retour au garage',
+        'links' => 'Pages utiles',
+    ],
+
     'flash' => [
         'newsletter' => 'Merci, vous êtes inscrit(e) !',
         'contact_sent' => 'Merci ! Votre message a bien été envoyé. Nous vous répondons rapidement.',

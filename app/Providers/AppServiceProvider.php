@@ -47,7 +47,7 @@ class AppServiceProvider extends ServiceProvider
             ]);
         });
 
-        View::composer('pages.*', fn ($view) => $view->with('settings', Setting::translated_values()));
+        View::composer(['pages.*', 'errors::404'], fn ($view) => $view->with('settings', Setting::translated_values()));
 
         View::composer(['layouts.site', 'pages.garage.*'], fn ($view) => $view->with([
             'settings' => Setting::translated_values(),
