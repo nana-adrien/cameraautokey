@@ -15,7 +15,7 @@
         ['cour-atelier.webp', __('garage.page.captions.yard')],
         ['vidange-moteur.webp', __('garage.page.captions.oil')],
         ['installation-camera-360.webp', __('garage.page.captions.camera')],
-        ['pont-elevateur-toyota.webp', __('garage.page.captions.hilux')],
+        ['toyota-sur-pont.webp', __('garage.page.captions.hilux')],
         ['diagnostic-sur-tablette.webp', __('garage.page.captions.tablet')],
         ['equipe-camer-auto-key.webp', __('garage.page.captions.team')],
         ['echange-atelier-ponts.webp', __('garage.page.captions.exchange')],
