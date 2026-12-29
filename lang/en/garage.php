@@ -120,6 +120,7 @@ return [
             'camera' => 'Installing a 360° camera',
             'hilux' => 'Toyota Hilux on the lift',
             'tablet' => 'Diagnosis on a tablet',
+            'dashboard' => 'Work on the dashboard',
             'team' => 'The garage team',
             'exchange' => 'Meeting a fellow mechanic between two lifts',
             'visit' => 'Visiting the Nord Reprog workshop',
@@ -149,6 +150,19 @@ return [
         'message' => 'The problem you noticed, or any details',
         'submit' => 'Send my request',
         'sent' => 'Your appointment request has been sent. The garage will call you to confirm the time slot.',
+    ],
+
+    // Page « Atelier et réalisations » (pages/garage/gallery.blade.php).
+    'gallery' => [
+        'seo_title' => 'Our garage work in Douala, in pictures',
+        'seo_description' => 'Mechanics, oil changes, diagnostics, 360° cameras: the work of the 3K Auto Services garage in pictures, with the workshop and the team in Ndogsimbi, Douala.',
+        'title' => 'Workshop and our work',
+        'title_html' => 'Workshop and <em>our work</em>',
+        'subtitle' => 'Vehicles we have worked on, the workshop and the team. <strong>Tap a photo to enlarge it.</strong>',
+        'enlarge' => 'Enlarge: :caption',
+        'all' => 'See all photos',
+        'work' => ['sub' => 'Our work', 'title' => 'Jobs done at the garage'],
+        'workshop' => ['sub' => 'The workshop', 'title' => 'The place and the team'],
     ],
 
     'faq_page' => [

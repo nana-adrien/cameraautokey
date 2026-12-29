@@ -104,7 +104,7 @@ class LocalizationTest extends TestCase
             route('home'), route('services.index'), route('services.show', $service), route('brands.index'),
             route('brands.show', $brand), route('garage'), route('garage.service', 'freinage'), route('about'),
             route('professionals'), route('become-technician'), route('careers.index'), route('careers.show', $offer),
-            route('faq'), route('garage.faq'), route('garage.appointment'), route('about', ['entreprise' => '3k']), route('contact'), route('orders.track'), route('terms'), route('legal'),
+            route('faq'), route('garage.faq'), route('garage.gallery'), route('garage.appointment'), route('about', ['entreprise' => '3k']), route('contact'), route('orders.track'), route('terms'), route('legal'),
         ];
 
         $this->withHeader('Accept-Language', 'en-US,en;q=0.9');

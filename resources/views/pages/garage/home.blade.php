@@ -7,18 +7,7 @@
 
 @php
     $directions = \App\Support\GoogleMaps::forPlace('garage')['directions'];
-    $atelier = [
-        ['f150-pont-elevateur.webp', __('garage.page.captions.lift')],
-        ['mecanicien-sous-capot.webp', __('garage.page.captions.hood')],
-        ['cour-garage.webp', __('garage.page.captions.yard')],
-        ['vidange-moteur.webp', __('garage.page.captions.oil')],
-        ['installation-camera-360.webp', __('garage.page.captions.camera')],
-        ['toyota-sur-pont.webp', __('garage.page.captions.hilux')],
-        ['diagnostic-sur-tablette.webp', __('garage.page.captions.tablet')],
-        ['equipe-camer-auto-key.webp', __('garage.page.captions.team')],
-        ['echange-atelier-ponts.webp', __('garage.page.captions.exchange')],
-        ['visite-nord-reprog.webp', __('garage.page.captions.visit')],
-    ];
+    $atelier = array_merge(...array_values(\App\Support\Garage::gallery()));
 @endphp
 
 @push('jsonld')
@@ -104,13 +93,14 @@
             <h2 class="main-title">{{ __('garage.page.workshop_title') }}</h2>
         </div>
         <div class="gallery-grid cols-5">
-            @foreach ($atelier as [$file, $caption])
-                <button type="button" class="gallery-item" data-full="{{ asset('images/photos/'.$file) }}" data-caption="{{ $caption }}">
-                    <img src="{{ asset('images/photos/thumbs/'.$file) }}" alt="{{ $caption }}" loading="lazy" width="800" height="600">
-                    <span class="gallery-cap"><i class="fas fa-search-plus"></i> {{ $caption }}</span>
+            @foreach (array_slice($atelier, 0, 5) as $photo)
+                <button type="button" class="gallery-item" data-full="{{ asset('images/photos/'.$photo['file']) }}" data-caption="{{ $photo['caption'] }}">
+                    <img src="{{ asset('images/photos/thumbs/'.$photo['file']) }}" alt="{{ $photo['caption'] }}" loading="lazy" width="800" height="600">
+                    <span class="gallery-cap"><i class="fas fa-search-plus"></i> {{ $photo['caption'] }}</span>
                 </button>
             @endforeach
         </div>
+        <div style="text-align:center;margin-top:24px"><a href="{{ route('garage.gallery') }}" class="btn-outline" style="display:inline-flex">{{ __('garage.gallery.all') }} →</a></div>
     </div>
 </section>
 

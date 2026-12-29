@@ -120,6 +120,7 @@ return [
             'camera' => 'Installation d’une caméra 360°',
             'hilux' => 'Toyota Hilux sur pont',
             'tablet' => 'Diagnostic sur tablette',
+            'dashboard' => 'Intervention au tableau de bord',
             'team' => 'L’équipe du garage',
             'exchange' => 'Échange avec un confrère, entre deux ponts',
             'visit' => 'En visite à l’atelier Nord Reprog',
@@ -149,6 +150,19 @@ return [
         'message' => 'Le problème constaté ou vos précisions',
         'submit' => 'Envoyer ma demande',
         'sent' => 'Votre demande de rendez-vous est bien envoyée. Le garage vous appelle pour confirmer le créneau.',
+    ],
+
+    // Page « Atelier et réalisations » (pages/garage/gallery.blade.php).
+    'gallery' => [
+        'seo_title' => 'Réalisations du garage à Douala, en photos',
+        'seo_description' => 'Mécanique, vidange, diagnostic, caméra 360° : les travaux du garage 3K Auto Services en photos, avec l’atelier et l’équipe de Ndogsimbi, à Douala.',
+        'title' => 'Atelier et réalisations',
+        'title_html' => 'Atelier et <em>réalisations</em>',
+        'subtitle' => 'Des véhicules passés entre nos mains, l’atelier et l’équipe. <strong>Touchez une photo pour l’agrandir.</strong>',
+        'enlarge' => 'Agrandir : :caption',
+        'all' => 'Voir toutes les photos',
+        'work' => ['sub' => 'Nos réalisations', 'title' => 'Des travaux faits au garage'],
+        'workshop' => ['sub' => 'L’atelier', 'title' => 'Les lieux et l’équipe'],
     ],
 
     'faq_page' => [

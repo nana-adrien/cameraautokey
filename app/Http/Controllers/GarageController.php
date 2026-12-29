@@ -13,6 +13,11 @@ class GarageController extends Controller
         return view('pages.garage.home');
     }
 
+    public function gallery(): View
+    {
+        return view('pages.garage.gallery', ['groups' => Garage::gallery()]);
+    }
+
     public function faq(): View
     {
         return view('pages.garage.faq');

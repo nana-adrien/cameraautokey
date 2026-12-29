@@ -17,7 +17,7 @@ class SeoController extends Controller
         $garageUrls = collect(Garage::slugs())
             ->map(fn ($slug) => [route('garage.service', $slug), '0.8', 'monthly', null])
             ->prepend([route('garage'), '0.9', 'monthly', null])
-            ->push([route('garage.appointment'), '0.8', 'yearly', null], [route('garage.faq'), '0.6', 'monthly', null]);
+            ->push([route('garage.gallery'), '0.7', 'monthly', null], [route('garage.appointment'), '0.8', 'yearly', null], [route('garage.faq'), '0.6', 'monthly', null]);
 
         $urls = collect([
             [route('home'), '1.0', 'weekly', null],

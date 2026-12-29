@@ -11,7 +11,7 @@ return [
         'garage' => '3K Garage',
         'garage_services' => 'Services',
         'all_garage_services' => 'All services →',
-        'workshop' => 'Workshop',
+        'workshop' => 'Workshop and our work',
         'access' => 'Contact & directions',
         'who_we_are' => 'Who we are',
         'job_offers' => 'Job offers',

@@ -18,11 +18,11 @@
         </div>
     </div>
 </li>
-<li @class(['has-sub', 'nav-active' => request()->routeIs('about')])>
+<li @class(['has-sub', 'nav-active' => request()->routeIs('about', 'garage.gallery')])>
     <a href="{{ route('about', ['entreprise' => '3k']) }}">{{ __('common.nav.about') }}</a>
     <div class="sub-menu">
         <a href="{{ route('about', ['entreprise' => '3k']) }}" @class(['current' => request()->routeIs('about')])>{{ __('common.nav.who_we_are') }}</a>
-        <a href="{{ route('garage') }}#atelier">{{ __('common.nav.workshop') }}</a>
+        <a href="{{ route('garage.gallery') }}" @class(['current' => request()->routeIs('garage.gallery')])>{{ __('common.nav.workshop') }}</a>
     </div>
 </li>
 <li><a href="{{ route('professionals', ['entreprise' => '3k']) }}" @class(['nav-active' => request()->routeIs('professionals')]) @if (request()->routeIs('professionals')) aria-current="page" @endif>{{ __('common.nav.professionals') }}</a></li>

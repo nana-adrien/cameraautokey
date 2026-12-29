@@ -34,4 +34,24 @@ return [
         'carrosserie' => ['icon' => 'fas fa-paint-roller', 'photo' => 'cour-garage.webp'],
     ],
 
+    // Page « Atelier et réalisations » : [photo, légende dans garage.page.captions, prestation liée ou null].
+    // Chaque photo existe en grand (images/photos) et en vignette (images/photos/thumbs).
+    'gallery' => [
+        'work' => [
+            ['f150-pont-elevateur.webp', 'lift', 'mecanique-generale'],
+            ['toyota-sur-pont.webp', 'hilux', 'suspension-direction-pneus'],
+            ['vidange-moteur.webp', 'oil', 'vidange-entretien'],
+            ['diagnostic-sur-tablette.webp', 'tablet', 'diagnostic-auto'],
+            ['installation-camera-360.webp', 'camera', 'cameras-ecrans'],
+            ['mecanicien-sous-capot.webp', 'hood', 'diagnostic-auto'],
+            ['programmation-tableau-de-bord.webp', 'dashboard', 'electricite-alarme-gps'],
+        ],
+        'workshop' => [
+            ['cour-garage.webp', 'yard', null],
+            ['equipe-camer-auto-key.webp', 'team', null],
+            ['echange-atelier-ponts.webp', 'exchange', null],
+            ['visite-nord-reprog.webp', 'visit', null],
+        ],
+    ],
+
 ];

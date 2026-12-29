@@ -832,7 +832,7 @@ input:focus-visible, select:focus-visible, textarea:focus-visible, button:focus-
 /* ─── Page Garage 3K (dans le site principal) ─── */
 .g-hero .hero-content { max-width: 720px; }
 .g-section { padding: 70px 0; }
-.g-alt { background: var(--light, #f5f6f8); }
+.g-alt { background: var(--off); }
 .g-services { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 18px; }
 .g-service-card { display: flex; flex-direction: column; gap: 8px; background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 22px; color: inherit; transition: transform .18s, box-shadow .18s, border-color .18s; }
 .g-service-card:hover { transform: translateY(-3px); box-shadow: 0 10px 28px rgba(0,0,0,.08); border-color: var(--red); }

@@ -101,6 +101,7 @@ Route::domain($shopDomain)->group(function () {
 Route::domain($garageDomain ?? $shopDomain)->prefix($garageDomain === null ? 'garage-3k-auto-services' : '')->controller(GarageController::class)->group(function () {
     Route::get('/', 'home')->name('garage');
     Route::get('/prestations/{slug}', 'service')->where('slug', '[a-z0-9-]+')->middleware('feature:garage_services')->name('garage.service');
+    Route::get('/realisations', 'gallery')->name('garage.gallery');
     Route::get('/faq', 'faq')->middleware('feature:info_pages')->name('garage.faq');
     Route::get('/rendez-vous', [AppointmentController::class, 'create'])->name('garage.appointment');
     Route::post('/rendez-vous', [AppointmentController::class, 'store'])->middleware('throttle:5,1')->name('garage.appointment.store');

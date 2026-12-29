@@ -90,6 +90,20 @@ class Garage
         return array_keys(config('garage.services'));
     }
 
+    /**
+     * Photos du garage : travaux réalisés (work), puis atelier et équipe (workshop).
+     *
+     * @return array<string, array<int, array{file: string, caption: string, service: ?string}>>
+     */
+    public static function gallery(): array
+    {
+        return array_map(fn (array $photos): array => array_map(fn (array $photo): array => [
+            'file' => $photo[0],
+            'caption' => __('garage.page.captions.'.$photo[1]),
+            'service' => $photo[2],
+        ], $photos), config('garage.gallery'));
+    }
+
     /** @return array<int, array{0:string, 1:string}> */
     public static function faqs(): array
     {

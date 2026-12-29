@@ -11,7 +11,7 @@ return [
         'garage' => 'Garage 3K',
         'garage_services' => 'Prestations',
         'all_garage_services' => 'Toutes les prestations →',
-        'workshop' => 'L’atelier',
+        'workshop' => 'Atelier et réalisations',
         'access' => 'Contact & accès',
         'who_we_are' => 'Qui sommes-nous ?',
         'job_offers' => 'Offres d’emploi',

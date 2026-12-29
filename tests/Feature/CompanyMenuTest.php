@@ -44,6 +44,7 @@ class CompanyMenuTest extends TestCase
             'devenir intervenant du garage' => ['become-technician', ['entreprise' => '3k']],
             'FAQ du garage' => ['garage.faq', []],
             'rendez-vous' => ['garage.appointment', []],
+            'réalisations' => ['garage.gallery', []],
         ];
     }
 
@@ -83,6 +84,20 @@ class CompanyMenuTest extends TestCase
         $this->get(route('contact', ['entreprise' => '3k']))->assertSee('name="company" value="3K AUTO SERVICES SARL"', false)
             ->assertSee('<div class="breadcrumb"><a href="'.route('garage').'"', false);
         $this->get(route('contact'))->assertDontSee('name="company"', false);
+    }
+
+    public function test_workshop_menu_opens_the_gallery_with_existing_photos(): void
+    {
+        $this->get(route('garage'))->assertSee('<a href="'.route('garage.gallery').'"', false)->assertDontSee('#atelier"', false);
+
+        $page = $this->get(route('garage.gallery'))->assertOk();
+
+        foreach (array_merge(...array_values(Garage::gallery())) as $photo) {
+            $page->assertSee($photo['caption']);
+            $this->assertFileExists(public_path('images/photos/'.$photo['file']));
+            $this->assertFileExists(public_path('images/photos/thumbs/'.$photo['file']));
+            $this->assertTrue($photo['service'] === null || Garage::service($photo['service']) !== null);
+        }
     }
 
     public function test_garage_has_its_own_faq_page(): void
