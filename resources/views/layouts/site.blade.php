@@ -216,7 +216,7 @@
     </a>
 @endif
 
-<script src="{{ asset('js/site.js') }}?v=5"></script>
+<script src="{{ asset('js/site.js') }}?v=6"></script>
 <script src="{{ asset('js/theme.js') }}?v=1"></script>
 @stack('scripts')
 </body>

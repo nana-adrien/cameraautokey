@@ -36,10 +36,16 @@
         if (slides.length < 2) return;
         let i = [...slides].findIndex((s) => s.classList.contains('active'));
         if (i < 0) { i = 0; slides[0].classList.add('active'); }
-        setInterval(() => {
-            slides[i].classList.remove('active');
+        setInterval(async () => {
+            if (document.hidden) return;
+            const previous = slides[i];
+            const next = slides[(i + 1) % slides.length];
+            // Photo décodée avant d'apparaître : aucun à-coup pendant le fondu.
+            try { await next.querySelector('img').decode(); } catch (e) { return; }
             i = (i + 1) % slides.length;
-            slides[i].classList.add('active');
+            previous.classList.replace('active', 'leaving');
+            next.classList.add('active');
+            setTimeout(() => previous.classList.remove('leaving'), 1500);
         }, 6000);
     });
 })();
