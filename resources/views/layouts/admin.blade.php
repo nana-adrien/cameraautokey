@@ -10,7 +10,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@500;600;700;800;900&family=Barlow+Condensed:wght@700;800;900&family=DM+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
     @include('partials.theme-init')
-    <link rel="stylesheet" href="{{ asset('css/admin.css') }}?v=11">
+    <link rel="stylesheet" href="{{ asset('css/admin.css') }}?v=12">
 </head>
 <body data-loading="{{ __('admin.crud.loading') }}" data-failed="{{ __('admin.crud.failed') }}" data-expired="{{ __('admin.crud.expired') }}">
 <div class="app">
@@ -63,7 +63,7 @@
                         <a href="{{ route('locale.switch', $locale) }}" hreflang="{{ $locale }}" @class(['active' => app()->isLocale($locale)])>{{ strtoupper($locale) }}</a>
                     @endforeach
                 </nav>
-                <form method="POST" action="{{ route('admin.logout') }}">@csrf<button class="btn btn-light btn-sm"><i class="fas fa-sign-out-alt" aria-hidden="true"></i> {{ __('admin.layout.logout') }}</button></form>
+                <form method="POST" action="{{ route('admin.logout') }}">@csrf<button class="btn btn-light btn-sm logout" title="{{ __('admin.layout.logout') }}" aria-label="{{ __('admin.layout.logout') }}"><i class="fas fa-sign-out-alt" aria-hidden="true"></i> <span>{{ __('admin.layout.logout') }}</span></button></form>
             </div>
         </header>
         <div class="content">

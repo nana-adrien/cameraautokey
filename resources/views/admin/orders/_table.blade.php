@@ -15,7 +15,7 @@
                 <td class="actions"><a href="{{ route('admin.orders.show', $order) }}" class="btn btn-light btn-sm">{{ __('admin.orders.open') }}</a><a href="{{ route('admin.orders.pdf', $order) }}" class="btn btn-light btn-sm">{{ __('admin.orders.pdf') }}</a></td>
             </tr>
         @empty
-            <tr><td colspan="9" class="muted" style="text-align:center;padding:30px">{{ __('admin.orders.empty') }}</td></tr>
+            <x-empty-row cols="9" icon="clipboard-list" :title="__('admin.empty.orders')" :text="__('admin.empty.orders_text')" />
         @endforelse
         </tbody>
     </table>

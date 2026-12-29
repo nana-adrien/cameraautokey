@@ -23,7 +23,7 @@
                 <td class="actions"><a href="{{ route('admin.appointments.show', $a) }}" class="btn btn-light btn-sm">{{ __('admin.orders.open') }}</a></td>
             </tr>
         @empty
-            <tr><td colspan="6" class="muted" style="text-align:center;padding:30px">{{ __('admin.appointments.empty') }}</td></tr>
+            <x-empty-row cols="6" icon="calendar-check" :title="__('admin.empty.appointments')" :text="__('admin.empty.appointments_text')" />
         @endforelse
         </tbody>
     </table>

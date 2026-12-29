@@ -3,132 +3,113 @@
 
 @php
     $formatDuration = function ($ms) {
-        $ms = (int) $ms;
-        if ($ms <= 0) return '—';
-        $seconds = (int) round($ms / 1000);
+        $seconds = (int) round((int) $ms / 1000);
+        if ($seconds <= 0) return '—';
         if ($seconds < 60) return $seconds.' s';
-        $minutes = intdiv($seconds, 60);
-        $rest = $seconds % 60;
-        return $minutes.' min'.($rest ? ' '.$rest.' s' : '');
+        return intdiv($seconds, 60).' min'.($seconds % 60 ? ' '.($seconds % 60).' s' : '');
     };
+    $number = fn ($value): string => number_format($value, 0, ',', ' ');
+    $against = __('admin.analytics.against_previous');
+    $noData = __('admin.analytics.empty_period_text');
+    $pagePath = fn (string $path): string => $path === '/' ? __('admin.analytics.home') : '/'.ltrim($path, '/');
 @endphp
 
 @section('content')
 <div class="page-head">
     <div>
         <h1>{{ __('admin.dashboard.analytics_title') }}</h1>
-        <p class="muted" style="margin:4px 0 0">{{ __('admin.analytics.since', ['date' => $from->format('d/m/Y')]) }}</p>
-    </div>
-    <div class="range">
-        @foreach ([7 => __('admin.analytics.days_7'), 30 => __('admin.analytics.days_30'), 90 => __('admin.analytics.days_90')] as $value => $label)
-            <a href="{{ route('admin.analytics', ['days' => $value]) }}" @class(['btn', 'btn-sm', $days === $value ? 'btn-dark' : 'btn-light'])>{{ $label }}</a>
-        @endforeach
+        <p class="muted" style="margin:4px 0 0">{{ __('admin.analytics.range', ['from' => $period->from->translatedFormat('j F Y'), 'to' => $period->to->translatedFormat('j F Y')]) }}</p>
     </div>
 </div>
 
+<div class="period card">
+    <nav class="segments" aria-label="{{ __('admin.analytics.period') }}">
+        @foreach (\App\Support\StatsPeriod::PRESETS as $preset)
+            <a href="{{ route('admin.analytics', ['period' => $preset]) }}" @class(['active' => $period->key === $preset]) @if ($period->key === $preset) aria-current="true" @endif>{{ __('admin.analytics.presets.'.$preset) }}</a>
+        @endforeach
+        @foreach ($years as $year)
+            <a href="{{ route('admin.analytics', ['period' => $year]) }}" @class(['active' => $period->key === (string) $year]) @if ($period->key === (string) $year) aria-current="true" @endif>{{ $year }}</a>
+        @endforeach
+    </nav>
+    <form method="GET" class="period-dates">
+        <label>{{ __('admin.orders.from') }} <input type="date" name="from" value="{{ $period->from->toDateString() }}" max="{{ today()->toDateString() }}" required></label>
+        <label>{{ __('admin.orders.to') }} <input type="date" name="to" value="{{ $period->to->toDateString() }}" max="{{ today()->toDateString() }}" required></label>
+        <button class="btn btn-dark btn-sm"><i class="fas fa-check" aria-hidden="true"></i> {{ __('admin.analytics.apply') }}</button>
+    </form>
+</div>
+
+<h2 class="section-title">{{ __('admin.analytics.section_activity') }}</h2>
+<div class="grid-eq">
+    <x-chart id="orders" :title="__('admin.analytics.orders_received')" :points="$ordersChart" :total="$number($totals['orders'])" color="var(--viz-1)" :empty-title="__('admin.analytics.empty_orders')" :empty-text="$noData" />
+    <x-chart id="revenue" :title="__('admin.analytics.revenue')" :points="$revenueChart" :total="\App\Support\Money::fcfa($totals['revenue'])" unit="FCFA" color="var(--viz-3)" :empty-title="__('admin.analytics.empty_revenue')" :empty-text="__('admin.analytics.empty_revenue_text')" />
+    <x-donut id="statuses" :title="__('admin.dashboard.status_title')" :items="$statuses" :caption="__('admin.analytics.orders_unit')" :empty-title="__('admin.analytics.empty_orders')" :empty-text="$noData" />
+    <x-donut id="needs" :title="__('admin.analytics.needs')" :items="$needs" :caption="__('admin.analytics.orders_unit')" :empty-title="__('admin.analytics.empty_orders')" :empty-text="$noData" />
+</div>
+
+<h2 class="section-title">{{ __('admin.analytics.section_audience') }}</h2>
 <div class="stats">
-    <div class="card stat"><span class="ic" style="background:var(--tint-blue)"><i class="fas fa-users" aria-hidden="true"></i></span><div><div class="val">{{ number_format($visitors, 0, ',', ' ') }}</div><div class="lbl">{{ __('admin.analytics.unique_visitors') }}</div></div></div>
-    <div class="card stat"><span class="ic" style="background:var(--tint-red)"><i class="fas fa-eye" aria-hidden="true"></i></span><div><div class="val">{{ number_format($pageViewsCount, 0, ',', ' ') }}</div><div class="lbl">{{ __('admin.analytics.page_views') }}</div></div></div>
-    <div class="card stat"><span class="ic" style="background:var(--tint-green)"><i class="fas fa-stopwatch" aria-hidden="true"></i></span><div><div class="val">{{ $formatDuration($averageDuration) }}</div><div class="lbl">{{ __('admin.analytics.avg_time') }}</div></div></div>
-    <div class="card stat"><span class="ic" style="background:var(--tint-amber)"><i class="fas fa-bullseye" aria-hidden="true"></i></span><div><div class="val">{{ $conversionRate }} %</div><div class="lbl">{{ __('admin.analytics.conversion') }}</div></div></div>
+    <x-kpi icon="users" :label="__('admin.analytics.visits')" :value="$number($totals['visits'])" :current="$totals['visits']" :previous="$previous['visits']" :against="$against">@if ($totals['visitors'] !== null){{ __('admin.analytics.distinct_visitors', ['count' => $number($totals['visitors'])]) }}@endif</x-kpi>
+    <x-kpi icon="eye" :label="__('admin.analytics.page_views')" :value="$number($totals['page_views'])" :current="$totals['page_views']" :previous="$previous['page_views']" :against="$against" />
+    <x-kpi icon="stopwatch" :label="__('admin.analytics.avg_time')" :value="$formatDuration($totals['average_ms'])" />
+    <x-kpi icon="bullseye" :label="__('admin.analytics.conversion')" :value="$totals['conversion'].' %'">{{ __('admin.analytics.conversion_help') }}</x-kpi>
 </div>
 
 <div class="grid-2">
-    <div class="card">
-        <div class="card-title">{{ __('admin.analytics.per_day') }} <span class="muted" style="font-weight:600;font-size:.8rem">{{ $visitors }} visiteur(s)</span></div>
-        @if ($visitors > 0)
-            @php $max = max(1, $chart->max('value')); @endphp
-            <div class="chart {{ $days > 30 ? 'compact' : '' }}">
-                @foreach ($chart as $point)
-                    <div class="col">
-                        <div class="bar" style="height: {{ max(2, $point['value'] / $max * 85) }}%">@if ($point['value'])<span>{{ $point['value'] }}</span>@endif</div>
-                        @if ($days === 7 || $loop->index % ($days > 30 ? 7 : 3) === 0)
-                            <div class="lbl">{{ $point['label'] }}</div>
-                        @else
-                            <div class="lbl">&nbsp;</div>
-                        @endif
+    <x-chart id="visits" :title="__('admin.analytics.visits')" :points="$visitsChart" :total="$number($totals['visits'])" :empty-title="__('admin.analytics.no_visits')" :empty-text="$noData" />
+    <section class="card viz">
+        <div class="card-title"><span>{{ __('admin.analytics.funnel') }}</span></div>
+        @if ($funnel['started'] > 0)
+            <div class="funnel">
+                @foreach (['started', 'location', 'review', 'submitted'] as $step)
+                    <div class="funnel-step">
+                        <div class="funnel-head"><span>{{ __('admin.analytics.funnel_step_'.($step === 'submitted' ? 'sent' : $step)) }}</span><b>{{ $number($funnel[$step]) }}</b></div>
+                        <div class="funnel-track"><div class="funnel-fill" style="width: {{ min(100, round($funnel[$step] / $funnel['started'] * 100, 1)) }}%"></div></div>
                     </div>
                 @endforeach
             </div>
+            <div class="funnel-foot"><span>{{ __('admin.analytics.funnel_abandoned', ['count' => $funnel['abandoned']]) }}</span></div>
         @else
-            <p class="muted" style="margin:0">{{ __('admin.analytics.no_visits') }}</p>
+            <x-empty icon="filter" :title="__('admin.analytics.empty_funnel')" :text="__('admin.analytics.empty_funnel_text')" />
         @endif
-    </div>
-
-    <div class="card">
-        <div class="card-title">{{ __('admin.analytics.funnel') }}</div>
-        @php $funnelMax = max(1, collect($funnel)->max('value')); @endphp
-        <div class="funnel">
-            @foreach ($funnel as $step)
-                <div class="funnel-step">
-                    <div class="funnel-head"><span>{{ $step['label'] }}</span><b>{{ $step['value'] }}</b></div>
-                    <div class="funnel-track"><div class="funnel-fill" style="width: {{ max(2, $step['value'] / $funnelMax * 100) }}%"></div></div>
-                </div>
-            @endforeach
-        </div>
-        <div class="funnel-foot">
-            <span>{{ __('admin.analytics.funnel_started', ['count' => $started]) }}</span>
-            <span>{{ __('admin.analytics.funnel_submitted', ['count' => $submitted]) }}</span>
-            <span>{{ $abandoned }} abandon(s)</span>
-        </div>
-    </div>
+    </section>
 </div>
 
 <div class="grid-eq">
-    <div class="card">
-        <div class="card-title">{{ __('admin.analytics.top_pages') }}</div>
-        @if ($topPages->isNotEmpty())
-            @php $maxViews = max(1, $topPages->max('views')); @endphp
-            <div class="bar-list">
-                @foreach ($topPages as $page)
-                    <div class="bar-row">
-                        <div class="bar-top"><span class="bar-label">{{ $page->path === '/' ? 'Accueil' : $page->path }}</span><b>{{ $page->views }}</b></div>
-                        <div class="bar-track"><div class="bar-fill" style="width: {{ max(2, $page->views / $maxViews * 100) }}%"></div></div>
-                        <div class="bar-sub">{{ $formatDuration($page->avg_duration) }} en moyenne</div>
-                    </div>
-                @endforeach
-            </div>
-        @else
-            <p class="muted" style="margin:0">{{ __('admin.analytics.no_pages') }}</p>
-        @endif
-    </div>
-
-    <div class="card">
-        <div class="card-title">{{ __('admin.analytics.countries') }}</div>
-        @if ($countries->isNotEmpty())
-            <div class="bar-list">
-                @foreach ($countries as $country)
-                    <div class="bar-row">
-                        <div class="bar-top"><span class="bar-label">{{ $country['name'] }} <span class="muted">({{ $country['code'] }})</span></span><b>{{ $country['total'] }}</b></div>
-                        <div class="bar-track"><div class="bar-fill blue" style="width: {{ max(2, $country['total'] / max(1, $countries->max('total')) * 100) }}%"></div></div>
-                    </div>
-                @endforeach
-            </div>
-        @else
-            <p class="muted" style="margin:0 0 14px">{{ __('admin.analytics.countries_note') }}</p>
-        @endif
-
-        <div class="device-list">
-            @foreach ($devices as $device)
-                <span class="pill pill-gray">{{ ucfirst($device->device ?: __('admin.analytics.unknown')) }} · {{ $device->total }}</span>
-            @endforeach
-        </div>
-    </div>
+    <x-donut id="devices" :title="__('admin.analytics.devices')" :items="$devices" :caption="__('admin.analytics.visits_unit')" :empty-title="__('admin.analytics.no_visits')" :empty-text="$noData" />
+    <x-donut id="browsers" :title="__('admin.analytics.browsers')" :items="$browsers" :caption="__('admin.analytics.visits_unit')" :empty-title="__('admin.analytics.no_visits')" :empty-text="$noData" />
+    <x-ranking :title="__('admin.analytics.sources')" :items="$sources" icon="share-alt" :empty-title="__('admin.analytics.no_visits')" :empty-text="$noData" />
+    <x-ranking :title="__('admin.analytics.countries')" :items="$countries" icon="globe-africa" :empty-title="__('admin.analytics.empty_countries')" :empty-text="__('admin.analytics.countries_note')" />
 </div>
 
-<div class="card" style="margin-top:18px">
-    <div class="card-title">{{ __('admin.analytics.sessions') }}</div>
-    <div class="table-wrap" style="border:0">
+<section class="card flush">
+    <div class="card-title">{{ __('admin.analytics.top_pages') }}</div>
+    <div class="table-wrap">
         <table>
-            <thead><tr><th>{{ __('admin.orders.date') }}</th><th>{{ __('admin.analytics.visitor') }}</th><th>{{ __('admin.analytics.country') }}</th><th>{{ __('admin.analytics.pages') }}</th><th>{{ __('admin.analytics.time') }}</th><th>{{ __('admin.analytics.form') }}</th><th>{{ __('admin.orders.status') }}</th></tr></thead>
+            <thead><tr><th>{{ __('admin.analytics.page') }}</th><th class="num">{{ __('admin.analytics.page_views') }}</th><th class="num">{{ __('admin.analytics.avg_time') }}</th></tr></thead>
+            <tbody>
+            @forelse ($pages as $page)
+                <tr><td>{{ $pagePath($page['path']) }}</td><td class="num"><b>{{ $number($page['views']) }}</b></td><td class="num muted">{{ $formatDuration($page['average_ms']) }}</td></tr>
+            @empty
+                <x-empty-row cols="3" :filters="[]" icon="file" :title="__('admin.analytics.no_pages')" :text="$noData" />
+            @endforelse
+            </tbody>
+        </table>
+    </div>
+</section>
+
+<section class="card flush">
+    <div class="card-title">{{ __('admin.analytics.sessions') }}</div>
+    <div class="table-wrap">
+        <table>
+            <thead><tr><th>{{ __('admin.orders.date') }}</th><th>{{ __('admin.analytics.visitor') }}</th><th>{{ __('admin.analytics.country') }}</th><th class="num">{{ __('admin.analytics.pages') }}</th><th class="num">{{ __('admin.analytics.time') }}</th><th>{{ __('admin.analytics.form') }}</th><th>{{ __('admin.orders.status') }}</th></tr></thead>
             <tbody>
             @forelse ($sessions as $visit)
                 <tr>
                     <td class="muted">{{ $visit->started_at->format('d/m/Y H:i') }}</td>
                     <td><code>{{ substr($visit->uuid, 0, 8) }}</code></td>
                     <td>{{ $visit->country_code ?: '—' }}</td>
-                    <td>{{ $visit->page_views_count }}</td>
-                    <td>{{ $formatDuration($visit->page_views_sum_duration_ms) }}</td>
+                    <td class="num">{{ $visit->page_views_count }}</td>
+                    <td class="num">{{ $formatDuration($visit->page_views_sum_duration_ms) }}</td>
                     <td>{{ $visit->last_step ? __('admin.analytics.step', ['step' => $visit->last_step]) : '—' }}</td>
                     <td>
                         @if ($visit->converted)
@@ -143,11 +124,13 @@
                     </td>
                 </tr>
             @empty
-                <tr><td colspan="7" class="muted" style="text-align:center;padding:30px">{{ __('admin.analytics.no_sessions') }}</td></tr>
+                <x-empty-row cols="7" :filters="[]" icon="user-clock" :title="__('admin.analytics.no_sessions')" :text="__('admin.analytics.no_sessions_text')" />
             @endforelse
             </tbody>
         </table>
     </div>
     {{ $sessions->links() }}
-</div>
+</section>
 @endsection
+
+@push('scripts')<script src="{{ asset('js/charts.js') }}?v=1"></script>@endpush

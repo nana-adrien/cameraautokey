@@ -10,7 +10,11 @@ use App\Models\JobOffer;
 use App\Models\Order;
 use App\Services\DemoFeatures;
 use App\Services\MailboxSync;
+use App\Services\VisitStatistics;
+use App\Support\OrderStatusChart;
+use App\Support\StatsPeriod;
 use App\Support\TelegramConfig;
+use Carbon\CarbonImmutable;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Collection;
 use Illuminate\View\View;
@@ -42,6 +46,10 @@ class DashboardController extends Controller
         $statusCounts = Order::selectRaw('status, count(*) as total')->groupBy('status')->pluck('total', 'status');
         $lateBefore = now()->subHours(self::LATE_AFTER_HOURS);
 
+        // Du 1er au même jour du mois précédent, pour comparer des durées égales.
+        $sameDaysLastMonth = [now()->subMonthNoOverflow()->startOfMonth(), now()->subMonthNoOverflow()];
+        $last30Days = new StatsPeriod(CarbonImmutable::today()->subDays(29), CarbonImmutable::today()->endOfDay(), '30');
+
         return view('admin.dashboard', [
             'features' => $features,
             'todo' => [
@@ -56,12 +64,16 @@ class DashboardController extends Controller
             'inbox' => $this->inbox($features, $lateBefore),
             'recruitment' => $features['recruitment'] ? $this->recruitment() : null,
             'activity' => [
+                'orders_before' => Order::whereBetween('created_at', $sameDaysLastMonth)->count(),
+                'revenue_before' => Order::where('status', 'completed')->whereBetween('completed_at', $sameDaysLastMonth)->sum('estimated_price'),
+                'visits' => (new VisitStatistics($last30Days))->visitsCount(),
+                'visits_before' => (new VisitStatistics($last30Days->previous()))->visitsCount(),
                 'orders_total' => Order::count(),
                 'orders_month' => Order::where('created_at', '>=', Carbon::now()->startOfMonth())->count(),
                 'revenue' => Order::where('status', 'completed')->sum('estimated_price'),
                 'revenue_month' => Order::where('status', 'completed')->where('completed_at', '>=', Carbon::now()->startOfMonth())->sum('estimated_price'),
             ],
-            'statusCounts' => $statusCounts,
+            'statuses' => OrderStatusChart::items($statusCounts),
             'chart' => $this->ordersChart(),
             'telegram' => [
                 'configured' => TelegramConfig::configured(),
@@ -163,19 +175,13 @@ class DashboardController extends Controller
     /**
      * Demandes reçues par jour sur les 14 derniers jours.
      *
-     * @return Collection<int, array{label: string, value: int}>
+     * @return Collection<int, array{label: string, full: string, value: int}>
      */
     private function ordersChart(): Collection
     {
-        $since = now()->subDays(13)->startOfDay();
-        $perDay = Order::where('created_at', '>=', $since)->get(['created_at'])
-            ->groupBy(fn (Order $o) => $o->created_at->toDateString())
-            ->map->count();
+        $period = new StatsPeriod(CarbonImmutable::today()->subDays(13), CarbonImmutable::today()->endOfDay(), '14');
 
-        return collect(range(0, 13))->map(function (int $i) use ($since, $perDay): array {
-            $day = $since->copy()->addDays($i);
-
-            return ['label' => $day->translatedFormat('d M'), 'value' => $perDay[$day->toDateString()] ?? 0];
-        });
+        return $period->series(Order::where('created_at', '>=', $period->from)
+            ->selectRaw('DATE(created_at) as day, COUNT(*) as total')->groupBy('day')->pluck('total', 'day')->map(fn ($total): int => (int) $total));
     }
 }

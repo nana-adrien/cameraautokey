@@ -3,10 +3,16 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
-use App\Models\AnalyticsEvent;
-use App\Models\AnalyticsPageView;
 use App\Models\AnalyticsVisit;
+use App\Models\Order;
+use App\Services\VisitStatistics;
+use App\Support\Garage;
+use App\Support\OrderStatusChart;
+use App\Support\StatsPeriod;
+use Carbon\CarbonImmutable;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\Request;
+use Illuminate\Support\Collection;
 use Illuminate\View\View;
 
 class AnalyticsController extends Controller
@@ -29,92 +35,149 @@ class AnalyticsController extends Controller
         'CL' => 'Chili', 'CO' => 'Colombie', 'PE' => 'Pérou',
     ];
 
+    /** Navigateurs suivis, dans un ordre fixe : chacun garde sa couleur d'une période à l'autre. */
+    private const BROWSERS = ['Chrome', 'Safari', 'Firefox', 'Edge', 'Opera'];
+
     public function __invoke(Request $request): View
     {
-        $days = $request->integer('days', 30);
+        $firstDay = collect([VisitStatistics::firstDay(), Order::min('created_at')])->filter()
+            ->map(fn ($date): CarbonImmutable => CarbonImmutable::parse($date)->startOfDay())->min() ?? CarbonImmutable::today();
+        $period = StatsPeriod::fromRequest($request, $firstDay);
+        $statistics = new VisitStatistics($period);
+        $before = new VisitStatistics($period->previous());
 
-        if (! in_array($days, [7, 30, 90], true)) {
-            $days = 30;
+        $pages = $statistics->pages();
+        $funnel = $statistics->funnel();
+        $visits = $statistics->visitsPerDay();
+        $orders = $this->ordersPerDay($period);
+        $revenue = $this->revenuePerDay($period);
+        $conversion = fn (array $funnel): int => $funnel['started'] > 0 ? (int) round($funnel['submitted'] / $funnel['started'] * 100) : 0;
+
+        return view('admin.analytics.index', [
+            'period' => $period,
+            'years' => $firstDay->year < now()->year ? range(now()->year, $firstDay->year) : [],
+            'firstDay' => $firstDay,
+            'totals' => [
+                'visits' => $visits->sum(),
+                'visitors' => $statistics->visitorsCount(),
+                'page_views' => $pages->sum('views'),
+                'average_ms' => (int) ($pages->sum('duration_ms') / max(1, $pages->sum('timed'))),
+                'conversion' => $conversion($funnel),
+                'orders' => $orders->sum(),
+                'revenue' => $revenue->sum(),
+            ],
+            'previous' => [
+                'visits' => $before->visitsCount(),
+                'page_views' => $before->pages()->sum('views'),
+                'orders' => $this->ordersPerDay($period->previous())->sum(),
+                'revenue' => $this->revenuePerDay($period->previous())->sum(),
+            ],
+            'visitsChart' => $period->series($visits),
+            'ordersChart' => $period->series($orders),
+            'revenueChart' => $period->series($revenue),
+            'funnel' => $funnel,
+            'pages' => $pages->take(10),
+            'countries' => $statistics->breakdown('country')->except('')->take(10)->mapWithKeys(fn (int $total, string $code): array => [$this->countryName($code) => $total]),
+            'sources' => $this->sources($statistics->breakdown('source')),
+            'devices' => $this->devices($statistics->breakdown('device')),
+            'browsers' => $this->browsers($statistics->breakdown('browser')),
+            'statuses' => OrderStatusChart::items($this->orders($period)->selectRaw('status, COUNT(*) as total')->groupBy('status')->pluck('total', 'status')),
+            'needs' => $this->needs($this->orders($period)->selectRaw('need, COUNT(*) as total')->groupBy('need')->pluck('total', 'need')),
+            'sessions' => AnalyticsVisit::whereBetween('started_at', [$period->from, $period->to])
+                ->withCount('pageViews')
+                ->withSum('pageViews', 'duration_ms')
+                ->withCount(['events as form_start_count' => fn ($q) => $q->where('name', 'form_start')])
+                ->latest('started_at')
+                ->paginate(15)
+                ->withQueryString(),
+        ]);
+    }
+
+    private function orders(StatsPeriod $period): Builder
+    {
+        return Order::whereBetween('created_at', [$period->from, $period->to]);
+    }
+
+    /** @return Collection<string, int> */
+    private function ordersPerDay(StatsPeriod $period): Collection
+    {
+        return $this->orders($period)->selectRaw('DATE(created_at) as day, COUNT(*) as total')->groupBy('day')->pluck('total', 'day')->map(fn ($total): int => (int) $total);
+    }
+
+    /** @return Collection<string, int> */
+    private function revenuePerDay(StatsPeriod $period): Collection
+    {
+        return Order::where('status', 'completed')->whereBetween('completed_at', [$period->from, $period->to])
+            ->selectRaw('DATE(completed_at) as day, SUM(estimated_price) as total')->groupBy('day')->pluck('total', 'day')->map(fn ($total): int => (int) $total);
+    }
+
+    /**
+     * Provenance des visites, les adresses d'un même service étant réunies.
+     *
+     * @param  Collection<string, int>  $hosts
+     * @return Collection<string, int>
+     */
+    private function sources(Collection $hosts): Collection
+    {
+        $ownHosts = array_filter([parse_url((string) config('app.url'), PHP_URL_HOST), Garage::domain()]);
+
+        return $hosts->groupBy(fn (int $total, string $host): string => match (true) {
+            $host === '' => __('admin.analytics.source_direct'),
+            in_array(preg_replace('/^www\./', '', $host), $ownHosts, true) => __('admin.analytics.source_own'),
+            (bool) preg_match('/(^|\.)google\./', $host) => 'Google',
+            (bool) preg_match('/(^|\.)(facebook|fb)\.com$/', $host) => 'Facebook',
+            str_ends_with($host, 'instagram.com') => 'Instagram',
+            str_ends_with($host, 'tiktok.com') => 'TikTok',
+            (bool) preg_match('/(whatsapp\.com|^wa\.me)$/', $host) => 'WhatsApp',
+            default => preg_replace('/^www\./', '', $host),
+        })->map->sum()->sortDesc()->take(8);
+    }
+
+    /**
+     * @param  Collection<string, int>  $totals
+     * @return list<array{label: string, value: int, color: string}>
+     */
+    private function devices(Collection $totals): array
+    {
+        return $this->slices($totals, ['mobile' => __('admin.analytics.device_mobile'), 'desktop' => __('admin.analytics.device_desktop'), 'tablet' => __('admin.analytics.device_tablet')]);
+    }
+
+    /**
+     * @param  Collection<string, int>  $totals
+     * @return list<array{label: string, value: int, color: string}>
+     */
+    private function browsers(Collection $totals): array
+    {
+        return $this->slices($totals, array_combine(self::BROWSERS, self::BROWSERS));
+    }
+
+    /**
+     * @param  Collection<string, int>  $totals
+     * @return list<array{label: string, value: int, color: string}>
+     */
+    private function needs(Collection $totals): array
+    {
+        return $this->slices($totals, collect((array) __('pricing.needs'))->map(fn (array $need): string => $need['label'])->all());
+    }
+
+    /**
+     * Parts d'un diagramme circulaire : couleurs dans un ordre fixe, le reste dans « Autres ».
+     *
+     * @param  Collection<string, int>  $totals
+     * @param  array<string, string>  $labels
+     * @return list<array{label: string, value: int, color: string}>
+     */
+    private function slices(Collection $totals, array $labels): array
+    {
+        $slices = [];
+
+        foreach (array_keys($labels) as $index => $key) {
+            $slices[] = ['label' => $labels[$key], 'value' => (int) ($totals[$key] ?? 0), 'color' => 'var(--viz-'.($index + 1).')'];
         }
 
-        $from = now()->subDays($days - 1)->startOfDay();
-        $visits = AnalyticsVisit::where('started_at', '>=', $from);
-        $pageViews = AnalyticsPageView::where('viewed_at', '>=', $from);
-        $events = AnalyticsEvent::where('occurred_at', '>=', $from);
+        $slices[] = ['label' => __('admin.analytics.others'), 'value' => (int) $totals->except(array_keys($labels))->sum(), 'color' => 'var(--viz-other)'];
 
-        $visitors = (clone $visits)->distinct()->count('uuid');
-        $pageViewsCount = (clone $pageViews)->count();
-        $averageDuration = (clone $pageViews)->whereNotNull('duration_ms')->avg('duration_ms');
-
-        $started = (clone $events)->where('name', 'form_start')->distinct()->count('visit_id');
-        $submitted = (clone $events)->where('name', 'form_submit')->distinct()->count('visit_id');
-        $startedBeforeGrace = (clone $events)->where('name', 'form_start')
-            ->where('occurred_at', '<=', now()->subMinutes(30))
-            ->distinct()
-            ->count('visit_id');
-        $abandoned = max(0, $startedBeforeGrace - $submitted);
-        $conversionRate = $started > 0 ? (int) round($submitted / $started * 100) : 0;
-
-        $perDay = (clone $visits)
-            ->selectRaw('DATE(started_at) as day, COUNT(*) as total')
-            ->groupBy('day')
-            ->pluck('total', 'day');
-
-        $chart = collect(range(0, $days - 1))->map(function (int $i) use ($from, $perDay, $days) {
-            $day = $from->copy()->addDays($i);
-
-            return [
-                'label' => $day->translatedFormat($days > 30 ? 'd/m' : 'd M'),
-                'value' => (int) ($perDay[$day->toDateString()] ?? 0),
-            ];
-        });
-
-        $topPages = (clone $pageViews)
-            ->selectRaw('path, COUNT(*) as views, AVG(duration_ms) as avg_duration')
-            ->groupBy('path')
-            ->orderByDesc('views')
-            ->limit(10)
-            ->get();
-
-        $countries = (clone $visits)
-            ->whereNotNull('country_code')
-            ->selectRaw('country_code, COUNT(*) as total')
-            ->groupBy('country_code')
-            ->orderByDesc('total')
-            ->limit(10)
-            ->get()
-            ->map(fn ($row) => [
-                'code' => $row->country_code,
-                'name' => $this->countryName($row->country_code),
-                'total' => (int) $row->total,
-            ]);
-
-        $devices = (clone $visits)
-            ->selectRaw('device, COUNT(*) as total')
-            ->groupBy('device')
-            ->orderByDesc('total')
-            ->get();
-
-        $funnel = [
-            ['label' => __('admin.analytics.funnel_step_started'), 'value' => $started],
-            ['label' => __('admin.analytics.funnel_step_location'), 'value' => (clone $events)->where('name', 'form_step')->where('step', '>=', 2)->distinct()->count('visit_id')],
-            ['label' => __('admin.analytics.funnel_step_review'), 'value' => (clone $events)->where('name', 'form_step')->where('step', '>=', 3)->distinct()->count('visit_id')],
-            ['label' => __('admin.analytics.funnel_step_sent'), 'value' => $submitted],
-        ];
-
-        $sessions = (clone $visits)
-            ->withCount('pageViews')
-            ->withSum('pageViews', 'duration_ms')
-            ->withCount(['events as form_start_count' => fn ($q) => $q->where('name', 'form_start')])
-            ->latest('started_at')
-            ->paginate(15)
-            ->withQueryString();
-
-        return view('admin.analytics.index', compact(
-            'days', 'from', 'visitors', 'pageViewsCount', 'averageDuration',
-            'started', 'submitted', 'abandoned', 'conversionRate',
-            'chart', 'topPages', 'countries', 'devices', 'funnel', 'sessions'
-        ));
+        return array_values(array_filter($slices, fn (array $slice): bool => $slice['value'] > 0));
     }
 
     private function countryName(?string $code): string

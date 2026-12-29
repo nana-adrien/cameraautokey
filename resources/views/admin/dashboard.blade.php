@@ -1,53 +1,46 @@
 @extends('layouts.admin')
 @section('title', __('admin.layout.dashboard'))
 
+@php $number = fn ($value): string => number_format($value, 0, ',', ' '); @endphp
+
 @section('content')
 <div class="page-head">
-    <div><h1>{{ __('admin.dashboard.hello', ['name' => auth()->user()->name]) }}</h1><p class="muted" style="margin:4px 0 0">{{ __('admin.dashboard.intro') }}</p></div>
+    <div><h1>{{ __('admin.dashboard.hello', ['name' => auth()->user()->name]) }}</h1><p class="muted" style="margin:4px 0 0">{{ ucfirst(now()->translatedFormat('l j F Y')) }} · {{ __('admin.dashboard.intro') }}</p></div>
     <div class="quick-actions">
         @if ($features['recruitment'])
-            <a data-drawer-link href="{{ route('admin.job-offers.create') }}" class="btn btn-dark">{{ __('admin.dashboard.publish_offer') }}</a>
+            <a data-drawer-link href="{{ route('admin.job-offers.create') }}" class="btn btn-light"><i class="fas fa-plus" aria-hidden="true"></i> {{ __('admin.dashboard.publish_offer') }}</a>
         @endif
         @if ($features['orders'])
-            <a href="{{ route('admin.orders.index', ['status' => 'pending']) }}" class="btn btn-primary">{{ __('admin.dashboard.process_orders') }}</a>
+            <a href="{{ route('admin.orders.index', ['status' => 'pending']) }}" class="btn btn-primary"><i class="fas fa-clipboard-list" aria-hidden="true"></i> {{ __('admin.dashboard.process_orders') }}</a>
         @endif
     </div>
 </div>
 
-{{-- À traiter --}}
+{{-- Chiffres clés --}}
 <div class="stats">
-    <a href="{{ route('admin.orders.index', ['status' => 'pending']) }}" @class(['card stat stat-link', 'stat-alert' => $todo['orders_late'] || $todo['orders_emergency']])>
-        <span class="ic" style="background:var(--tint-amber)"><i class="fas fa-hourglass-half" aria-hidden="true"></i></span>
-        <div>
-            <div class="val">{{ $todo['orders_pending'] }}</div>
-            <div class="lbl">{{ __('admin.dashboard.orders_pending') }}</div>
-            @if ($todo['orders_emergency'] || $todo['orders_late'])
-                <div class="stat-sub">
-                    @if ($todo['orders_emergency'])<span class="pill pill-red"><i class="fas fa-bolt" aria-hidden="true"></i> {{ __('admin.dashboard.emergencies', ['count' => $todo['orders_emergency']]) }}</span>@endif
-                    @if ($todo['orders_late'])<span class="pill pill-amber">{{ __('admin.dashboard.late', ['count' => $todo['orders_late']]) }}</span>@endif
-                </div>
-            @endif
-        </div>
-    </a>
-    <a href="{{ route('admin.messages.index') }}" @class(['card stat stat-link', 'stat-alert' => $todo['messages_unread']])>
-        <span class="ic" style="background:var(--tint-blue)"><i class="fas fa-envelope" aria-hidden="true"></i></span>
-        <div><div class="val">{{ $todo['messages_unread'] }}</div><div class="lbl">{{ __('admin.dashboard.messages_unread') }}</div></div>
-    </a>
-    <a href="{{ route('admin.applications.index') }}" @class(['card stat stat-link', 'stat-alert' => $todo['applications_new']])>
-        <span class="ic" style="background:var(--tint-red)"><i class="fas fa-file-alt" aria-hidden="true"></i></span>
-        <div><div class="val">{{ $todo['applications_new'] }}</div><div class="lbl">{{ __('admin.dashboard.applications_new') }}</div></div>
-    </a>
-    <a href="{{ route('admin.job-offers.index') }}" class="card stat stat-link">
-        <span class="ic" style="background:var(--tint-green)"><i class="fas fa-briefcase" aria-hidden="true"></i></span>
-        <div><div class="val">{{ $todo['offers_open'] }}</div><div class="lbl">{{ __('admin.dashboard.offers_open') }}</div></div>
-    </a>
+    <x-kpi icon="clipboard-list" :url="route('admin.orders.index')" :label="__('admin.dashboard.kpi_orders')" :value="$number($activity['orders_month'])" :current="$activity['orders_month']" :previous="$activity['orders_before']" :against="__('admin.dashboard.against_month')">{{ __('admin.dashboard.kpi_total', ['total' => $number($activity['orders_total'])]) }}</x-kpi>
+    <x-kpi icon="coins" :label="__('admin.dashboard.kpi_revenue')" :value="\App\Support\Money::fcfa($activity['revenue_month'])" :current="$activity['revenue_month']" :previous="$activity['revenue_before']" :against="__('admin.dashboard.against_month')">{{ __('admin.dashboard.kpi_total', ['total' => \App\Support\Money::fcfa($activity['revenue'])]) }}</x-kpi>
+    <x-kpi icon="wrench" :label="__('admin.dashboard.in_progress')" :value="$number($todo['orders_in_progress'])" />
+    <x-kpi icon="chart-line" :url="route('admin.analytics')" :label="__('admin.dashboard.kpi_visits')" :value="$number($activity['visits'])" :current="$activity['visits']" :previous="$activity['visits_before']" :against="__('admin.dashboard.against_30_days')">{{ __('admin.dashboard.kpi_visits_link') }}</x-kpi>
 </div>
 
 <div class="grid-2">
-    <div class="card" style="padding:0">
-        <div class="card-title" style="padding:20px 20px 0">
-            {{ __('admin.dashboard.inbox_title') }}
-            <span class="muted" style="font-size:.8rem;font-weight:600">{{ __('admin.dashboard.inbox_count', ['count' => $inbox->count()]) }}</span>
+    {{-- À traiter --}}
+    <section class="card flush">
+        <div class="card-title">
+            <span>{{ __('admin.dashboard.inbox_title') }}<small>{{ __('admin.dashboard.inbox_count', ['count' => $inbox->count()]) }}</small></span>
+            @if ($todo['orders_emergency'] || $todo['orders_late'])
+                <span class="stat-sub">
+                    @if ($todo['orders_emergency'])<span class="pill pill-red"><i class="fas fa-bolt" aria-hidden="true"></i> {{ __('admin.dashboard.emergencies', ['count' => $todo['orders_emergency']]) }}</span>@endif
+                    @if ($todo['orders_late'])<span class="pill pill-amber"><i class="fas fa-clock" aria-hidden="true"></i> {{ __('admin.dashboard.late', ['count' => $todo['orders_late']]) }}</span>@endif
+                </span>
+            @endif
+        </div>
+        <div class="todo">
+            <a href="{{ route('admin.orders.index', ['status' => 'pending']) }}"><i class="fas fa-hourglass-half" aria-hidden="true"></i><b>{{ $todo['orders_pending'] }}</b><span>{{ __('admin.dashboard.orders_pending') }}</span></a>
+            <a href="{{ route('admin.messages.index') }}"><i class="fas fa-envelope" aria-hidden="true"></i><b>{{ $todo['messages_unread'] }}</b><span>{{ __('admin.dashboard.messages_unread') }}</span></a>
+            <a href="{{ route('admin.applications.index') }}"><i class="fas fa-file-alt" aria-hidden="true"></i><b>{{ $todo['applications_new'] }}</b><span>{{ __('admin.dashboard.applications_new') }}</span></a>
+            <a href="{{ route('admin.job-offers.index') }}"><i class="fas fa-briefcase" aria-hidden="true"></i><b>{{ $todo['offers_open'] }}</b><span>{{ __('admin.dashboard.offers_open') }}</span></a>
         </div>
         <div class="inbox">
             @forelse ($inbox as $item)
@@ -64,11 +57,36 @@
                     <span class="inbox-at" title="{{ $item['at']->format('d/m/Y H:i') }}">{{ $item['at']->diffForHumans(short: true) }}</span>
                 </a>
             @empty
-                <div class="inbox-empty"><i class="fas fa-check-circle" aria-hidden="true"></i> {{ __('admin.dashboard.inbox_empty') }}</div>
+                <x-empty icon="check-circle" :title="__('admin.dashboard.inbox_empty')" />
             @endforelse
         </div>
-    </div>
+    </section>
 
+    <div class="stack">
+        <x-donut id="dashboard-statuses" :title="__('admin.dashboard.status_title')" :items="$statuses" :caption="__('admin.analytics.orders_unit')" :empty-title="__('admin.empty.orders')" :empty-text="__('admin.empty.orders_text')" />
+        <div class="card health">
+            <div class="card-title" style="margin:0">{{ __('admin.dashboard.health') }}</div>
+            <div class="health-items">
+                <span><i class="fab fa-telegram-plane" aria-hidden="true"></i> {{ __('admin.dashboard.telegram') }}
+                    @if ($telegram['locked'])<span class="pill pill-amber">{{ __('admin.dashboard.telegram_locked') }}</span>
+                    @elseif ($telegram['configured'] && ! $telegram['enabled'])<span class="pill pill-gray">{{ __('admin.dashboard.telegram_off') }}</span>
+                    @elseif ($telegram['configured'])<span class="pill pill-green">{{ __('admin.dashboard.telegram_active') }}</span>
+                    @else<span class="pill pill-red">{{ __('admin.dashboard.telegram_missing') }}</span>@endif
+                </span>
+                <span><i class="fas fa-lock" aria-hidden="true"></i> {{ __('admin.dashboard.demo_modules') }}
+                    @if ($lockedFeatures->isEmpty())<span class="pill pill-green">{{ __('admin.dashboard.demo_none') }}</span>
+                    @else<span class="pill pill-amber" title="{{ $lockedFeatures->implode(', ') }}">{{ __('admin.dashboard.demo_locked', ['count' => $lockedFeatures->count()]) }}</span>@endif
+                </span>
+            </div>
+            @if (! $telegram['configured'] && ! $telegram['locked'])
+                <p class="tg-help">{{ __('admin.dashboard.telegram_help') }} @can('manage-configuration')<a href="{{ route('admin.settings.telegram.edit') }}"><u>{{ __('admin.dashboard.telegram_configure') }}</u></a>@endcan</p>
+            @endif
+        </div>
+    </div>
+</div>
+
+<div class="grid-2">
+    <x-chart id="dashboard-orders" :title="__('admin.dashboard.chart_title')" :points="$chart" :total="$number($chart->sum('value'))" :empty-title="__('admin.dashboard.chart_empty')" :empty-text="__('admin.dashboard.chart_empty_text')" />
     <div class="card">
         <div class="card-title">
             {{ __('admin.dashboard.recruitment') }}
@@ -95,72 +113,15 @@
                         </div>
                     </a>
                 @empty
-                    <p class="muted" style="margin:0 0 12px">{{ __('admin.dashboard.no_offers') }}</p>
+                    <x-empty icon="briefcase" :title="__('admin.dashboard.no_offers')" />
                 @endforelse
             </div>
-            <a data-drawer-link href="{{ route('admin.job-offers.create') }}" class="btn btn-light btn-sm" style="margin-top:12px">{{ __('admin.dashboard.new_offer') }}</a>
+            <a data-drawer-link href="{{ route('admin.job-offers.create') }}" class="btn btn-light btn-sm" style="margin-top:12px"><i class="fas fa-plus" aria-hidden="true"></i> {{ __('admin.dashboard.new_offer') }}</a>
         @else
             <p class="muted" style="margin:0">{{ __('admin.dashboard.recruitment_locked') }}</p>
         @endif
     </div>
 </div>
-
-{{-- Activité --}}
-<div class="stats">
-    <div class="card stat"><span class="ic" style="background:var(--tint-red)"><i class="fas fa-clipboard-list" aria-hidden="true"></i></span><div><div class="val">{{ $activity['orders_month'] }}</div><div class="lbl">{{ __('admin.dashboard.orders_month', ['total' => $activity['orders_total']]) }}</div></div></div>
-    <div class="card stat"><span class="ic" style="background:var(--tint-violet)"><i class="fas fa-wrench" aria-hidden="true"></i></span><div><div class="val">{{ $todo['orders_in_progress'] }}</div><div class="lbl">{{ __('admin.dashboard.in_progress') }}</div></div></div>
-    <div class="card stat"><span class="ic" style="background:var(--tint-green)"><i class="fas fa-coins" aria-hidden="true"></i></span><div><div class="val">{{ \App\Support\Money::fcfa($activity['revenue_month']) }}</div><div class="lbl">{{ __('admin.dashboard.revenue', ['total' => \App\Support\Money::fcfa($activity['revenue'])]) }}</div></div></div>
-    <a href="{{ route('admin.analytics') }}" class="card stat stat-link"><span class="ic" style="background:var(--tint-blue)"><i class="fas fa-chart-line" aria-hidden="true"></i></span><div><div class="val" style="font-size:1.2rem">{{ __('admin.dashboard.analytics_title') }}</div><div class="lbl">{{ __('admin.dashboard.analytics_text') }}</div></div></a>
-</div>
-
-<div class="grid-2">
-    <div class="card">
-        <div class="card-title">{{ __('admin.dashboard.chart_title') }}</div>
-        @php $max = max(1, $chart->max('value')); @endphp
-        <div class="chart">
-            @foreach ($chart as $point)
-                <div class="col">
-                    <div class="bar" style="height: {{ max(2, $point['value'] / $max * 85) }}%">@if ($point['value'])<span>{{ $point['value'] }}</span>@endif</div>
-                    <div class="lbl">{{ $point['label'] }}</div>
-                </div>
-            @endforeach
-        </div>
-    </div>
-    <div class="card">
-        <div class="card-title">{{ __('admin.dashboard.status_title') }}</div>
-        @php
-            $colors = ['pending' => 'var(--amber)', 'assigned' => 'var(--blue)', 'in_progress' => '#8b5cf6', 'completed' => 'var(--green)', 'cancelled' => '#a0a8ba'];
-            $total = max(1, $activity['orders_total']);
-        @endphp
-        <div class="status-list">
-            @foreach (array_keys(\App\Models\Order::STATUSES) as $key)
-                @php $n = $statusCounts[$key] ?? 0; @endphp
-                <a href="{{ route('admin.orders.index', ['status' => $key]) }}" class="row">
-                    <span>{{ __('common.orders.statuses.'.$key) }}</span><b>{{ $n }}</b>
-                    <div class="track"><div class="fill" style="width: {{ $n / $total * 100 }}%; background: {{ $colors[$key] }}"></div></div>
-                </a>
-            @endforeach
-        </div>
-    </div>
-</div>
-
-{{-- État du site --}}
-<div class="card health">
-    <div class="card-title" style="margin:0">{{ __('admin.dashboard.health') }}</div>
-    <div class="health-items">
-        <span><i class="fab fa-telegram-plane" aria-hidden="true"></i> {{ __('admin.dashboard.telegram') }}
-            @if ($telegram['locked'])<span class="pill pill-amber">{{ __('admin.dashboard.telegram_locked') }}</span>
-            @elseif ($telegram['configured'] && ! $telegram['enabled'])<span class="pill pill-gray">{{ __('admin.dashboard.telegram_off') }}</span>
-            @elseif ($telegram['configured'])<span class="pill pill-green">{{ __('admin.dashboard.telegram_active') }}</span>
-            @else<span class="pill pill-red">{{ __('admin.dashboard.telegram_missing') }}</span>@endif
-        </span>
-        <span><i class="fas fa-lock" aria-hidden="true"></i> {{ __('admin.dashboard.demo_modules') }}
-            @if ($lockedFeatures->isEmpty())<span class="pill pill-green">{{ __('admin.dashboard.demo_none') }}</span>
-            @else<span class="pill pill-amber" title="{{ $lockedFeatures->implode(', ') }}">{{ __('admin.dashboard.demo_locked', ['count' => $lockedFeatures->count()]) }}</span>@endif
-        </span>
-    </div>
-    @if (! $telegram['configured'] && ! $telegram['locked'])
-        <p class="tg-help">{{ __('admin.dashboard.telegram_help') }} @can('manage-configuration')<a href="{{ route('admin.settings.telegram.edit') }}"><u>{{ __('admin.dashboard.telegram_configure') }}</u></a>@endcan</p>
-    @endif
-</div>
 @endsection
+
+@push('scripts')<script src="{{ asset('js/charts.js') }}?v=1"></script>@endpush

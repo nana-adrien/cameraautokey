@@ -37,7 +37,9 @@
                 </td>
             </tr>
         @empty
-            <tr><td colspan="{{ count($columns) + 1 }}" class="muted" style="text-align:center;padding:30px">{{ __('admin.crud.empty') }}</td></tr>
+            <x-empty-row :cols="count($columns) + 1" icon="folder-open" :title="__('admin.empty.'.str_replace('-', '_', $routeName))" :text="__('admin.empty.'.str_replace('-', '_', $routeName).'_text')">
+                <a data-drawer-link href="{{ route("admin.$routeName.create") }}" class="btn btn-primary btn-sm"><i class="fas fa-plus" aria-hidden="true"></i> {{ __('admin.crud.add') }}</a>
+            </x-empty-row>
         @endforelse
         </tbody>
     </table>

@@ -40,7 +40,7 @@
                 <td class="actions"><a href="{{ route('admin.applications.show', $a) }}" class="btn btn-light btn-sm">{{ __('admin.orders.open') }}</a><a href="{{ route('admin.applications.cv', $a) }}" class="btn btn-light btn-sm">CV</a></td>
             </tr>
         @empty
-            <tr><td colspan="5" class="muted" style="text-align:center;padding:30px">{{ __('admin.applications.empty') }}</td></tr>
+            <x-empty-row cols="5" icon="user-tie" :title="__('admin.empty.applications')" :text="__('admin.empty.applications_text')" />
         @endforelse
         </tbody>
     </table>

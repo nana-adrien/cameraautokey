@@ -22,7 +22,7 @@
                 <td class="actions"><a href="{{ route('admin.messages.show', $m) }}" class="btn btn-light btn-sm">{{ __('admin.messages.read') }}</a><a href="{{ route('admin.messages.pdf', $m) }}" class="btn btn-light btn-sm">{{ __('admin.orders.pdf') }}</a></td>
             </tr>
         @empty
-            <tr><td colspan="5" class="muted" style="text-align:center;padding:30px">{{ __('admin.messages.empty') }}</td></tr>
+            <x-empty-row cols="5" icon="envelope-open" :title="__('admin.empty.messages')" :text="__('admin.empty.messages_text')" />
         @endforelse
         </tbody>
     </table>

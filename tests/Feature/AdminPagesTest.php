@@ -30,7 +30,7 @@ class AdminPagesTest extends TestCase
 
         $this->get(route('admin.dashboard'))
             ->assertOk()
-            ->assertSee('Statistiques visiteurs');
+            ->assertSee('Voir les statistiques');
 
         $this->get(route('admin.orders.index'))
             ->assertOk()
@@ -59,7 +59,7 @@ class AdminPagesTest extends TestCase
             ->assertOk()
             ->assertSee('CAMER AUTO KEY')
             ->assertSee('images/favicon-64.png')
-            ->assertSee('admin.css?v=11');
+            ->assertSee('admin.css?v=12');
     }
 
     public function test_confirmation_page_offers_pdf_download(): void
