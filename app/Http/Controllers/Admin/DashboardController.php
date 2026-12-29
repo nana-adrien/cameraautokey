@@ -9,6 +9,7 @@ use App\Models\JobApplication;
 use App\Models\JobOffer;
 use App\Models\Order;
 use App\Services\DemoFeatures;
+use App\Services\MailboxSync;
 use App\Support\TelegramConfig;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Collection;
@@ -26,8 +27,10 @@ class DashboardController extends Controller
      */
     private const CLOSING_SOON_DAYS = 7;
 
-    public function __invoke(): View
+    public function __invoke(MailboxSync $mailboxes): View
     {
+        $mailboxes->refreshInBackground();
+
         $features = [
             'orders' => ! DemoFeatures::isLocked('orders_admin'),
             'appointments' => ! DemoFeatures::isLocked('appointments_admin'),

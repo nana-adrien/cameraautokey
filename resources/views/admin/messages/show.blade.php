@@ -7,12 +7,13 @@
     <div class="actions">
         <a href="mailto:{{ $message->email }}" class="btn btn-dark">{{ __('admin.messages.reply') }}</a>
         <a href="{{ route('admin.messages.pdf', $message) }}" class="btn btn-light">{{ __('admin.orders.download') }}</a>
-        <form method="POST" action="{{ route('admin.messages.destroy', $message) }}" onsubmit="return confirm(__('admin.messages.delete_confirm'))">@csrf @method('DELETE')<button class="btn btn-danger">{{ __('admin.crud.delete') }}</button></form>
+        <form method="POST" action="{{ route('admin.messages.destroy', $message) }}" onsubmit="return confirm(@js(__('admin.messages.delete_confirm')))">@csrf @method('DELETE')<button class="btn btn-danger">{{ __('admin.crud.delete') }}</button></form>
     </div>
 </div>
 <div class="card">
     <dl class="dl" style="margin-bottom:18px">
         <dt>{{ __('admin.messages.type') }}</dt><dd>{{ $message->typeLabel() }}</dd>
+        @if ($message->mailbox)<dt>{{ __('admin.messages.mailbox') }}</dt><dd>{{ __('admin.settings.sections.'.$message->mailbox) }}</dd>@endif
         <dt>{{ __('admin.orders.name') }}</dt><dd>{{ $message->name }}</dd>
         <dt>{{ __('admin.orders.email') }}</dt><dd>{{ $message->email }}</dd>
         <dt>{{ __('admin.orders.phone') }}</dt><dd>{{ $message->phone ?: '—' }}</dd>

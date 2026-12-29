@@ -59,7 +59,8 @@ class SettingController extends Controller
         unset($validated['en']);
 
         foreach ($validated as $key => $value) {
-            $attributes = ['value' => $value];
+            // Une valeur identique à celle du .env n'est pas copiée : le .env reste alors la référence.
+            $attributes = ['value' => isset(Setting::ENV_CONFIG[$key]) && $value === Setting::fallback($key) ? null : $value];
 
             if (in_array($key, Setting::TRANSLATABLE, true)) {
                 $attributes['value_en'] = $english[$key] ?? null;
@@ -117,7 +118,7 @@ class SettingController extends Controller
     private function rules(array $keys): array
     {
         $rules = array_fill_keys($keys, ['nullable', 'string', 'max:300']);
-        $rules['email'] = ['required', 'email'];
+        $rules['email'] = ['nullable', 'email'];
         $rules['garage_email'] = ['nullable', 'email'];
         $rules['company_name'] = ['required', 'string', 'max:100'];
 

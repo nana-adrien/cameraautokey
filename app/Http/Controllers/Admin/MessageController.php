@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use App\Models\ContactMessage;
 use App\Services\ContactMessagePdf;
+use App\Services\MailboxSync;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
@@ -12,8 +13,10 @@ use Symfony\Component\HttpFoundation\Response;
 
 class MessageController extends Controller
 {
-    public function index(Request $request): View
+    public function index(Request $request, MailboxSync $mailboxes): View
     {
+        $mailboxes->refreshInBackground();
+
         $messages = ContactMessage::query()
             ->when($request->filled('type'), fn ($q) => $q->where('type', $request->string('type')))
             ->latest()

@@ -14,7 +14,10 @@ class ContactMessage extends Model
         'garage' => 'Demande garage 3K',
     ];
 
-    protected $fillable = ['type', 'name', 'email', 'phone', 'company', 'subject', 'message', 'read_at'];
+    /** E-mail relevé dans une boîte (voir App\Services\MailboxSync) ; hors de TYPES, que le formulaire public accepte. */
+    public const TYPE_EMAIL = 'email';
+
+    protected $fillable = ['type', 'name', 'email', 'phone', 'company', 'subject', 'message', 'read_at', 'mailbox', 'external_id'];
 
     protected function casts(): array
     {

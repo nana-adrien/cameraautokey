@@ -9,3 +9,4 @@ Artisan::command('inspire', function () {
 })->purpose('Display an inspiring quote');
 
 Schedule::command('analytics:prune')->dailyAt('03:30');
+Schedule::command('mailboxes:sync')->everyFiveMinutes();

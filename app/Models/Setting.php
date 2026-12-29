@@ -44,7 +44,14 @@ class Setting extends Model
     ];
 
     /** Réglages internes : jamais mis en cache ni transmis aux pages du site. */
-    public const PRIVATE_KEYS = ['telegram_enabled', 'telegram_bot_token', 'telegram_chat_id'];
+    public const PRIVATE_KEYS = [
+        'telegram_enabled', 'telegram_bot_token', 'telegram_chat_id',
+        'mailbox_shop_password', 'mailbox_shop_host', 'mailbox_shop_state',
+        'mailbox_garage_password', 'mailbox_garage_host', 'mailbox_garage_state',
+    ];
+
+    /** Réglages dont la valeur par défaut peut venir du .env : clé => configuration. */
+    public const ENV_CONFIG = ['email' => 'services.mailboxes.shop.address', 'garage_email' => 'services.mailboxes.garage.address'];
 
     /** Réglages dont le texte se traduit (champ EN dans l'administration). */
     public const TRANSLATABLE = ['address', 'garage_address', 'garage_hours', 'opening_hours', 'hero_title', 'hero_subtitle'];
@@ -72,7 +79,7 @@ class Setting extends Model
             return static::query()->whereNotIn('key', self::PRIVATE_KEYS)->pluck('value', 'key')->filter(fn ($value) => filled($value))->all();
         });
 
-        $values = array_merge(self::DEFAULTS, $stored);
+        $values = array_merge(self::DEFAULTS, array_map(self::fallback(...), array_combine($keys = array_keys(self::ENV_CONFIG), $keys)), $stored);
 
         // Lieu connu par son nom seulement : une ancienne position ne doit pas resservir.
         foreach (['shop', 'garage'] as $place) {
@@ -82,6 +89,12 @@ class Setting extends Model
         }
 
         return $values;
+    }
+
+    /** Valeur utilisée quand rien n'est enregistré dans l'administration : .env, sinon valeur d'origine. */
+    public static function fallback(string $key): string
+    {
+        return (string) (config(self::ENV_CONFIG[$key] ?? '') ?: self::DEFAULTS[$key]);
     }
 
     public static function get(string $key): string
@@ -109,7 +122,8 @@ class Setting extends Model
             return $values;
         }
 
-        return array_merge($values, self::en_values());
+        // Nom, téléphone et e-mail ne se traduisent pas : la valeur enregistrée vaut dans les deux langues.
+        return array_merge($values, array_intersect_key(self::en_values(), array_flip(self::TRANSLATABLE)));
     }
 
     public static function translated(string $key): string

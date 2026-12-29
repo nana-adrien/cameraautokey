@@ -181,6 +181,7 @@ return [
             'professionnel' => 'Demande professionnelle',
             'newsletter' => 'Inscription newsletter',
             'garage' => 'Demande garage 3K',
+            'email' => 'E-mail reçu',
         ],
         'application_statuses' => [
             'new' => 'Nouvelle',

@@ -32,6 +32,10 @@
         <env name="GARAGE_DOMAIN" value=""/>
         <env name="ADMIN_DOMAIN" value=""/>
         <env name="ANALYTICS_ENABLED" value="false"/>
+        <env name="SHOP_EMAIL" value=""/>
+        <env name="SHOP_EMAIL_PASSWORD" value=""/>
+        <env name="GARAGE_EMAIL" value=""/>
+        <env name="GARAGE_EMAIL_PASSWORD" value=""/>
         <env name="TELEGRAM_BOT_TOKEN" value=""/>
         <env name="TELEGRAM_CHAT_ID" value=""/>
         <env name="PULSE_ENABLED" value="false"/>

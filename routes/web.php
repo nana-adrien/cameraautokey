@@ -13,6 +13,7 @@ use App\Http\Controllers\PageController;
 use App\Http\Controllers\SeoController;
 use App\Support\AdminPanel;
 use App\Support\Garage;
+use App\Support\MailboxConfig;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\Route;
@@ -175,6 +176,10 @@ Route::domain($adminDomain ?? $shopDomain)->prefix($adminDomain === null ? 'admi
             Route::put('/settings/telegram', [Admin\TelegramSettingController::class, 'update'])->name('settings.telegram.update');
             Route::post('/settings/telegram/test', [Admin\TelegramSettingController::class, 'test'])->middleware('throttle:10,1,settings-telegram-test')->name('settings.telegram.test');
             Route::post('/settings/telegram/detect', [Admin\TelegramSettingController::class, 'detect'])->middleware('throttle:10,1,settings-telegram-detect')->name('settings.telegram.detect');
+
+            Route::get('/settings/mailboxes', [Admin\MailboxSettingController::class, 'edit'])->name('settings.mailboxes.edit');
+            Route::put('/settings/mailboxes/{mailbox}', [Admin\MailboxSettingController::class, 'update'])->whereIn('mailbox', array_keys(MailboxConfig::ADDRESS_KEYS))->name('settings.mailboxes.update');
+            Route::post('/settings/mailboxes/sync', [Admin\MailboxSettingController::class, 'sync'])->middleware('throttle:10,1,settings-mailboxes-sync')->name('settings.mailboxes.sync');
 
             Route::resource('users', Admin\UserController::class)->except('show');
             Route::post('/users/{user}/resend', [Admin\UserController::class, 'resend'])->middleware('throttle:10,1,users-resend')->name('users.resend');

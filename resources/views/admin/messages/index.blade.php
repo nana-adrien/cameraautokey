@@ -15,7 +15,7 @@
         <tbody>
         @forelse ($messages as $m)
             <tr @class(['unread' => ! $m->read_at])>
-                <td>{{ $m->typeLabel() }}</td>
+                <td>{{ $m->typeLabel() }}@if ($m->mailbox)<div class="muted" style="font-size:.8rem">{{ __('admin.settings.sections.'.$m->mailbox) }}</div>@endif</td>
                 <td>{{ $m->name }}<div class="muted" style="font-size:.8rem">{{ $m->email }}</div></td>
                 <td>{{ $m->subject ?: \Illuminate\Support\Str::limit($m->message, 70) }}</td>
                 <td class="muted">{{ $m->created_at->format('d/m/Y H:i') }}</td>

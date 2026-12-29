@@ -41,6 +41,14 @@ return [
         'defer' => (bool) env('TELEGRAM_DEFER', true),
     ],
 
+    // Boîtes e-mail relevées pour le dashboard ; l'administration (Paramètres → E-mails) prime sur ces valeurs.
+    'mailboxes' => [
+        'host' => env('IMAP_HOST', 'imap.gmail.com'),
+        'port' => env('IMAP_PORT', 993),
+        'shop' => ['address' => env('SHOP_EMAIL'), 'password' => env('SHOP_EMAIL_PASSWORD')],
+        'garage' => ['address' => env('GARAGE_EMAIL'), 'password' => env('GARAGE_EMAIL_PASSWORD')],
+    ],
+
     'cron' => [
         'secret' => env('CRON_SECRET'),
     ],

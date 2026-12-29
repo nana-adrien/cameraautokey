@@ -181,6 +181,7 @@ return [
             'professionnel' => 'Business enquiry',
             'newsletter' => 'Newsletter subscription',
             'garage' => '3K garage request',
+            'email' => 'E-mail received',
         ],
         'application_statuses' => [
             'new' => 'New',
