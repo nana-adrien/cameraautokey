@@ -2,6 +2,7 @@
 
 namespace App\Http\Middleware;
 
+use App\Support\AdminPanel;
 use Closure;
 use Illuminate\Http\Request;
 use Symfony\Component\HttpFoundation\Response;
@@ -16,7 +17,7 @@ class SeoRobotsHeader
     {
         $response = $next($request);
 
-        if (! config('seo.indexing') || $request->is('admin', 'admin/*')) {
+        if (! config('seo.indexing') || AdminPanel::concerns($request)) {
             $response->headers->set('X-Robots-Tag', 'noindex, nofollow');
         }
 

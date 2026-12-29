@@ -3,6 +3,7 @@
 namespace App\Http\Middleware;
 
 use App\Services\DemoFeatures;
+use App\Support\AdminPanel;
 use Closure;
 use Illuminate\Http\Request;
 use Symfony\Component\HttpFoundation\Response;
@@ -18,7 +19,7 @@ class EnsureFeatureIsUnlocked
             return $next($request);
         }
 
-        $view = $request->is('admin/*') ? 'admin.feature-locked' : 'pages.feature-locked';
+        $view = AdminPanel::concerns($request) ? 'admin.feature-locked' : 'pages.feature-locked';
 
         return response()->view($view, ['featureLabel' => DemoFeatures::label($feature)]);
     }

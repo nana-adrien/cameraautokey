@@ -2,6 +2,7 @@
 
 namespace App\Http\Middleware;
 
+use App\Support\AdminPanel;
 use App\Support\Garage;
 use Closure;
 use Illuminate\Http\Request;
@@ -9,7 +10,7 @@ use Symfony\Component\HttpFoundation\Response;
 
 /**
  * Une seule adresse par page : sans « www », en HTTPS si APP_URL l'est, et sur
- * le domaine de l'entreprise concernée. Les autres hôtes (local, aperçus) ne sont pas touchés.
+ * le domaine de l'entreprise concernée (ou de l'administration). Les autres hôtes (local, aperçus) ne sont pas touchés.
  */
 class RedirectToCompanyDomain
 {
@@ -18,14 +19,15 @@ class RedirectToCompanyDomain
         $host = $request->getHost();
         $target = preg_replace('/^www\./', '', $host);
         $garage = Garage::domain();
+        $admin = AdminPanel::domain();
 
-        if (! $request->isMethodSafe() || ! in_array($target, [Garage::shopHost(), $garage], true)) {
+        if (! $request->isMethodSafe() || ! in_array($target, array_filter([Garage::shopHost(), $garage, $admin]), true)) {
             return $next($request);
         }
 
         // Recrutement : seules pages communes aux deux entreprises.
-        if ($garage !== null && $request->routeIs('careers.*')) {
-            $target = Garage::concerns($request) ? $garage : Garage::shopHost();
+        if (($garage !== null || $target === $admin) && $request->routeIs('careers.*')) {
+            $target = $garage !== null && Garage::concerns($request) ? $garage : Garage::shopHost();
         }
 
         $forceHttps = str_starts_with((string) config('app.url'), 'https://');

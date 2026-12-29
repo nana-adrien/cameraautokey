@@ -10,6 +10,7 @@ use App\Http\Controllers\LocaleController;
 use App\Http\Controllers\OrderController;
 use App\Http\Controllers\PageController;
 use App\Http\Controllers\SeoController;
+use App\Support\AdminPanel;
 use App\Support\Garage;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Artisan;
@@ -21,9 +22,11 @@ use Illuminate\Support\Facades\Route;
 |--------------------------------------------------------------------------
 | GARAGE_DOMAIN vide : tout est servi sur le même site.
 | GARAGE_DOMAIN rempli : chaque entreprise a son domaine, route() choisit le bon.
+| ADMIN_DOMAIN rempli : l'administration quitte /admin pour son sous-domaine.
 */
 $garageDomain = Garage::domain();
-$shopDomain = $garageDomain === null ? null : Garage::shopHost();
+$adminDomain = AdminPanel::domain();
+$shopDomain = $garageDomain === null && $adminDomain === null ? null : Garage::shopHost();
 
 /*
 |--------------------------------------------------------------------------
@@ -92,7 +95,7 @@ Route::domain($shopDomain)->group(function () {
 | 3K AUTO SERVICES (garage)
 |--------------------------------------------------------------------------
 */
-Route::domain($garageDomain)->prefix($garageDomain === null ? 'garage-3k-auto-services' : '')->controller(GarageController::class)->group(function () {
+Route::domain($garageDomain ?? $shopDomain)->prefix($garageDomain === null ? 'garage-3k-auto-services' : '')->controller(GarageController::class)->group(function () {
     Route::get('/', 'home')->name('garage');
     Route::get('/prestations/{slug}', 'service')->where('slug', '[a-z0-9-]+')->middleware('feature:garage_services')->name('garage.service');
 });
@@ -108,7 +111,15 @@ if ($garageDomain !== null) {
 | Dashboard administrateur
 |--------------------------------------------------------------------------
 */
-Route::domain($shopDomain)->prefix('admin')->name('admin.')->group(function () {
+if ($adminDomain !== null) {
+    Route::domain($shopDomain)->get('/admin/{path?}', function (Request $request, string $path = '') {
+        $query = $request->getQueryString();
+
+        return redirect()->away(rtrim(route('admin.dashboard').'/'.$path, '/').($query === null ? '' : '?'.$query));
+    })->where('path', '.*');
+}
+
+Route::domain($adminDomain ?? $shopDomain)->prefix($adminDomain === null ? 'admin' : '')->name('admin.')->group(function () {
     Route::get('/login', [Admin\AuthController::class, 'showLogin'])->name('login');
     Route::post('/login', [Admin\AuthController::class, 'login'])->name('login.attempt');
 

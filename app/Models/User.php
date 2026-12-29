@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use App\Notifications\AccountLinkNotification;
+use App\Support\AdminPanel;
 use Database\Factories\UserFactory;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
@@ -80,14 +81,14 @@ class User extends Authenticatable
     }
 
     /**
-     * En production, le lien part toujours vers APP_URL : ce formulaire est public
+     * En production, le lien part toujours vers l'adresse configurée : ce formulaire est public
      * et l'en-tête Host de la requête ne doit pas pouvoir détourner le jeton.
      */
     public function sendPasswordResetNotification(#[\SensitiveParameter] $token): void
     {
         $parameters = ['token' => $token, 'email' => $this->email];
         $url = app()->isProduction()
-            ? rtrim((string) config('app.url'), '/').route('admin.password.reset', $parameters, false)
+            ? AdminPanel::baseUrl().route('admin.password.reset', $parameters, false)
             : route('admin.password.reset', $parameters);
 
         $this->notify(new AccountLinkNotification('password_reset', $url, 1));

@@ -4,6 +4,7 @@ namespace App\Http\Middleware;
 
 use App\Models\AnalyticsPageView;
 use App\Models\AnalyticsVisit;
+use App\Support\AdminPanel;
 use Closure;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Route;
@@ -43,7 +44,8 @@ class TrackVisit
         }
 
         if (! $request->isMethod('GET')
-            || $request->is('admin', 'admin/*', 'api/*', '_track', 'up', 'storage/*', 'build/*')
+            || AdminPanel::concerns($request)
+            || $request->is('api/*', '_track', 'up', 'storage/*', 'build/*')
             || $response->getStatusCode() !== 200
             || ! str_contains((string) $response->headers->get('Content-Type'), 'text/html')) {
             return null;

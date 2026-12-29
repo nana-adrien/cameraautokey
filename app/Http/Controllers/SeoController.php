@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Brand;
 use App\Models\Service;
+use App\Support\AdminPanel;
 use App\Support\Garage;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
@@ -50,8 +51,12 @@ class SeoController extends Controller
     }
 
     /** robots.txt : fermé hors production, ouvert (sauf admin/commandes) en production. */
-    public function robots(): Response
+    public function robots(Request $request): Response
     {
+        if ($request->getHost() === AdminPanel::domain()) {
+            return response("User-agent: *\nDisallow: /\n", 200, ['Content-Type' => 'text/plain; charset=UTF-8']);
+        }
+
         $lines = config('seo.indexing')
             ? ['User-agent: *', 'Disallow: /admin', 'Disallow: /demande', 'Disallow: /suivre-ma-demande', 'Allow: /', '', 'Sitemap: '.route('sitemap')]
             : ['# Version de test : indexation désactivée (config/seo.php)', 'User-agent: *', 'Disallow: /'];

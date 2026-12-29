@@ -30,6 +30,7 @@
         <env name="QUEUE_CONNECTION" value="sync"/>
         <env name="SESSION_DRIVER" value="array"/>
         <env name="GARAGE_DOMAIN" value=""/>
+        <env name="ADMIN_DOMAIN" value=""/>
         <env name="ANALYTICS_ENABLED" value="false"/>
         <env name="TELEGRAM_BOT_TOKEN" value=""/>
         <env name="TELEGRAM_CHAT_ID" value=""/>

@@ -3,37 +3,24 @@
 namespace Tests\Feature;
 
 use App\Models\JobOffer;
-use Illuminate\Contracts\Console\Kernel;
-use Illuminate\Foundation\Application;
-use Illuminate\Foundation\Bootstrap\LoadConfiguration;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use PHPUnit\Framework\Attributes\DataProvider;
+use Tests\Concerns\ConfiguresDomains;
 use Tests\TestCase;
 
 /** Un domaine par entreprise (GARAGE_DOMAIN rempli). */
 class CompanyDomainsTest extends TestCase
 {
-    use RefreshDatabase;
+    use ConfiguresDomains, RefreshDatabase;
 
     private const SHOP = 'https://camerautokey.com';
 
     private const GARAGE = 'https://3kautoservices.com';
 
-    /** Les routes dépendent de ces réglages : à définir avant leur chargement. */
-    public function createApplication(): Application
+    /** @return array<string, string> */
+    protected function domainConfig(): array
     {
-        $app = require Application::inferBasePath().'/bootstrap/app.php';
-
-        $this->traitsUsedByTest = class_uses_recursive(static::class);
-
-        $app->afterBootstrapping(LoadConfiguration::class, fn () => config([
-            'app.url' => self::SHOP,
-            'garage.domain' => '3kautoservices.com',
-        ]));
-
-        $app->make(Kernel::class)->bootstrap();
-
-        return $app;
+        return ['app.url' => self::SHOP, 'garage.domain' => '3kautoservices.com'];
     }
 
     public function test_each_domain_shows_its_own_company(): void
