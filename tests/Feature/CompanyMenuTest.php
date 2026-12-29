@@ -33,6 +33,7 @@ class CompanyMenuTest extends TestCase
             'accueil du garage' => ['garage', []],
             'prestation' => ['garage.service', ['slug' => 'freinage']],
             'offres du garage' => ['careers.index', ['entreprise' => '3k']],
+            'contact du garage' => ['contact', ['entreprise' => '3k']],
         ];
     }
 
@@ -54,6 +55,23 @@ class CompanyMenuTest extends TestCase
     {
         $this->assertGarageMenu(route('careers.show', JobOffer::factory()->create(['company' => '3k'])));
         $this->assertShopMenu(route('careers.show', JobOffer::factory()->create(['company' => 'cak'])));
+    }
+
+    public function test_contact_and_careers_are_in_both_menus(): void
+    {
+        foreach (['home' => [], 'garage' => ['entreprise' => '3k']] as $home => $parameters) {
+            preg_match('/<ul class="nav-links".*?<\/header>/s', $this->get(route($home))->assertOk()->getContent(), $menu);
+
+            $this->assertStringContainsString('href="'.route('contact', $parameters).'"', $menu[0]);
+            $this->assertStringContainsString('href="'.route('careers.index', $parameters).'"', $menu[0]);
+        }
+    }
+
+    public function test_message_sent_from_the_garage_names_the_garage(): void
+    {
+        $this->get(route('contact', ['entreprise' => '3k']))->assertSee('name="company" value="3K AUTO SERVICES SARL"', false)
+            ->assertSee('<div class="breadcrumb"><a href="'.route('garage').'"', false);
+        $this->get(route('contact'))->assertDontSee('name="company"', false);
     }
 
     private function assertShopMenu(string $url): void

@@ -119,8 +119,8 @@
                     <li><a href="{{ route('terms') }}">– {{ __('common.footer.terms') }}</a></li>
                     <li><a href="{{ route('brands.index') }}">– {{ __('common.footer.brands') }}</a></li>
                     <li><a href="{{ route('faq') }}">– {{ __('common.footer.faq') }}</a></li>
-                    <li><a href="{{ route('contact') }}">– {{ __('common.footer.contact') }}</a></li>
-                    <li><a href="{{ route('careers.index') }}">– {{ __('common.footer.careers') }}</a></li>
+                    <li><a href="{{ \App\Support\Garage::sharedRoute('contact') }}">– {{ __('common.footer.contact') }}</a></li>
+                    <li><a href="{{ \App\Support\Garage::sharedRoute('careers.index') }}">– {{ __('common.footer.careers') }}</a></li>
                     <li><a href="{{ route('become-technician') }}">– {{ __('common.footer.become') }}</a></li>
                     <li><a href="{{ route('legal') }}">– {{ __('common.footer.legal') }}</a></li>
                 </ul>

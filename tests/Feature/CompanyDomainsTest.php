@@ -47,6 +47,8 @@ class CompanyDomainsTest extends TestCase
             'www du garage' => ['https://www.3kautoservices.com/', self::GARAGE.'/'],
             'http vers https' => ['http://3kautoservices.com/prestations/freinage', self::GARAGE.'/prestations/freinage'],
             'recrutement du garage' => [self::SHOP.'/recrutement?entreprise=3k', self::GARAGE.'/recrutement?entreprise=3k'],
+            'contact du garage' => [self::SHOP.'/contact?entreprise=3k', self::GARAGE.'/contact?entreprise=3k'],
+            'contact de la boutique' => [self::GARAGE.'/contact', self::SHOP.'/contact'],
             'recrutement de la boutique' => [self::GARAGE.'/recrutement?entreprise=cak', self::SHOP.'/recrutement?entreprise=cak'],
         ];
     }

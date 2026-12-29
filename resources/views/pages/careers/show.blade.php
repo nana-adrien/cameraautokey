@@ -50,7 +50,7 @@
     </div>
     <aside>
         <x-sc icon="fas fa-briefcase" title="{{ __('pages.careers.other_offers') }}">
-            <p><a href="{{ route('careers.index') }}" style="text-decoration:underline">{{ __('pages.careers.all_offers_link') }}</a></p>
+            <p><a href="{{ \App\Support\Garage::sharedRoute('careers.index') }}" style="text-decoration:underline">{{ __('pages.careers.all_offers_link') }}</a></p>
         </x-sc>
         @include('partials.side-cta', ['sideTitle' => __('pages.become.question')])
     </aside>

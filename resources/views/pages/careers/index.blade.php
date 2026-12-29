@@ -14,7 +14,7 @@
 
     @if ($offers->isEmpty())
         <x-sc icon="fas fa-briefcase" title="{{ __('pages.careers.empty_title') }}">
-            <p>{!! __('pages.careers.empty_text', ['url' => route('contact')]) !!}</p>
+            <p>{!! __('pages.careers.empty_text', ['url' => \App\Support\Garage::sharedRoute('contact')]) !!}</p>
         </x-sc>
     @else
         <div class="card-grid">

@@ -97,6 +97,7 @@ return [
         'other_phone' => 'Autre ligne',
         'email' => 'E-mail',
         'shop' => 'Boutique',
+        'garage' => 'Garage',
         'write_whatsapp' => 'Écrire sur WhatsApp',
         'hours' => 'Horaires',
         'find_us' => 'Nous trouver',

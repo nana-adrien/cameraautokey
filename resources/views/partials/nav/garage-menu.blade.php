@@ -22,7 +22,7 @@
 <li><a href="{{ route('garage') }}#atelier">{{ __('common.nav.workshop') }}</a></li>
 <li><a href="{{ route('careers.index', ['entreprise' => '3k']) }}" @class(['nav-active' => request()->routeIs('careers.*')]) @if (request()->routeIs('careers.*')) aria-current="page" @endif>{{ __('common.nav.careers') }}</a></li>
 <li><a href="{{ route('garage') }}#faq">{{ __('common.nav.faq') }}</a></li>
-<li><a href="{{ route('garage') }}#acces">{{ __('common.nav.access') }}</a></li>
+<li><a href="{{ route('contact', ['entreprise' => '3k']) }}" @class(['nav-active' => request()->routeIs('contact')]) @if (request()->routeIs('contact')) aria-current="page" @endif>{{ __('common.nav.contact') }}</a></li>
 <li>
     @if ($settings['garage_whatsapp'])
         <a href="https://wa.me/{{ $settings['garage_whatsapp'] }}" class="nav-cta" target="_blank" rel="noopener"><i class="fab fa-whatsapp"></i> {{ __('common.nav.appointment') }}</a>

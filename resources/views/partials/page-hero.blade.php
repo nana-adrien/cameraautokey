@@ -1,3 +1,7 @@
+@php
+    // « Accueil » ramène à l'accueil de l'entreprise affichée.
+    $breadcrumbRoot ??= \App\Support\Garage::isCurrent(request()) ? [__('common.nav.home'), route('garage')] : null;
+@endphp
 @push('jsonld')
 <script type="application/ld+json">{!! \App\Support\Seo::json(\App\Support\Seo::breadcrumb($breadcrumbItems ?? [[strip_tags($crumb ?? ($title ?? '')), null]], $breadcrumbRoot ?? null)) !!}</script>
 @endpush

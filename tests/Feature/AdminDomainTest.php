@@ -50,7 +50,7 @@ class AdminDomainTest extends TestCase
     {
         $this->get(self::SHOP.'/')->assertOk();
         $this->get(self::SHOP.'/garage-3k-auto-services')->assertOk();
-        $this->get(self::ADMIN.'/contact')->assertNotFound();
+        $this->get(self::ADMIN.'/contact')->assertRedirect(self::SHOP.'/contact');
         $this->get(self::ADMIN.'/garage-3k-auto-services')->assertNotFound();
         $this->get(self::ADMIN.'/recrutement')->assertRedirect(self::SHOP.'/recrutement');
         $this->get(self::ADMIN.'/robots.txt')->assertOk()->assertSee('Disallow: /'."\n", false)->assertDontSee('Sitemap');

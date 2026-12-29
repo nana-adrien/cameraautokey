@@ -38,6 +38,8 @@ Route::get('/sitemap.xml', [SeoController::class, 'sitemap'])->name('sitemap');
 Route::get('/robots.txt', [SeoController::class, 'robots'])->name('robots');
 Route::post('/_track', AnalyticsController::class)->middleware('throttle:120,1')->name('analytics.track');
 Route::post('/newsletter', [PageController::class, 'subscribe'])->middleware('throttle:5,1')->name('newsletter');
+Route::get('/contact', [PageController::class, 'contact'])->name('contact');
+Route::post('/contact', [PageController::class, 'sendMessage'])->middleware('throttle:5,1')->name('contact.send');
 
 // Purge des données d'audience, déclenchée par le cron Vercel (Authorization: Bearer <CRON_SECRET>).
 Route::get('/cron/analytics-prune', function (Request $request) {
@@ -83,10 +85,8 @@ Route::domain($shopDomain)->group(function () {
         Route::get('/professionnels', 'professionals')->middleware('feature:info_pages')->name('professionals');
         Route::get('/devenir-intervenant', 'becomeTechnician')->middleware('feature:info_pages')->name('become-technician');
         Route::get('/faq', 'faq')->middleware('feature:info_pages')->name('faq');
-        Route::get('/contact', 'contact')->name('contact');
         Route::get('/mentions-legales', 'legal')->name('legal');
         Route::get('/conditions-intervention', 'terms')->name('terms');
-        Route::post('/contact', 'sendMessage')->middleware('throttle:5,1')->name('contact.send');
     });
 });
 

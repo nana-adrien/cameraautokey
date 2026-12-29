@@ -10,8 +10,16 @@
 
 
 @section('content')
-@php $tel = preg_replace('/\s+/', '', $settings['phone']); @endphp
-@include('partials.page-hero', ['image' => 'photos/facade-camer-auto-key.webp', 'position' => '50% 40%', 'titleHtml' => __('pages.contact.hero_title'), 'title' => __('pages.contact.title_label'), 'subtitle' => __('pages.contact.subtitle'), 'cta' => false, 'trust' => false])
+@php
+    // Page commune : les coordonnées de l'entreprise affichée passent en premier.
+    $isGarage = \App\Support\Garage::isCurrent(request());
+    $phone = $settings[$isGarage ? 'garage_phone' : 'phone'];
+    $tel = preg_replace('/\s+/', '', $phone);
+    $otherPhone = $isGarage ? '' : $settings['phone_secondary'];
+    $email = ($isGarage ? $settings['garage_email'] : '') ?: $settings['email'];
+    $whatsapp = $settings[$isGarage ? 'garage_whatsapp' : 'whatsapp'];
+@endphp
+@include('partials.page-hero', ['image' => $isGarage ? 'photos/f150-pont-elevateur.webp' : 'photos/facade-camer-auto-key.webp', 'position' => '50% 40%', 'titleHtml' => __('pages.contact.hero_title'), 'title' => __('pages.contact.title_label'), 'subtitle' => __('pages.contact.subtitle'), 'cta' => false, 'trust' => false])
 <div class="content-wrap grid">
     <div>
         <x-sc icon="far fa-envelope" title="{{ __('pages.contact.send_title') }}">
@@ -22,12 +30,12 @@
         <div class="sidebar-sticky">
             <x-sc icon="fas fa-address-card" title="{{ __('pages.contact.details_title') }}">
                 <div class="success-receipt" style="margin:0;max-width:none">
-                    <div class="receipt-row"><span class="receipt-lbl">{{ __('pages.contact.phone') }}</span><a class="receipt-val" href="tel:{{ $tel }}">{{ $settings['phone'] }}</a></div>
-                    @if ($settings['phone_secondary'])<div class="receipt-row"><span class="receipt-lbl">{{ __('pages.contact.other_phone') }}</span><span class="receipt-val">{{ $settings['phone_secondary'] }}</span></div>@endif
-                    <div class="receipt-row"><span class="receipt-lbl">{{ __('pages.contact.email') }}</span><span class="receipt-val">{{ $settings['email'] }}</span></div>
-                    <div class="receipt-row"><span class="receipt-lbl">{{ __('pages.contact.shop') }}</span><span class="receipt-val">{{ $settings['address'] }}</span></div>
-                    @if ($settings['whatsapp'])<div class="receipt-row"><span class="receipt-lbl">{{ __('common.common.whatsapp') }}</span><a class="receipt-val" href="https://wa.me/{{ $settings['whatsapp'] }}" target="_blank" rel="noopener">{{ __('pages.contact.write_whatsapp') }}</a></div>@endif
-                    <div class="receipt-row"><span class="receipt-lbl">{{ __('pages.contact.hours') }}</span><span class="receipt-val">{{ $settings['opening_hours'] }}</span></div>
+                    <div class="receipt-row"><span class="receipt-lbl">{{ __('pages.contact.phone') }}</span><a class="receipt-val" href="tel:{{ $tel }}">{{ $phone }}</a></div>
+                    @if ($otherPhone)<div class="receipt-row"><span class="receipt-lbl">{{ __('pages.contact.other_phone') }}</span><span class="receipt-val">{{ $otherPhone }}</span></div>@endif
+                    <div class="receipt-row"><span class="receipt-lbl">{{ __('pages.contact.email') }}</span><span class="receipt-val">{{ $email }}</span></div>
+                    <div class="receipt-row"><span class="receipt-lbl">{{ __($isGarage ? 'pages.contact.garage' : 'pages.contact.shop') }}</span><span class="receipt-val">{{ $settings[$isGarage ? 'garage_address' : 'address'] }}</span></div>
+                    @if ($whatsapp)<div class="receipt-row"><span class="receipt-lbl">{{ __('common.common.whatsapp') }}</span><a class="receipt-val" href="https://wa.me/{{ $whatsapp }}" target="_blank" rel="noopener">{{ __('pages.contact.write_whatsapp') }}</a></div>@endif
+                    <div class="receipt-row"><span class="receipt-lbl">{{ __('pages.contact.hours') }}</span><span class="receipt-val">{{ $settings[$isGarage ? 'garage_hours' : 'opening_hours'] }}</span></div>
                 </div>
             </x-sc>
         </div>
@@ -56,24 +64,23 @@
             </div>
         @else
             <div class="locations-grid">
-                @include('partials.location-card', [
-                    'name' => $settings['company_name'],
-                    'logo' => asset('images/logo-camer-auto-key-160.png'),
-                    'address' => $settings['address'],
-                    'hours' => $settings['opening_hours'],
-                    'phone' => $settings['phone'],
-                    'place' => 'shop',
-                    'email' => $settings['email'],
-                ])
-                @include('partials.location-card', [
-                    'name' => $settings['garage_name'],
-                    'logo' => asset('images/logo-3k-auto-services.webp'),
-                    'address' => $settings['garage_address'],
-                    'hours' => $settings['garage_hours'],
-                    'phone' => $settings['garage_phone'],
-                    'place' => 'garage',
-                    'email' => $settings['garage_email'],
-                ])
+                @foreach ($isGarage ? ['garage', 'shop'] : ['shop', 'garage'] as $place)
+                    @include('partials.location-card', $place === 'garage' ? [
+                        'name' => $settings['garage_name'],
+                        'logo' => asset('images/logo-3k-auto-services.webp'),
+                        'address' => $settings['garage_address'],
+                        'hours' => $settings['garage_hours'],
+                        'phone' => $settings['garage_phone'],
+                        'email' => $settings['garage_email'],
+                    ] : [
+                        'name' => $settings['company_name'],
+                        'logo' => asset('images/logo-camer-auto-key-160.png'),
+                        'address' => $settings['address'],
+                        'hours' => $settings['opening_hours'],
+                        'phone' => $settings['phone'],
+                        'email' => $settings['email'],
+                    ])
+                @endforeach
             </div>
         @endif
     </div>

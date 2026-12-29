@@ -5,6 +5,7 @@
 <form method="POST" action="{{ route('contact.send') }}" data-track-form="{{ $type }}">
     @csrf
     <input type="hidden" name="type" value="{{ $type }}">
+    @if ($type === 'contact' && \App\Support\Garage::isCurrent(request()))<input type="hidden" name="company" value="{{ $settings['garage_name'] }}">@endif
     <div class="inp-row two">
         <div class="inp-wrap"><label class="inp-label" for="name">{{ __('pages.careers.name') }} <span class="req">*</span></label><input class="dkp-input" id="name" name="name" value="{{ old('name') }}" required autocomplete="name">@error('name')<span class="inp-err">{{ $message }}</span>@enderror</div>
         <div class="inp-wrap"><label class="inp-label" for="email">{{ __('pages.contact.email') }} <span class="req">*</span></label><input class="dkp-input" id="email" type="email" name="email" value="{{ old('email') }}" required autocomplete="email">@error('email')<span class="inp-err">{{ $message }}</span>@enderror</div>

@@ -515,6 +515,7 @@
 </section>
 
 {{-- ─── AVIS CLIENTS ─── --}}
+@if ($testimonials->isNotEmpty())
 <section class="testimonials-section">
     <div class="container">
         <div class="section-title">
@@ -543,6 +544,7 @@
         </div>
     </div>
 </section>
+@endif
 
 {{-- ─── SECTION SEO ─── --}}
 <section class="seo-section">
@@ -615,7 +617,7 @@
 @push('scripts')
     <script src="https://cdn.jsdelivr.net/npm/swiper@11.1.14/swiper-bundle.min.js"></script>
     <script>
-        new Swiper('.testimonial-swiper', {
+        if (document.querySelector('.testimonial-swiper')) new Swiper('.testimonial-swiper', {
             loop: true, speed: 700, spaceBetween: 24, slidesPerView: 1,
             autoplay: { delay: 4500, disableOnInteraction: false, pauseOnMouseEnter: true },
             pagination: { el: '.swiper-pagination', clickable: true },

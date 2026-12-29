@@ -27,7 +27,7 @@ class Garage
 
     /**
      * La page affichée appartient-elle au garage 3K ? Pages du garage
-     * (adresses inconnues comprises), liste de recrutement filtrée sur 3K et offres d'emploi du garage.
+     * (adresses inconnues comprises), contact et recrutement ouverts depuis 3K, offres d'emploi du garage.
      */
     public static function isCurrent(Request $request): bool
     {
@@ -41,13 +41,24 @@ class Garage
             return true;
         }
 
-        if ($request->routeIs('careers.index')) {
+        if ($request->routeIs('careers.index', 'contact')) {
             return $request->query('entreprise') === '3k';
         }
 
         $offer = $request->route('jobOffer');
 
         return $offer instanceof JobOffer && $offer->company === '3k';
+    }
+
+    /**
+     * Adresse d'une page commune aux deux entreprises (contact, recrutement), en gardant
+     * le menu de l'entreprise affichée.
+     *
+     * @param  'contact'|'careers.index'  $name
+     */
+    public static function sharedRoute(string $name): string
+    {
+        return route($name, self::isCurrent(request()) ? ['entreprise' => '3k'] : []);
     }
 
     /** @return array<string, array<string, mixed>> */
