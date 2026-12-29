@@ -68,7 +68,7 @@ class Seo
             'description' => __('seo.garage.description'),
             'url' => route('garage'),
             'logo' => asset('images/logo-3k-auto-services.webp'),
-            'image' => [asset(config('seo.og_image_garage')), asset('images/photos/cour-atelier.webp')],
+            'image' => [asset(config('seo.og_image_garage')), asset('images/photos/cour-garage.webp')],
             'telephone' => self::phone($s['garage_phone']),
             'email' => $s['garage_email'] ?: null,
             'address' => self::address($s['garage_address']),

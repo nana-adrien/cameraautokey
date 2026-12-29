@@ -12,7 +12,7 @@
     $atelier = [
         ['f150-pont-elevateur.webp', __('garage.page.captions.lift')],
         ['mecanicien-sous-capot.webp', __('garage.page.captions.hood')],
-        ['cour-atelier.webp', __('garage.page.captions.yard')],
+        ['cour-garage.webp', __('garage.page.captions.yard')],
         ['vidange-moteur.webp', __('garage.page.captions.oil')],
         ['installation-camera-360.webp', __('garage.page.captions.camera')],
         ['toyota-sur-pont.webp', __('garage.page.captions.hilux')],

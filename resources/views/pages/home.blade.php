@@ -34,7 +34,7 @@
         ['mecanicien-sous-capot.webp', __('home.gallery.captions.workshop_hood')],
         ['installation-camera-360.webp', __('home.gallery.captions.workshop_camera')],
         ['f150-pont-elevateur.webp', __('home.gallery.captions.workshop_lift')],
-        ['cour-atelier.webp', __('home.gallery.captions.workshop_yard')],
+        ['cour-garage.webp', __('home.gallery.captions.workshop_yard')],
     ];
     $vehicleImages = ['auto' => 'voiture.svg', 'pl' => 'camion.svg', 'moto' => 'moto.svg'];
 @endphp

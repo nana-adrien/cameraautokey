@@ -3,7 +3,7 @@
 @section('description', __('pages.professionals.description'))
 
 @section('content')
-@include('partials.page-hero', ['image' => 'photos/cour-atelier.webp', 'titleHtml' => __('pages.professionals.hero_title'), 'title' => __('pages.professionals.title_label'), 'subtitle' => __('pages.professionals.subtitle')])
+@include('partials.page-hero', ['image' => 'photos/cour-garage.webp', 'titleHtml' => __('pages.professionals.hero_title'), 'title' => __('pages.professionals.title_label'), 'subtitle' => __('pages.professionals.subtitle')])
 <div class="content-wrap grid">
     <div>
         <x-sc num="1" title="{{ __('pages.professionals.solutions_title') }}">

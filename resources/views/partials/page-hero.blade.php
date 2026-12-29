@@ -10,7 +10,7 @@
 @if ($alert ?? false)
     <div class="alert-bar">🔑 {!! __('common.alerts.stuck', ['phone' => '<a href="tel:'.e($tel).'">'.e($settings['phone']).'</a>', 'link' => '<a href="'.route('home').'#commande">'.e(__('common.alerts.describe_online')).'</a>']) !!}</div>
 @endif
-@php $heroImg = asset('images/'.($image ?? 'photos/cour-atelier.webp')); @endphp
+@php $heroImg = asset('images/'.($image ?? 'photos/cour-garage.webp')); @endphp
 <section class="svc-hero">
     <img class="svc-hero-bg" src="{{ $heroImg }}" alt="" fetchpriority="high" style="object-position:{{ $position ?? '50% 50%' }}">
     <div class="svc-hero-inner">
