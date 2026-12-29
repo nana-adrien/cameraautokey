@@ -43,6 +43,12 @@ return [
 
     // Boîtes e-mail relevées pour le dashboard ; l'administration (Paramètres → E-mails) prime sur ces valeurs.
     'mailboxes' => [
+        // Serveur choisi d'après le domaine de l'adresse, sinon IMAP_HOST.
+        'hosts' => [
+            'gmail.com' => 'imap.gmail.com',
+            // LWS : mail.camerautokey.com est refusé, son certificat est au nom de lwspanel.com.
+            'camerautokey.com' => 'mail79.lwspanel.com',
+        ],
         'host' => env('IMAP_HOST', 'imap.gmail.com'),
         'port' => env('IMAP_PORT', 993),
         'shop' => ['address' => env('SHOP_EMAIL'), 'password' => env('SHOP_EMAIL_PASSWORD')],

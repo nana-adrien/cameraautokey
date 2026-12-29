@@ -99,6 +99,18 @@ class MailboxTest extends TestCase
         $this->assertFalse(MailboxConfig::configured('shop'));
     }
 
+    public function test_server_follows_the_address_unless_one_is_entered(): void
+    {
+        $this->actingAsAdmin()->saveMailbox('shop', ['address' => 'contact@gmail.com', 'host' => '']);
+        $this->assertSame('imap.gmail.com', MailboxConfig::host('shop'));
+
+        $this->saveMailbox('shop', ['address' => 'contact@camerautokey.com', 'host' => '']);
+        $this->assertSame('mail79.lwspanel.com', MailboxConfig::host('shop'));
+
+        $this->saveMailbox('shop', ['address' => 'contact@camerautokey.com', 'host' => 'mail80.lwspanel.com']);
+        $this->assertSame('mail80.lwspanel.com', MailboxConfig::host('shop'));
+    }
+
     public function test_opening_the_messages_checks_the_mailboxes(): void
     {
         $this->configureFromEnv(garage: false);

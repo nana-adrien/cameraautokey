@@ -36,7 +36,7 @@ class ImapClientTest extends TestCase
         [$client, $server] = $this->clientReceiving(['* OK pret', 'A1 NO [AUTHENTICATIONFAILED] Invalid credentials']);
 
         $this->expectException(RuntimeException::class);
-        $this->expectExceptionMessage('mot de passe d’application refusé');
+        $this->expectExceptionMessage('Adresse ou mot de passe refusé');
 
         $client->login('a@example.com', 'faux');
     }

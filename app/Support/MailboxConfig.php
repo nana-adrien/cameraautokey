@@ -29,7 +29,20 @@ class MailboxConfig
 
     public static function host(string $mailbox): string
     {
-        return Setting::private("mailbox_{$mailbox}_host") ?: (string) config('services.mailboxes.host');
+        return self::storedHost($mailbox) ?: self::automaticHost(self::address($mailbox));
+    }
+
+    public static function storedHost(string $mailbox): string
+    {
+        return Setting::private("mailbox_{$mailbox}_host");
+    }
+
+    /** Serveur connu pour le domaine de l'adresse, sinon IMAP_HOST. */
+    public static function automaticHost(string $address): string
+    {
+        $domain = strtolower(ltrim((string) strrchr($address, '@'), '@'));
+
+        return (string) (config('services.mailboxes.hosts')[$domain] ?? config('services.mailboxes.host'));
     }
 
     public static function port(): int

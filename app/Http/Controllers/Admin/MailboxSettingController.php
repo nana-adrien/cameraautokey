@@ -22,7 +22,8 @@ class MailboxSettingController extends Controller
             $state = MailboxConfig::state($mailbox);
             $mailboxes[$mailbox] = [
                 'address' => MailboxConfig::address($mailbox),
-                'host' => MailboxConfig::host($mailbox),
+                'host' => MailboxConfig::storedHost($mailbox),
+                'automatic_host' => MailboxConfig::automaticHost(MailboxConfig::address($mailbox)),
                 'has_password' => MailboxConfig::password($mailbox) !== '',
                 'has_stored_password' => MailboxConfig::hasStoredPassword($mailbox),
                 'configured' => MailboxConfig::configured($mailbox),
@@ -49,7 +50,7 @@ class MailboxSettingController extends Controller
 
         // Une valeur identique à celle du .env n'est pas copiée : le .env reste alors la référence.
         Setting::updateOrCreate(['key' => $addressKey], ['value' => $address === Setting::fallback($addressKey) ? null : $address]);
-        Setting::updateOrCreate(['key' => "mailbox_{$mailbox}_host"], ['value' => $host === config('services.mailboxes.host') ? null : $host]);
+        Setting::updateOrCreate(['key' => "mailbox_{$mailbox}_host"], ['value' => $host]);
 
         // Champ laissé vide : le mot de passe enregistré est conservé.
         if (filled($validated['password'] ?? null)) {

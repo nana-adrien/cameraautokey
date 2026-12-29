@@ -47,7 +47,7 @@
         </div>
         <div class="field">
             <label for="{{ $mailbox }}_password">{{ __('admin.mailboxes.password') }}</label>
-            <input id="{{ $mailbox }}_password" type="password" name="password" autocomplete="new-password" placeholder="{{ $box['has_password'] ? __('admin.mailboxes.password_kept') : 'abcd efgh ijkl mnop' }}">
+            <input id="{{ $mailbox }}_password" type="password" name="password" autocomplete="new-password" placeholder="{{ $box['has_password'] ? __('admin.mailboxes.password_kept') : '' }}">
             <div class="help">{{ __('admin.mailboxes.password_help') }}</div>
             @if ($failed) @error('password')<div class="err">{{ $message }}</div>@enderror @endif
         </div>
@@ -56,7 +56,7 @@
         @endif
         <div class="field">
             <label for="{{ $mailbox }}_host">{{ __('admin.mailboxes.host') }}</label>
-            <input id="{{ $mailbox }}_host" name="host" value="{{ $failed ? old('host') : $box['host'] }}" placeholder="imap.gmail.com">
+            <input id="{{ $mailbox }}_host" name="host" value="{{ $failed ? old('host') : $box['host'] }}" placeholder="{{ $box['automatic_host'] }}">
             <div class="help">{{ __('admin.mailboxes.host_help') }}</div>
             @if ($failed) @error('host')<div class="err">{{ $message }}</div>@enderror @endif
         </div>
