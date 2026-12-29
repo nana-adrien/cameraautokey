@@ -17,6 +17,8 @@ class ImapClient
 
     private int $tag = 0;
 
+    private string $host = '';
+
     public function connect(string $host, int $port): void
     {
         $stream = @stream_socket_client("ssl://$host:$port", $code, $error, self::TIMEOUT);
@@ -25,6 +27,7 @@ class ImapClient
             throw new RuntimeException(__('admin.mailboxes.errors.connection', ['host' => $host]));
         }
 
+        $this->host = $host;
         $this->useStream($stream);
     }
 
@@ -42,7 +45,9 @@ class ImapClient
         try {
             $this->command('LOGIN '.$this->quote($address).' '.$this->quote($password));
         } catch (ImapRefusedException) {
-            throw new RuntimeException(__('admin.mailboxes.errors.login'));
+            $error = $this->host === 'imap.gmail.com' ? 'login_gmail' : 'login';
+
+            throw new RuntimeException(__("admin.mailboxes.errors.$error", ['host' => $this->host]));
         }
     }
 
@@ -174,7 +179,7 @@ class ImapClient
     private function quote(#[\SensitiveParameter] string $value): string
     {
         if (preg_match('/[\r\n\0]/', $value)) {
-            throw new RuntimeException(__('admin.mailboxes.errors.login'));
+            throw new RuntimeException(__('admin.mailboxes.errors.login', ['host' => $this->host]));
         }
 
         return '"'.addcslashes($value, '"\\').'"';

@@ -192,7 +192,7 @@ return [
         'title' => 'E-mails',
         'intro' => 'Les e-mails envoyés à ces deux adresses arrivent aussi dans Messages. Vos boîtes ne sont pas modifiées : rien n’y est supprimé ni marqué comme lu.',
         'steps' => [
-            'Boîte à votre nom de domaine (camerautokey.com) : utilisez l’adresse et le mot de passe créés dans l’espace client LWS.',
+            'Boîte à votre nom de domaine (camerautokey.com, 3kautoservices.com) : utilisez l’adresse et le mot de passe créés dans l’espace client LWS.',
             'Boîte Gmail : activez la validation en deux étapes, puis créez un mot de passe d’application sur myaccount.google.com/apppasswords.',
             'Remplissez la boîte ci-dessous, enregistrez, puis cliquez sur « Relever maintenant ».',
         ],
@@ -222,7 +222,8 @@ return [
         'attachments' => 'Pièces jointes, à ouvrir dans la boîte e-mail : :files',
         'errors' => [
             'connection' => 'Connexion impossible au serveur :host.',
-            'login' => 'Adresse ou mot de passe refusé. Gmail exige un mot de passe d’application.',
+            'login' => 'Adresse ou mot de passe refusé par le serveur :host.',
+            'login_gmail' => 'Adresse ou mot de passe refusé par Gmail, qui exige un mot de passe d’application.',
             'interrupted' => 'Le serveur de messagerie a coupé la connexion.',
             'refused' => 'Le serveur de messagerie a refusé la demande (:error).',
             'unexpected' => 'Erreur inattendue, détaillée dans les journaux du site.',

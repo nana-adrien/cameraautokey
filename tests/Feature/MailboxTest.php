@@ -107,6 +107,9 @@ class MailboxTest extends TestCase
         $this->saveMailbox('shop', ['address' => 'contact@camerautokey.com', 'host' => '']);
         $this->assertSame('mail79.lwspanel.com', MailboxConfig::host('shop'));
 
+        $this->saveMailbox('garage', ['address' => 'contact@3kautoservices.com', 'host' => '']);
+        $this->assertSame('mail99.lwspanel.com', MailboxConfig::host('garage'));
+
         $this->saveMailbox('shop', ['address' => 'contact@camerautokey.com', 'host' => 'mail80.lwspanel.com']);
         $this->assertSame('mail80.lwspanel.com', MailboxConfig::host('shop'));
     }

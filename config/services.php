@@ -46,8 +46,9 @@ return [
         // Serveur choisi d'après le domaine de l'adresse, sinon IMAP_HOST.
         'hosts' => [
             'gmail.com' => 'imap.gmail.com',
-            // LWS : mail.camerautokey.com est refusé, son certificat est au nom de lwspanel.com.
+            // LWS : mail.<domaine> est refusé, son certificat est au nom de lwspanel.com.
             'camerautokey.com' => 'mail79.lwspanel.com',
+            '3kautoservices.com' => 'mail99.lwspanel.com',
         ],
         'host' => env('IMAP_HOST', 'imap.gmail.com'),
         'port' => env('IMAP_PORT', 993),

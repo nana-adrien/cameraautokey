@@ -192,7 +192,7 @@ return [
         'title' => 'E-mails',
         'intro' => 'E-mails sent to these two addresses also arrive in Messages. Your mailboxes are not changed: nothing is deleted or marked as read.',
         'steps' => [
-            'Mailbox on your own domain (camerautokey.com): use the address and password created in the LWS customer area.',
+            'Mailbox on your own domain (camerautokey.com, 3kautoservices.com): use the address and password created in the LWS customer area.',
             'Gmail mailbox: turn on 2-Step Verification, then create an app password at myaccount.google.com/apppasswords.',
             'Fill in the mailbox below, save, then click “Check now”.',
         ],
@@ -222,7 +222,8 @@ return [
         'attachments' => 'Attachments, to open in the mailbox: :files',
         'errors' => [
             'connection' => 'Cannot connect to the server :host.',
-            'login' => 'Address or password refused. Gmail requires an app password.',
+            'login' => 'Address or password refused by the server :host.',
+            'login_gmail' => 'Address or password refused by Gmail, which requires an app password.',
             'interrupted' => 'The mail server closed the connection.',
             'refused' => 'The mail server refused the request (:error).',
             'unexpected' => 'Unexpected error, detailed in the site logs.',
