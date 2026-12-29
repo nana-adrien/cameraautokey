@@ -152,7 +152,6 @@ return [
     'location' => [
         'map' => 'Map',
         'street_view' => 'Street View',
-        'test_view' => 'Test view',
         'map_title' => 'Directions — :name',
         'no_map' => 'Map coming soon — call us and we will guide you.',
         'directions' => 'Directions',

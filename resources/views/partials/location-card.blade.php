@@ -1,27 +1,12 @@
 {{--
     Carte de localisation : carte Google Maps intégrée (sans clé d'API) + itinéraire.
-    Variables : $name, $logo (URL) ou $logos (liste d'URL), $address, $hours, $phone, $whatsapp, $lat, $lng, $email, $mapsUrl,
-    $mapEmbed (carte intégrée personnalisée) et $streetView (Setting::streetView), facultatifs.
+    Variables : $name, $logo (URL) ou $logos (liste d'URL), $address, $hours, $phone, $email (facultatif),
+    $place ('shop' ou 'garage') : carte, itinéraire et Street View réglés dans l'administration.
+    Le bouton Street View n'apparaît que si un lien a été enregistré.
 --}}
 @php
-    $hasCoords = is_numeric($lat ?? null) && is_numeric($lng ?? null);
-    $point = $hasCoords ? $lat.','.$lng : null;
-    $directions = $hasCoords ? 'https://www.google.com/maps/dir/?api=1&destination='.$point : null;
-    $openUrl = ($mapsUrl ?? '') ?: ($hasCoords ? 'https://www.google.com/maps/search/?api=1&query='.$point : null);
-    $mapEmbedUrl = ($mapEmbed ?? '') ?: ($hasCoords ? 'https://maps.google.com/maps?q='.$point.'&hl=fr&z=17&output=embed' : null);
+    ['map' => $mapEmbedUrl, 'directions' => $directions, 'url' => $openUrl, 'street' => $svUrl] = \App\Support\GoogleMaps::forPlace($place);
     $phoneHref = preg_replace('/\s+/', '', $phone ?? '');
-
-    // Street View : URL d'intégration Google si fournie, sinon recherche du panorama le plus proche.
-    $sv = $streetView ?? null;
-    $svUrl = null;
-    if (! empty($sv['enabled'])) {
-        if (! empty($sv['embed_url'])) {
-            $svUrl = $sv['embed_url'];
-        } elseif (is_numeric($sv['lat'] ?? null) && is_numeric($sv['lng'] ?? null)) {
-            $svUrl = 'https://maps.google.com/maps?layer=c&cbll='.$sv['lat'].','.$sv['lng']
-                .'&cbp=12,'.(float) ($sv['heading'] ?? 0).',0,0,'.(float) ($sv['pitch'] ?? 0).'&hl=fr&output=svembed';
-        }
-    }
     $viewId = 'loc-'.\Illuminate\Support\Str::slug($name);
 @endphp
 <div class="location-card">
@@ -39,7 +24,6 @@
         <div class="location-switch" role="group" aria-label="{{ __('common.location.view_type') }}">
             <button type="button" class="active" aria-pressed="true" data-view-target="{{ $viewId }}" data-view="map"><i class="fas fa-map"></i> {{ __('common.location.map') }}</button>
             <button type="button" aria-pressed="false" data-view-target="{{ $viewId }}" data-view="street"><i class="fas fa-street-view"></i> {{ __('common.location.street_view') }}</button>
-            @if (! empty($sv['test']))<span class="location-test">{{ __('common.location.test_view') }}</span>@endif
         </div>
     @endif
     @if ($mapEmbedUrl)

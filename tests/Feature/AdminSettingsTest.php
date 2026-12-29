@@ -95,25 +95,60 @@ class AdminSettingsTest extends TestCase
             ->assertSee('chat not found');
     }
 
-    public function test_street_view_and_map_of_each_company_are_shown_on_the_site(): void
+    public function test_street_view_only_appears_once_a_link_is_saved(): void
     {
-        $this->put(route('admin.settings.update', 'shop'), [
-            'shop_street_url' => 'https://www.google.com/maps/@4.0501,9.7001,3a,75y,120.5h,80t/data=!3m6!1e1',
-        ] + Setting::all_values())->assertSessionHasNoErrors();
-        $this->put(route('admin.settings.update', 'garage'), [
-            'garage_street_enabled' => '0',
-            'garage_map_embed' => '<iframe src="https://www.google.com/maps/embed?pb=!1m18&amp;hl=fr" width="600"></iframe>',
-            'garage_email' => 'garage@example.com',
-        ] + Setting::all_values())->assertSessionHasNoErrors();
+        $this->get(route('contact'))->assertOk()->assertDontSee('data-view="street"', false)->assertDontSee('Vue de test');
+
+        $this->saveShop(['shop_street_url' => 'https://www.google.com/maps/@4.0501,9.7001,3a,75y,120.5h,80t/data=!3m6!1e1'])->assertSessionHasNoErrors();
+        $this->get(route('contact'))->assertSee('data-view="street"', false)->assertSee('cbll=4.0501,9.7001&cbp=12,120.5,0,0,10');
+
+        // Réenregistrer la page garde la vue ; vider le champ la retire.
+        $this->saveShop(['shop_street_url' => Setting::get('shop_street_url')])->assertSessionHasNoErrors();
+        $this->get(route('contact'))->assertSee('data-view="street"', false);
+        $this->saveShop(['shop_street_url' => ''])->assertSessionHasNoErrors();
+        $this->get(route('contact'))->assertDontSee('data-view="street"', false);
+    }
+
+    #[DataProvider('placeLinks')]
+    public function test_place_is_read_from_what_google_maps_gives(string $input, string $target): void
+    {
+        $this->saveShop(['shop_place' => $input])->assertSessionHasNoErrors();
 
         $this->get(route('contact'))
             ->assertOk()
-            ->assertSee('cbll=4.0501,9.7001&cbp=12,120.5,0,0,10')
-            ->assertSee('https://www.google.com/maps/embed?pb=!1m18&hl=fr');
-        $this->get(route('garage'))
-            ->assertOk()
-            ->assertDontSee('data-view="street"', false)
-            ->assertSee('mailto:garage@example.com', false);
+            ->assertSee('https://maps.google.com/maps?q='.rawurlencode($target).'&hl=fr')
+            ->assertSee('https://www.google.com/maps/dir/?api=1&destination='.rawurlencode($target));
+    }
+
+    /** @return array<string, array{string, string}> */
+    public static function placeLinks(): array
+    {
+        return [
+            'fiche du lieu' => ['https://www.google.com/maps/place/CAMER+AUTO+KEY/@4.05,9.70,17z/data=!3m1!4b1!4m6!3m5!1s0x1:0x2!8m2!3d4.0499!4d9.7013', '4.0499,9.7013'],
+            'fiche sans position' => ['https://www.google.com/maps/place/CAMER+AUTO+KEY/', 'CAMER AUTO KEY'],
+            'position partagée' => ['https://maps.google.com/?q=4.0499,9.7013', '4.0499,9.7013'],
+            'code d’intégration' => ['<iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3979.8!2d9.7013!3d4.0499&amp;hl=fr"></iframe>', '4.0499,9.7013'],
+            'nom du lieu' => ['CAMER AUTO KEY, Akwa, Douala', 'CAMER AUTO KEY, Akwa, Douala'],
+        ];
+    }
+
+    public function test_short_share_link_is_followed_to_the_place(): void
+    {
+        Http::fake(['maps.app.goo.gl/*' => Http::response('', 302, [
+            'Location' => 'https://consent.google.com/ml?continue='.rawurlencode('https://maps.google.com?q=3K AUTO SERVICES, Douala&ftid=0x1:0x2'),
+        ])]);
+
+        $this->put(route('admin.settings.update', 'garage'), ['garage_place' => 'https://maps.app.goo.gl/AbC123'])->assertSessionHasNoErrors();
+
+        $this->get(route('garage'))->assertOk()->assertSee('destination='.rawurlencode('3K AUTO SERVICES, Douala'));
+        $this->get(route('admin.settings.edit', 'garage'))->assertSee('https://maps.app.goo.gl/AbC123');
+    }
+
+    public function test_saving_other_details_keeps_the_place(): void
+    {
+        $this->saveShop(['shop_place' => Setting::get('shop_maps_url')])->assertSessionHasNoErrors();
+
+        $this->assertSame(Setting::DEFAULTS['shop_lat'], Setting::get('shop_lat'));
     }
 
     public function test_each_company_has_its_own_page_and_saving_one_leaves_the_other_untouched(): void
@@ -129,21 +164,32 @@ class AdminSettingsTest extends TestCase
         $this->assertSame(Setting::DEFAULTS['phone'], Setting::get('phone'));
     }
 
-    #[DataProvider('foreignEmbeds')]
-    public function test_only_google_maps_can_be_embedded(string $url): void
+    #[DataProvider('unusableLinks')]
+    public function test_links_that_are_not_google_maps_are_refused_without_being_fetched(string $url): void
     {
-        $this->put(route('admin.settings.update', 'shop'), ['shop_map_embed' => $url] + Setting::all_values())
-            ->assertSessionHasErrors('shop_map_embed');
+        Http::fake();
+
+        $this->saveShop(['shop_place' => $url])->assertSessionHasErrors('shop_place');
+        $this->saveShop(['shop_street_url' => $url])->assertSessionHasErrors('shop_street_url');
+
+        Http::assertNothingSent();
     }
 
     /** @return array<string, array{string}> */
-    public static function foreignEmbeds(): array
+    public static function unusableLinks(): array
     {
         return [
-            'autre site' => ['https://evil.example/maps/embed?pb=1'],
-            'domaine imité' => ['https://www.google.com.evil.example/maps/embed?pb=1'],
+            'autre site' => ['https://evil.example/maps/@4.05,9.70,3a,75y,1h,90t'],
+            'domaine imité' => ['https://www.google.com.evil.example/maps/@4.05,9.70,3a,75y,1h,90t'],
+            'adresse interne' => ['http://127.0.0.1/maps?q=4.05,9.70'],
             'script' => ['javascript:alert(1)'],
         ];
+    }
+
+    /** @param  array<string, string>  $data */
+    private function saveShop(array $data): TestResponse
+    {
+        return $this->put(route('admin.settings.update', 'shop'), $data + ['company_name' => 'CAMER AUTO KEY', 'email' => 'contact@example.com']);
     }
 
     /** @param  array<string, string>  $data */

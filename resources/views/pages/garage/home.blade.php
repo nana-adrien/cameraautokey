@@ -8,7 +8,7 @@
 @php
     $gTel = preg_replace('/\s+/', '', $settings['garage_phone']);
     $gWa = $settings['garage_whatsapp'];
-    $directions = is_numeric($settings['garage_lat']) ? 'https://www.google.com/maps/dir/?api=1&destination='.$settings['garage_lat'].','.$settings['garage_lng'] : null;
+    $directions = \App\Support\GoogleMaps::forPlace('garage')['directions'];
     $atelier = [
         ['f150-pont-elevateur.webp', __('garage.page.captions.lift')],
         ['mecanicien-capot-toyota.webp', __('garage.page.captions.hood')],
@@ -163,12 +163,8 @@
                 'address' => $settings['garage_address'],
                 'hours' => $settings['garage_hours'],
                 'phone' => $settings['garage_phone'],
-                'lat' => $settings['garage_lat'],
-                'lng' => $settings['garage_lng'],
-                'mapsUrl' => $settings['garage_maps_url'],
-                'mapEmbed' => $settings['garage_map_embed'],
+                'place' => 'garage',
                 'email' => $settings['garage_email'],
-                'streetView' => \App\Models\Setting::streetView('garage'),
             ])
         </div>
     </div>

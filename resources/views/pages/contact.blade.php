@@ -51,9 +51,7 @@
                     'address' => $settings['address'],
                     'hours' => __('pages.contact.keys_hours', ['hours' => $settings['opening_hours']]).' · '.__('pages.contact.garage_hours', ['hours' => $settings['garage_hours']]),
                     'phone' => $settings['phone'],
-                    'lat' => $settings['shop_lat'],
-                    'lng' => $settings['shop_lng'],
-                    'mapsUrl' => $settings['garage_maps_url'],
+                    'place' => 'shop',
                 ])
             </div>
         @else
@@ -64,12 +62,8 @@
                     'address' => $settings['address'],
                     'hours' => $settings['opening_hours'],
                     'phone' => $settings['phone'],
-                    'lat' => $settings['shop_lat'],
-                    'lng' => $settings['shop_lng'],
-                    'mapsUrl' => $settings['shop_maps_url'],
-                    'mapEmbed' => $settings['shop_map_embed'],
+                    'place' => 'shop',
                     'email' => $settings['email'],
-                    'streetView' => \App\Models\Setting::streetView('shop'),
                 ])
                 @include('partials.location-card', [
                     'name' => $settings['garage_name'],
@@ -77,12 +71,8 @@
                     'address' => $settings['garage_address'],
                     'hours' => $settings['garage_hours'],
                     'phone' => $settings['garage_phone'],
-                    'lat' => $settings['garage_lat'],
-                    'lng' => $settings['garage_lng'],
-                    'mapsUrl' => $settings['garage_maps_url'],
-                    'mapEmbed' => $settings['garage_map_embed'],
+                    'place' => 'garage',
                     'email' => $settings['garage_email'],
-                    'streetView' => \App\Models\Setting::streetView('garage'),
                 ])
             </div>
         @endif

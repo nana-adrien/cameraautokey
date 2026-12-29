@@ -59,7 +59,7 @@ class AdminPagesTest extends TestCase
             ->assertOk()
             ->assertSee('CAMER AUTO KEY')
             ->assertSee('images/favicon-64.png')
-            ->assertSee('admin.css?v=9');
+            ->assertSee('admin.css?v=10');
     }
 
     public function test_confirmation_page_offers_pdf_download(): void

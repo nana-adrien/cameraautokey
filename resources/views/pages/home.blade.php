@@ -507,8 +507,8 @@
             @if ($settings['garage_whatsapp'])
                 <a href="https://wa.me/{{ $settings['garage_whatsapp'] }}" class="ga-btn" target="_blank" rel="noopener"><i class="fab fa-whatsapp"></i> {{ __('home.garage.appointment') }}</a>
             @endif
-            @if (is_numeric($settings['garage_lat']) && is_numeric($settings['garage_lng']))
-                <a href="https://www.google.com/maps/dir/?api=1&amp;destination={{ $settings['garage_lat'] }},{{ $settings['garage_lng'] }}" class="ga-btn" target="_blank" rel="noopener"><i class="fas fa-route"></i> {{ __('home.garage.directions') }}</a>
+            @if ($garageDirections = \App\Support\GoogleMaps::forPlace('garage')['directions'])
+                <a href="{{ $garageDirections }}" class="ga-btn" target="_blank" rel="noopener"><i class="fas fa-route"></i> {{ __('home.garage.directions') }}</a>
             @endif
         </div>
     </div>

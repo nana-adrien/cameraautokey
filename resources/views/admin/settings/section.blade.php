@@ -19,19 +19,16 @@
                     $value = old($key, $values[$key] ?? '');
                 @endphp
                 <div class="field">
-                    @if (in_array($key, $switches, true))
-                        <input type="hidden" name="{{ $key }}" value="0">
-                        <label class="switch"><input type="checkbox" name="{{ $key }}" value="1" @checked($value === '1')> {{ $label }}</label>
+                    <label for="{{ $key }}">{{ $label }}</label>
+                    @if ($key === 'hero_subtitle')
+                        <textarea id="{{ $key }}" name="{{ $key }}">{{ $value }}</textarea>
                     @else
-                        <label for="{{ $key }}">{{ $label }}</label>
-                        @if ($key === 'hero_subtitle' || str_ends_with($key, '_map_embed') || str_ends_with($key, '_street_url'))
-                            <textarea id="{{ $key }}" name="{{ $key }}">{{ $value }}</textarea>
-                        @else
-                            <input id="{{ $key }}" name="{{ $key }}" value="{{ $value }}">
-                        @endif
+                        <input id="{{ $key }}" name="{{ $key }}" value="{{ $value }}">
                     @endif
                     @if (\Illuminate\Support\Facades\Lang::has($help))<div class="help">{{ __($help) }}</div>@endif
                     @error($key)<div class="err">{{ $message }}</div>@enderror
+                    @php $preview = match ($key) { $section.'_place' => $maps['map'], $section.'_street_url' => $maps['street'], default => null }; @endphp
+                    @if ($preview)<iframe class="map-preview" src="{{ $preview }}" title="{{ __('admin.settings.preview', ['label' => $label]) }}" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>@endif
                 </div>
                 @if (in_array($key, \App\Models\Setting::TRANSLATABLE, true))
                     <div class="field">

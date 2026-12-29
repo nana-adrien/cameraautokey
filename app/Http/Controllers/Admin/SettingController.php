@@ -7,6 +7,7 @@ use App\Models\Setting;
 use App\Support\GoogleMaps;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Validation\ValidationException;
 use Illuminate\View\View;
 
 class SettingController extends Controller
@@ -15,30 +16,31 @@ class SettingController extends Controller
     public const SECTIONS = [
         'shop' => [
             'shop' => ['company_name', 'phone', 'phone_secondary', 'email', 'whatsapp', 'address', 'opening_hours'],
-            'shop_map' => ['shop_lat', 'shop_lng', 'shop_maps_url', 'shop_map_embed'],
-            'shop_street' => ['shop_street_enabled', 'shop_street_test', 'shop_street_url', 'shop_street_lat', 'shop_street_lng', 'shop_street_heading', 'shop_street_pitch'],
+            'shop_map' => ['shop_place', 'shop_street_url'],
             'social' => ['social_facebook', 'social_tiktok', 'social_youtube', 'social_instagram'],
         ],
         'garage' => [
             'garage' => ['garage_name', 'garage_phone', 'garage_email', 'garage_whatsapp', 'garage_address', 'garage_hours'],
-            'garage_map' => ['garage_lat', 'garage_lng', 'garage_maps_url', 'garage_map_embed'],
-            'garage_street' => ['garage_street_enabled', 'garage_street_test', 'garage_street_url', 'garage_street_lat', 'garage_street_lng', 'garage_street_heading', 'garage_street_pitch'],
+            'garage_map' => ['garage_place', 'garage_street_url'],
         ],
         'home' => [
             'home' => ['hero_title', 'hero_subtitle'],
         ],
     ];
 
-    /** Réglages affichés sous forme de case à cocher. */
-    public const SWITCHES = ['shop_street_enabled', 'shop_street_test', 'garage_street_enabled', 'garage_street_test'];
-
     public function edit(string $section = 'shop'): View
     {
+        $values = Setting::all_values();
+
+        if ($section !== 'home') {
+            $values["{$section}_place"] = $this->currentPlace($section);
+        }
+
         return view('admin.settings.section', [
             'section' => $section,
             'groups' => self::SECTIONS[$section],
-            'switches' => self::SWITCHES,
-            'values' => Setting::all_values(),
+            'values' => $values,
+            'maps' => $section === 'home' ? null : GoogleMaps::forPlace($section),
             'englishValues' => Setting::query()->whereIn('key', Setting::TRANSLATABLE)->pluck('value_en', 'key')->all(),
         ]);
     }
@@ -47,16 +49,12 @@ class SettingController extends Controller
     {
         $keys = array_merge(...array_values(self::SECTIONS[$section]));
 
+        $validated = $request->validate($this->rules($keys), [], (array) __('admin.settings.labels'));
+
         if ($section !== 'home') {
-            $this->readGoogleMapsFields($request, $section);
+            $validated = $this->readGoogleMapsFields($validated, $section);
         }
 
-        $validated = $request->validate($this->rules($keys), [
-            'shop_map_embed.regex' => __('admin.settings.embed_invalid'),
-            'garage_map_embed.regex' => __('admin.settings.embed_invalid'),
-            'shop_street_url.regex' => __('admin.settings.street_invalid'),
-            'garage_street_url.regex' => __('admin.settings.street_invalid'),
-        ], (array) __('admin.settings.labels'));
         $english = $validated['en'] ?? [];
         unset($validated['en']);
 
@@ -74,29 +72,40 @@ class SettingController extends Controller
     }
 
     /**
-     * Accepte le code <iframe> de Google Maps, et déduit la position et l'orientation
-     * quand on colle un simple lien Street View.
+     * Transforme le lieu et le lien Street View saisis en réglages affichables.
+     *
+     * @param  array<string, mixed>  $validated
+     * @return array<string, mixed>
      */
-    private function readGoogleMapsFields(Request $request, string $place): void
+    private function readGoogleMapsFields(array $validated, string $section): array
     {
-        foreach (["{$place}_map_embed", "{$place}_street_url"] as $key) {
-            if ($request->has($key) && is_string($request->input($key))) {
-                $request->merge([$key => GoogleMaps::embedUrl($request->input($key))]);
-            }
+        $placeKey = "{$section}_place";
+        $streetKey = "{$section}_street_url";
+
+        if (isset($validated[$placeKey]) && $validated[$placeKey] !== $this->currentPlace($section)) {
+            $place = GoogleMaps::findPlace($validated[$placeKey])
+                ?? throw ValidationException::withMessages([$placeKey => __('admin.settings.place_invalid')]);
+
+            $validated["{$section}_lat"] = $place['lat'];
+            $validated["{$section}_lng"] = $place['lng'];
+            $validated["{$section}_map_query"] = $place['query'];
+            $validated["{$section}_maps_url"] = $place['url'];
+        } else {
+            unset($validated[$placeKey]);
         }
 
-        $streetUrl = $request->input("{$place}_street_url");
-        $panorama = is_string($streetUrl) ? GoogleMaps::panorama($streetUrl) : null;
-
-        if ($panorama !== null) {
-            $request->merge([
-                "{$place}_street_url" => null,
-                "{$place}_street_lat" => $panorama['lat'],
-                "{$place}_street_lng" => $panorama['lng'],
-                "{$place}_street_heading" => $panorama['heading'],
-                "{$place}_street_pitch" => $panorama['pitch'],
-            ]);
+        if (filled($validated[$streetKey] ?? null)) {
+            $validated[$streetKey] = GoogleMaps::streetViewUrl($validated[$streetKey])
+                ?? throw ValidationException::withMessages([$streetKey => __('admin.settings.street_invalid')]);
         }
+
+        return $validated;
+    }
+
+    /** Ce qui s'affiche dans le champ « Lieu » : la dernière saisie, sinon le lien de la fiche. */
+    private function currentPlace(string $section): string
+    {
+        return Setting::get("{$section}_place") ?: Setting::get("{$section}_maps_url");
     }
 
     /**
@@ -113,21 +122,8 @@ class SettingController extends Controller
         $rules['company_name'] = ['required', 'string', 'max:100'];
 
         foreach (['shop', 'garage'] as $place) {
-            foreach (["{$place}_lat", "{$place}_street_lat"] as $key) {
-                $rules[$key] = ['nullable', 'numeric', 'between:-90,90'];
-            }
-            foreach (["{$place}_lng", "{$place}_street_lng"] as $key) {
-                $rules[$key] = ['nullable', 'numeric', 'between:-180,180'];
-            }
-            $rules["{$place}_maps_url"] = ['nullable', 'url:http,https', 'max:300'];
-            $rules["{$place}_map_embed"] = ['nullable', 'string', 'max:2000', 'regex:'.GoogleMaps::EMBED_PATTERN];
-            $rules["{$place}_street_url"] = ['nullable', 'string', 'max:2000', 'regex:'.GoogleMaps::EMBED_PATTERN];
-            $rules["{$place}_street_heading"] = ['nullable', 'numeric', 'between:0,360'];
-            $rules["{$place}_street_pitch"] = ['nullable', 'numeric', 'between:-90,90'];
-        }
-
-        foreach (self::SWITCHES as $key) {
-            $rules[$key] = ['sometimes', 'in:0,1'];
+            $rules["{$place}_place"] = ['sometimes', 'required', 'string', 'max:2000'];
+            $rules["{$place}_street_url"] = ['nullable', 'string', 'max:2000'];
         }
 
         $rules = array_intersect_key($rules, array_flip($keys));

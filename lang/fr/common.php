@@ -152,7 +152,6 @@ return [
     'location' => [
         'map' => 'Carte',
         'street_view' => 'Street View',
-        'test_view' => 'Vue de test',
         'map_title' => 'Plan d’accès — :name',
         'no_map' => 'Plan bientôt disponible — appelez-nous pour être guidé.',
         'directions' => 'Itinéraire',
