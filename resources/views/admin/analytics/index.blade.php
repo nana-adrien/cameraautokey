@@ -27,10 +27,10 @@
 </div>
 
 <div class="stats">
-    <div class="card stat"><span class="ic" style="background:var(--tint-blue)">👥</span><div><div class="val">{{ number_format($visitors, 0, ',', ' ') }}</div><div class="lbl">{{ __('admin.analytics.unique_visitors') }}</div></div></div>
-    <div class="card stat"><span class="ic" style="background:var(--tint-red)">👁️</span><div><div class="val">{{ number_format($pageViewsCount, 0, ',', ' ') }}</div><div class="lbl">{{ __('admin.analytics.page_views') }}</div></div></div>
-    <div class="card stat"><span class="ic" style="background:var(--tint-green)">⏱️</span><div><div class="val">{{ $formatDuration($averageDuration) }}</div><div class="lbl">{{ __('admin.analytics.avg_time') }}</div></div></div>
-    <div class="card stat"><span class="ic" style="background:var(--tint-amber)">🎯</span><div><div class="val">{{ $conversionRate }} %</div><div class="lbl">{{ __('admin.analytics.conversion') }}</div></div></div>
+    <div class="card stat"><span class="ic" style="background:var(--tint-blue)"><i class="fas fa-users" aria-hidden="true"></i></span><div><div class="val">{{ number_format($visitors, 0, ',', ' ') }}</div><div class="lbl">{{ __('admin.analytics.unique_visitors') }}</div></div></div>
+    <div class="card stat"><span class="ic" style="background:var(--tint-red)"><i class="fas fa-eye" aria-hidden="true"></i></span><div><div class="val">{{ number_format($pageViewsCount, 0, ',', ' ') }}</div><div class="lbl">{{ __('admin.analytics.page_views') }}</div></div></div>
+    <div class="card stat"><span class="ic" style="background:var(--tint-green)"><i class="fas fa-stopwatch" aria-hidden="true"></i></span><div><div class="val">{{ $formatDuration($averageDuration) }}</div><div class="lbl">{{ __('admin.analytics.avg_time') }}</div></div></div>
+    <div class="card stat"><span class="ic" style="background:var(--tint-amber)"><i class="fas fa-bullseye" aria-hidden="true"></i></span><div><div class="val">{{ $conversionRate }} %</div><div class="lbl">{{ __('admin.analytics.conversion') }}</div></div></div>
 </div>
 
 <div class="grid-2">

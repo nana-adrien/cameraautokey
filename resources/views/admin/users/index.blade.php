@@ -4,7 +4,7 @@
 @section('content')
 <div class="page-head">
     <div><h1>{{ __('admin.layout.users') }}</h1><p class="muted" style="margin:6px 0 0">{{ __('admin.users.intro') }}</p></div>
-    <a href="{{ route('admin.users.create') }}" class="btn btn-primary">{{ __('admin.users.invite') }}</a>
+    <a data-drawer-link href="{{ route('admin.users.create') }}" class="btn btn-primary"><i class="fas fa-plus" aria-hidden="true"></i> {{ __('admin.users.invite') }}</a>
 </div>
 @if ($mailIsSimulated)
     <div class="alert alert-error">{{ __('admin.users.mail_simulated') }}</div>
@@ -30,11 +30,11 @@
                     @if ($status === 'invited' || ($status === 'active' && $user->pending_email))
                         <form method="POST" action="{{ route('admin.users.resend', $user) }}">@csrf<button class="btn btn-light btn-sm">{{ __('admin.users.resend') }}</button></form>
                     @endif
-                    <a href="{{ route('admin.users.edit', $user) }}" class="btn btn-light btn-sm">{{ __('admin.crud.edit') }}</a>
+                    <a data-drawer-link href="{{ route('admin.users.edit', $user) }}" class="btn btn-light btn-sm"><i class="fas fa-pen" aria-hidden="true"></i> {{ __('admin.crud.edit') }}</a>
                     @unless ($user->is(auth()->user()))
-                        <form method="POST" action="{{ route('admin.users.destroy', $user) }}" data-confirm="{{ __('admin.users.delete_confirm', ['name' => $user->name]) }}" onsubmit="return confirm(this.dataset.confirm)">
+                        <form method="POST" action="{{ route('admin.users.destroy', $user) }}" data-confirm="{{ __('admin.users.delete_confirm', ['name' => $user->name]) }}">
                             @csrf @method('DELETE')
-                            <button class="btn btn-danger btn-sm">{{ __('admin.crud.delete') }}</button>
+                            <button class="btn btn-danger btn-sm"><i class="fas fa-trash-alt" aria-hidden="true"></i> {{ __('admin.crud.delete') }}</button>
                         </form>
                     @endunless
                 </div></td>

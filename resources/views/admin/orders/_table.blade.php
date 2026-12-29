@@ -4,7 +4,7 @@
         <tbody>
         @forelse ($orders as $order)
             <tr>
-                <td><b>{{ $order->reference }}</b>@if ($order->emergency) <span title="{{ __('admin.dashboard.flag_emergency') }}">⚡</span>@endif</td>
+                <td><b>{{ $order->reference }}</b>@if ($order->emergency) <span title="{{ __('admin.dashboard.flag_emergency') }}" style="color:var(--red)"><i class="fas fa-bolt" aria-hidden="true"></i></span>@endif</td>
                 <td>{{ $order->customer_name }}<div class="muted" style="font-size:.8rem">{{ $order->customer_phone }}</div></td>
                 <td>{{ $order->brand_model }}<div class="muted" style="font-size:.8rem">{{ $order->plate }}</div></td>
                 <td>{{ $order->label('need') }}</td>

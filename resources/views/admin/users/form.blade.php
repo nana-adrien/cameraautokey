@@ -4,9 +4,9 @@
 @section('content')
 @php $isSelf = $user->is(auth()->user()); @endphp
 <div class="page-head">
-    <div><a href="{{ route('admin.users.index') }}" class="muted">← {{ __('admin.layout.users') }}</a><h1 style="margin-top:6px">{{ $user->exists ? __('admin.users.edit') : __('admin.users.invite_title') }}</h1></div>
+    <div><a href="{{ route('admin.users.index') }}" class="muted"><i class="fas fa-arrow-left" aria-hidden="true"></i> {{ __('admin.layout.users') }}</a><h1 style="margin-top:6px">{{ $user->exists ? __('admin.users.edit') : __('admin.users.invite_title') }}</h1></div>
 </div>
-<form method="POST" action="{{ $user->exists ? route('admin.users.update', $user) : route('admin.users.store') }}" class="card form">
+<form method="POST" action="{{ $user->exists ? route('admin.users.update', $user) : route('admin.users.store') }}" class="card form" data-drawer-form>
     @csrf
     @if ($user->exists) @method('PUT') @endif
     <div class="field">
@@ -42,7 +42,7 @@
     @endif
     <div class="actions" style="justify-content:flex-start">
         <button class="btn btn-primary">{{ $user->exists ? __('admin.crud.save') : __('admin.users.send_invitation') }}</button>
-        <a href="{{ route('admin.users.index') }}" class="btn btn-light">{{ __('admin.crud.cancel') }}</a>
+        <a data-drawer-close href="{{ route('admin.users.index') }}" class="btn btn-light">{{ __('admin.crud.cancel') }}</a>
     </div>
 </form>
 @endsection

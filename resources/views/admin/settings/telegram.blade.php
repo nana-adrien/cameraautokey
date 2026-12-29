@@ -12,6 +12,35 @@
     <ol class="steps">
         @foreach (__('admin.telegram.steps') as $step)<li>{{ $step }}</li>@endforeach
     </ol>
+    <div>
+        <dl class="dl">
+            <dt>{{ __('admin.telegram.enabled') }}</dt><dd>{{ $telegram['enabled'] ? __('admin.crud.yes') : __('admin.crud.no') }}</dd>
+            <dt>{{ __('admin.telegram.token') }}</dt><dd>{{ $telegram['has_token'] ? __('admin.crud.token_saved') : __('admin.crud.not_set') }}</dd>
+            <dt>{{ __('admin.telegram.chat') }}</dt><dd>{{ $telegram['chat_id'] ?: __('admin.crud.not_set') }}</dd>
+        </dl>
+    </div>
+    <div><button type="button" class="btn btn-light btn-sm" data-drawer-open="edit-telegram"><i class="fas fa-pen" aria-hidden="true"></i> {{ __('admin.crud.edit') }}</button></div>
+
+    <div class="actions" style="justify-content:flex-start;flex-wrap:wrap">
+        <form method="POST" action="{{ route('admin.settings.telegram.detect') }}">@csrf<button class="btn btn-light" @disabled(! $telegram['has_token'])>{{ __('admin.telegram.detect') }}</button></form>
+        <form method="POST" action="{{ route('admin.settings.telegram.test') }}">@csrf<button class="btn btn-light" @disabled(! $telegram['configured'])>{{ __('admin.telegram.test') }}</button></form>
+    </div>
+
+    @if (session('telegram_chats'))
+        <div class="offer-list">
+            @foreach (session('telegram_chats') as $chat)
+                <form method="POST" action="{{ route('admin.settings.telegram.update') }}" class="offer-row">
+                    @csrf @method('PUT')
+                    <input type="hidden" name="telegram_chat_id" value="{{ $chat['id'] }}">
+                    <div class="offer-main"><b>{{ $chat['title'] }}</b><span class="muted">{{ __('admin.telegram.types.'.$chat['type']) }} · {{ $chat['id'] }}</span></div>
+                    <button class="btn btn-dark btn-sm">{{ __('admin.telegram.use_chat') }}</button>
+                </form>
+            @endforeach
+        </div>
+    @endif
+</section>
+
+<x-drawer id="edit-telegram" :title="__('admin.telegram.title')">
     <form method="POST" action="{{ route('admin.settings.telegram.update') }}" class="form">
         @csrf @method('PUT')
         <div class="field">
@@ -35,23 +64,5 @@
         </div>
         <div><button class="btn btn-primary">{{ __('admin.crud.save') }}</button></div>
     </form>
-
-    <div class="actions" style="justify-content:flex-start;flex-wrap:wrap">
-        <form method="POST" action="{{ route('admin.settings.telegram.detect') }}">@csrf<button class="btn btn-light" @disabled(! $telegram['has_token'])>{{ __('admin.telegram.detect') }}</button></form>
-        <form method="POST" action="{{ route('admin.settings.telegram.test') }}">@csrf<button class="btn btn-light" @disabled(! $telegram['configured'])>{{ __('admin.telegram.test') }}</button></form>
-    </div>
-
-    @if (session('telegram_chats'))
-        <div class="offer-list">
-            @foreach (session('telegram_chats') as $chat)
-                <form method="POST" action="{{ route('admin.settings.telegram.update') }}" class="offer-row">
-                    @csrf @method('PUT')
-                    <input type="hidden" name="telegram_chat_id" value="{{ $chat['id'] }}">
-                    <div class="offer-main"><b>{{ $chat['title'] }}</b><span class="muted">{{ __('admin.telegram.types.'.$chat['type']) }} · {{ $chat['id'] }}</span></div>
-                    <button class="btn btn-dark btn-sm">{{ __('admin.telegram.use_chat') }}</button>
-                </form>
-            @endforeach
-        </div>
-    @endif
-</section>
+</x-drawer>
 @endsection

@@ -3,11 +3,11 @@
 
 @section('content')
 <div class="page-head">
-    <div><a href="{{ route('admin.messages.index') }}" class="muted">{{ __('admin.messages.back') }}</a><h1 style="margin-top:6px">{{ $message->subject ?: $message->typeLabel() }}</h1></div>
+    <div><a href="{{ route('admin.messages.index') }}" class="muted"><i class="fas fa-arrow-left" aria-hidden="true"></i> {{ __('admin.messages.back') }}</a><h1 style="margin-top:6px">{{ $message->subject ?: $message->typeLabel() }}</h1></div>
     <div class="actions">
-        <a href="mailto:{{ $message->email }}" class="btn btn-dark">{{ __('admin.messages.reply') }}</a>
-        <a href="{{ route('admin.messages.pdf', $message) }}" class="btn btn-light">{{ __('admin.orders.download') }}</a>
-        <form method="POST" action="{{ route('admin.messages.destroy', $message) }}" onsubmit="return confirm(@js(__('admin.messages.delete_confirm')))">@csrf @method('DELETE')<button class="btn btn-danger">{{ __('admin.crud.delete') }}</button></form>
+        <a href="mailto:{{ $message->email }}" class="btn btn-dark"><i class="fas fa-reply" aria-hidden="true"></i> {{ __('admin.messages.reply') }}</a>
+        <a href="{{ route('admin.messages.pdf', $message) }}" class="btn btn-light"><i class="fas fa-download" aria-hidden="true"></i> {{ __('admin.orders.download') }}</a>
+        <form method="POST" action="{{ route('admin.messages.destroy', $message) }}" data-confirm="{{ __('admin.messages.delete_confirm') }}">@csrf @method('DELETE')<button class="btn btn-danger"><i class="fas fa-trash-alt" aria-hidden="true"></i> {{ __('admin.crud.delete') }}</button></form>
     </div>
 </div>
 <div class="card">

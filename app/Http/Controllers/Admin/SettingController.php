@@ -47,7 +47,8 @@ class SettingController extends Controller
 
     public function update(Request $request, string $section): RedirectResponse
     {
-        $keys = array_merge(...array_values(self::SECTIONS[$section]));
+        // Chaque bloc de la page a son propre formulaire ; sans bloc précisé, toute la section est enregistrée.
+        $keys = self::SECTIONS[$section][$request->string('group')->toString()] ?? array_merge(...array_values(self::SECTIONS[$section]));
 
         $validated = $request->validate($this->rules($keys), [], (array) __('admin.settings.labels'));
 

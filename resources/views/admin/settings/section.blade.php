@@ -4,14 +4,31 @@
 @section('content')
 <div class="page-head"><h1>{{ __("admin.settings.sections.$section") }}</h1></div>
 @include('admin.settings.nav')
-<form method="POST" action="{{ route('admin.settings.update', $section) }}" class="settings-form">
-    @csrf @method('PUT')
-    @foreach ($groups as $group => $keys)
-        <section class="card form settings-section" id="{{ $group }}">
+@foreach ($groups as $group => $keys)
+    <section class="card settings-section" id="{{ $group }}">
+        <div class="card-title">
             <div>
                 <h2>{{ __("admin.settings.groups.$group.title") }}</h2>
-                <p class="muted">{{ __("admin.settings.groups.$group.help") }}</p>
+                <p class="muted" style="font-family:'DM Sans',sans-serif;font-weight:400">{{ __("admin.settings.groups.$group.help") }}</p>
             </div>
+            <button type="button" class="btn btn-light btn-sm" data-drawer-open="edit-{{ $group }}"><i class="fas fa-pen" aria-hidden="true"></i> {{ __('admin.crud.edit') }}</button>
+        </div>
+        <dl class="dl">
+            @foreach ($keys as $key)
+                <dt>{{ __("admin.settings.labels.$key") }}</dt>
+                <dd>
+                    {{ ($values[$key] ?? '') ?: __('admin.crud.not_set') }}
+                    @if (filled($englishValues[$key] ?? null))<div class="muted" style="font-weight:400">EN · {{ $englishValues[$key] }}</div>@endif
+                    @php $preview = match ($key) { $section.'_place' => $maps['map'], $section.'_street_url' => $maps['street'], default => null }; @endphp
+                    @if ($preview)<iframe class="map-preview" src="{{ $preview }}" title="{{ __('admin.settings.preview', ['label' => __("admin.settings.labels.$key")]) }}" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>@endif
+                </dd>
+            @endforeach
+        </dl>
+    </section>
+    <x-drawer id="edit-{{ $group }}" :title="__('admin.settings.groups.'.$group.'.title')">
+        <form method="POST" action="{{ route('admin.settings.update', $section) }}" class="form">
+            @csrf @method('PUT')
+            <input type="hidden" name="group" value="{{ $group }}">
             @foreach ($keys as $key)
                 @php
                     $label = __("admin.settings.labels.$key");
@@ -27,8 +44,6 @@
                     @endif
                     @if (\Illuminate\Support\Facades\Lang::has($help))<div class="help">{{ __($help) }}</div>@endif
                     @error($key)<div class="err">{{ $message }}</div>@enderror
-                    @php $preview = match ($key) { $section.'_place' => $maps['map'], $section.'_street_url' => $maps['street'], default => null }; @endphp
-                    @if ($preview)<iframe class="map-preview" src="{{ $preview }}" title="{{ __('admin.settings.preview', ['label' => $label]) }}" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>@endif
                 </div>
                 @if (in_array($key, \App\Models\Setting::TRANSLATABLE, true))
                     <div class="field">
@@ -40,7 +55,7 @@
                 @endif
             @endforeach
             <div><button class="btn btn-primary">{{ __('admin.crud.save') }}</button></div>
-        </section>
-    @endforeach
-</form>
+        </form>
+    </x-drawer>
+@endforeach
 @endsection

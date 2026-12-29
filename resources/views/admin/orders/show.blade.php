@@ -4,11 +4,11 @@
 @section('content')
 <div class="page-head">
     <div>
-        <a href="{{ route('admin.orders.index') }}" class="muted">{{ __('admin.orders.back') }}</a>
-        <h1 style="margin-top:6px">{{ $order->reference }} @if ($order->emergency)<span class="status status-pending">{{ __('admin.orders.emergency') }}</span>@endif</h1>
+        <a href="{{ route('admin.orders.index') }}" class="muted"><i class="fas fa-arrow-left" aria-hidden="true"></i> {{ __('admin.orders.back') }}</a>
+        <h1 style="margin-top:6px">{{ $order->reference }} @if ($order->emergency)<span class="status status-pending"><i class="fas fa-bolt" aria-hidden="true"></i> {{ __('admin.orders.emergency') }}</span>@endif</h1>
     </div>
     <div class="actions">
-        <a href="{{ route('admin.orders.pdf', $order) }}" class="btn btn-dark">{{ __('admin.orders.download') }}</a>
+        <a href="{{ route('admin.orders.pdf', $order) }}" class="btn btn-dark"><i class="fas fa-download" aria-hidden="true"></i> {{ __('admin.orders.download') }}</a>
         <span class="status status-{{ $order->status }}" style="font-size:.9rem">{{ $order->statusLabel() }}</span>
     </div>
 </div>
@@ -43,9 +43,24 @@
     </div>
 
     <div style="display:grid;gap:18px;align-content:start">
-        <form method="POST" action="{{ route('admin.orders.update', $order) }}" class="card form">
+        <div class="card">
+            <div class="card-title">{{ __('admin.orders.processing') }} <button type="button" class="btn btn-light btn-sm" data-drawer-open="edit-order"><i class="fas fa-pen" aria-hidden="true"></i> {{ __('admin.crud.edit') }}</button></div>
+            <dl class="dl">
+                <dt>{{ __('admin.orders.status') }}</dt><dd>{{ $order->statusLabel() }}</dd>
+                <dt>{{ __('admin.orders.technician') }}</dt><dd>{{ $order->technician?->name ?? __('admin.orders.unassigned') }}</dd>
+                <dt>{{ __('admin.orders.price_fcfa') }}</dt><dd>{{ \App\Support\Money::fcfa($order->estimated_price) }}</dd>
+            </dl>
+        </div>
+        <form method="POST" action="{{ route('admin.orders.destroy', $order) }}" data-confirm="{{ __('admin.orders.delete_confirm') }}">
+            @csrf @method('DELETE')
+            <button class="btn btn-danger" style="width:100%;justify-content:center"><i class="fas fa-trash-alt" aria-hidden="true"></i> {{ __('admin.orders.delete') }}</button>
+        </form>
+    </div>
+</div>
+
+<x-drawer id="edit-order" :title="__('admin.orders.processing')">
+        <form method="POST" action="{{ route('admin.orders.update', $order) }}" class="form">
             @csrf @method('PUT')
-            <div class="card-title" style="margin:0">{{ __('admin.orders.processing') }}</div>
             <div class="field">
                 <label for="status">{{ __('admin.orders.status') }}</label>
                 <select id="status" name="status">
@@ -70,10 +85,5 @@
             </div>
             <button class="btn btn-primary" style="justify-content:center">{{ __('admin.crud.save') }}</button>
         </form>
-        <form method="POST" action="{{ route('admin.orders.destroy', $order) }}" onsubmit="return confirm(__('admin.orders.delete_confirm'))">
-            @csrf @method('DELETE')
-            <button class="btn btn-danger" style="width:100%;justify-content:center">{{ __('admin.orders.delete') }}</button>
-        </form>
-    </div>
-</div>
+</x-drawer>
 @endsection

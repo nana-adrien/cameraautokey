@@ -186,6 +186,24 @@ class AdminSettingsTest extends TestCase
         ];
     }
 
+    public function test_saving_one_settings_block_leaves_the_other_blocks_untouched(): void
+    {
+        $this->saveShop(['phone' => '+237 600 00 00 00'])->assertSessionHasNoErrors();
+
+        $this->put(route('admin.settings.update', 'shop'), ['group' => 'social', 'social_tiktok' => 'https://tiktok.com/@atelier'])
+            ->assertSessionHasNoErrors();
+
+        $this->assertDatabaseHas('settings', ['key' => 'social_tiktok', 'value' => 'https://tiktok.com/@atelier']);
+        $this->assertDatabaseHas('settings', ['key' => 'phone', 'value' => '+237 600 00 00 00']);
+    }
+
+    public function test_a_drawer_form_receives_its_validation_errors_as_json(): void
+    {
+        $this->putJson(route('admin.settings.update', 'shop'), ['group' => 'shop', 'company_name' => ''])
+            ->assertUnprocessable()
+            ->assertJsonValidationErrors('company_name');
+    }
+
     /** @param  array<string, string>  $data */
     private function saveShop(array $data): TestResponse
     {

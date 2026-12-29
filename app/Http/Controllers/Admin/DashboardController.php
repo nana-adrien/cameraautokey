@@ -87,7 +87,7 @@ class DashboardController extends Controller
             $items = $items->concat(Order::where('status', 'pending')->latest()->take(15)->get()
                 ->map(fn (Order $order): array => [
                     'kind' => __('admin.dashboard.kind_order'),
-                    'icon' => '🧾',
+                    'icon' => 'clipboard-list',
                     'title' => $order->customer_name.' · '.$order->label('need'),
                     'subtitle' => trim($order->brand_model.' · '.$order->city.' · '.$order->customer_phone, ' ·'),
                     'at' => $order->created_at,
@@ -100,7 +100,7 @@ class DashboardController extends Controller
             $items = $items->concat(Appointment::where('status', 'pending')->latest()->take(15)->get()
                 ->map(fn (Appointment $appointment): array => [
                     'kind' => __('admin.dashboard.kind_appointment'),
-                    'icon' => '📅',
+                    'icon' => 'calendar-check',
                     'title' => $appointment->name.' · '.$appointment->vehicleLabel(),
                     'subtitle' => implode(' · ', array_filter([$appointment->slotLabel(), $appointment->serviceLabel(), $appointment->phone])),
                     'at' => $appointment->created_at,
@@ -113,7 +113,7 @@ class DashboardController extends Controller
             $items = $items->concat(ContactMessage::whereNull('read_at')->latest()->take(15)->get()
                 ->map(fn (ContactMessage $message): array => [
                     'kind' => $message->typeLabel(),
-                    'icon' => '✉️',
+                    'icon' => 'envelope',
                     'title' => $message->name.($message->subject ? ' · '.$message->subject : ''),
                     'subtitle' => str($message->message)->squish()->limit(90)->toString(),
                     'at' => $message->created_at,
@@ -126,7 +126,7 @@ class DashboardController extends Controller
             $items = $items->concat(JobApplication::with('jobOffer:id,title,title_en')->whereNull('read_at')->latest()->take(15)->get()
                 ->map(fn (JobApplication $application): array => [
                     'kind' => __('admin.dashboard.kind_application'),
-                    'icon' => '📄',
+                    'icon' => 'file-alt',
                     'title' => $application->name.' · '.$application->jobOffer?->tr('title'),
                     'subtitle' => trim($application->email.' · '.$application->phone, ' ·'),
                     'at' => $application->created_at,

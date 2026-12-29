@@ -3,9 +3,9 @@
 
 @section('content')
 <div class="page-head">
-    <div><a href="{{ route("admin.$routeName.index") }}" class="muted">← {{ $title }}</a><h1 style="margin-top:6px">{{ $record->exists ? __('admin.crud.edit') : __('admin.crud.create') }} : {{ $singular }}</h1></div>
+    <div><a href="{{ route("admin.$routeName.index") }}" class="muted"><i class="fas fa-arrow-left" aria-hidden="true"></i> {{ $title }}</a><h1 style="margin-top:6px">{{ $record->exists ? __('admin.crud.edit') : __('admin.crud.create') }} : {{ $singular }}</h1></div>
 </div>
-<form method="POST" action="{{ $record->exists ? route("admin.$routeName.update", $record->id) : route("admin.$routeName.store") }}" class="card form">
+<form method="POST" action="{{ $record->exists ? route("admin.$routeName.update", $record->id) : route("admin.$routeName.store") }}" class="card form" data-drawer-form>
     @csrf
     @if ($record->exists) @method('PUT') @endif
 
@@ -35,7 +35,7 @@
 
     <div class="actions" style="justify-content:flex-start">
         <button class="btn btn-primary">{{ __('admin.crud.save') }}</button>
-        <a href="{{ route("admin.$routeName.index") }}" class="btn btn-light">{{ __('admin.crud.cancel') }}</a>
+        <a data-drawer-close href="{{ route("admin.$routeName.index") }}" class="btn btn-light">{{ __('admin.crud.cancel') }}</a>
     </div>
 </form>
 @endsection
