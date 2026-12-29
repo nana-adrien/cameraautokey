@@ -121,15 +121,13 @@ button { font: inherit; }
 /* ─── HERO (accueil) ─── */
 .hero-section { position: relative; min-height: 820px; display: flex; align-items: center; overflow: hidden; }
 .hero-slider { position: absolute; inset: 0; z-index: 0; }
-/* La photo suivante apparaît par-dessus la précédente (.leaving), qui reste opaque : pas de creux sombre. */
+/* Photos fixes, sans zoom : un zoom lent les fait vibrer. La photo suivante apparaît par-dessus la précédente (.leaving), qui reste opaque : pas de creux sombre. */
 .hero-slide { position: absolute; inset: 0; opacity: 0; }
 .hero-slide.leaving { opacity: 1; }
 .hero-slide.active { z-index: 1; opacity: 1; transition: opacity 1.4s ease-in-out; }
-.hero-slide-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: brightness(1.12); will-change: transform; backface-visibility: hidden; }
-.hero-slide.active .hero-slide-img, .hero-slide.leaving .hero-slide-img { animation: heroZoom 8s linear both; }
-@keyframes heroZoom { from { transform: scale(1); } to { transform: scale(1.07); } }
+.hero-slide-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .hero-bg { display: none; }
-.hero-slider::after { content: ""; position: absolute; inset: 0; z-index: 2; background: linear-gradient(to right, rgba(10,20,50,.8) 0%, rgba(26,47,94,.52) 45%, rgba(26,47,94,0) 100%); }
+.hero-slider::after { content: ""; position: absolute; inset: 0; z-index: 2; background: linear-gradient(to right, rgba(10,20,50,.8) 0%, rgba(26,47,94,.52) 45%, rgba(26,47,94,0) 100%), rgba(255,255,255,.08); }
 @media (max-width: 760px) { .hero-slider::after { background: linear-gradient(to right, rgba(10,20,50,.74), rgba(20,36,76,.56)); } }
 .hero-content { position: relative; z-index: 2; padding: 52px 48px; max-width: 660px; }
 .hero-content h1 { font-family: var(--fb); font-size: clamp(24px, 3.5vw, 42px); font-weight: 900; color: #fff; line-height: 1.08; letter-spacing: -.5px; margin-bottom: 12px; }
