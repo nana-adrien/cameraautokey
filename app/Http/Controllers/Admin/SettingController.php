@@ -5,56 +5,53 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use App\Models\Setting;
 use App\Support\GoogleMaps;
-use App\Support\TelegramConfig;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
 
 class SettingController extends Controller
 {
-    /** Réglages du formulaire, regroupés par section de la page. */
-    public const GROUPS = [
-        'shop' => ['company_name', 'phone', 'phone_secondary', 'email', 'whatsapp', 'address', 'opening_hours'],
-        'garage' => ['garage_name', 'garage_phone', 'garage_email', 'garage_whatsapp', 'garage_address', 'garage_hours'],
-        'shop_map' => [
-            'shop_lat', 'shop_lng', 'shop_maps_url', 'shop_map_embed',
-            'shop_street_enabled', 'shop_street_test', 'shop_street_url', 'shop_street_lat', 'shop_street_lng', 'shop_street_heading', 'shop_street_pitch',
+    /** Pages de réglages (sous-menus de « Paramètres »), chacune avec ses blocs de champs. */
+    public const SECTIONS = [
+        'shop' => [
+            'shop' => ['company_name', 'phone', 'phone_secondary', 'email', 'whatsapp', 'address', 'opening_hours'],
+            'shop_map' => ['shop_lat', 'shop_lng', 'shop_maps_url', 'shop_map_embed'],
+            'shop_street' => ['shop_street_enabled', 'shop_street_test', 'shop_street_url', 'shop_street_lat', 'shop_street_lng', 'shop_street_heading', 'shop_street_pitch'],
+            'social' => ['social_facebook', 'social_tiktok', 'social_youtube', 'social_instagram'],
         ],
-        'garage_map' => [
-            'garage_lat', 'garage_lng', 'garage_maps_url', 'garage_map_embed',
-            'garage_street_enabled', 'garage_street_test', 'garage_street_url', 'garage_street_lat', 'garage_street_lng', 'garage_street_heading', 'garage_street_pitch',
+        'garage' => [
+            'garage' => ['garage_name', 'garage_phone', 'garage_email', 'garage_whatsapp', 'garage_address', 'garage_hours'],
+            'garage_map' => ['garage_lat', 'garage_lng', 'garage_maps_url', 'garage_map_embed'],
+            'garage_street' => ['garage_street_enabled', 'garage_street_test', 'garage_street_url', 'garage_street_lat', 'garage_street_lng', 'garage_street_heading', 'garage_street_pitch'],
         ],
-        'social' => ['social_facebook', 'social_tiktok', 'social_youtube', 'social_instagram'],
-        'home' => ['hero_title', 'hero_subtitle'],
+        'home' => [
+            'home' => ['hero_title', 'hero_subtitle'],
+        ],
     ];
 
     /** Réglages affichés sous forme de case à cocher. */
     public const SWITCHES = ['shop_street_enabled', 'shop_street_test', 'garage_street_enabled', 'garage_street_test'];
 
-    public function edit(): View
+    public function edit(string $section = 'shop'): View
     {
-        return view('admin.settings', [
-            'groups' => self::GROUPS,
+        return view('admin.settings.section', [
+            'section' => $section,
+            'groups' => self::SECTIONS[$section],
             'switches' => self::SWITCHES,
             'values' => Setting::all_values(),
             'englishValues' => Setting::query()->whereIn('key', Setting::TRANSLATABLE)->pluck('value_en', 'key')->all(),
-            'telegram' => [
-                'enabled' => TelegramConfig::enabled(),
-                'chat_id' => TelegramConfig::chatId(),
-                'has_token' => TelegramConfig::token() !== '',
-                'has_stored_token' => TelegramConfig::hasStoredToken(),
-                'configured' => TelegramConfig::configured(),
-            ],
         ]);
     }
 
-    public function update(Request $request): RedirectResponse
+    public function update(Request $request, string $section): RedirectResponse
     {
-        foreach (['shop', 'garage'] as $place) {
-            $this->readGoogleMapsFields($request, $place);
+        $keys = array_merge(...array_values(self::SECTIONS[$section]));
+
+        if ($section !== 'home') {
+            $this->readGoogleMapsFields($request, $section);
         }
 
-        $validated = $request->validate($this->rules(), [
+        $validated = $request->validate($this->rules($keys), [
             'shop_map_embed.regex' => __('admin.settings.embed_invalid'),
             'garage_map_embed.regex' => __('admin.settings.embed_invalid'),
             'shop_street_url.regex' => __('admin.settings.street_invalid'),
@@ -102,10 +99,15 @@ class SettingController extends Controller
         }
     }
 
-    /** @return array<string, array<int, string>> */
-    private function rules(): array
+    /**
+     * Règles des seuls champs de la page enregistrée.
+     *
+     * @param  array<int, string>  $keys
+     * @return array<string, array<int, string>>
+     */
+    private function rules(array $keys): array
     {
-        $rules = array_fill_keys(array_merge(...array_values(self::GROUPS)), ['nullable', 'string', 'max:300']);
+        $rules = array_fill_keys($keys, ['nullable', 'string', 'max:300']);
         $rules['email'] = ['required', 'email'];
         $rules['garage_email'] = ['nullable', 'email'];
         $rules['company_name'] = ['required', 'string', 'max:100'];
@@ -128,7 +130,9 @@ class SettingController extends Controller
             $rules[$key] = ['sometimes', 'in:0,1'];
         }
 
-        foreach (Setting::TRANSLATABLE as $key) {
+        $rules = array_intersect_key($rules, array_flip($keys));
+
+        foreach (array_intersect(Setting::TRANSLATABLE, $keys) as $key) {
             $rules['en.'.$key] = ['nullable', 'string', 'max:300'];
         }
 

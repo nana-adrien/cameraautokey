@@ -160,7 +160,7 @@
         </span>
     </div>
     @if (! $telegram['configured'] && ! $telegram['locked'])
-        <p class="tg-help">{{ __('admin.dashboard.telegram_help') }} @can('manage-configuration')<a href="{{ route('admin.settings.edit') }}#telegram"><u>{{ __('admin.dashboard.telegram_configure') }}</u></a>@endcan</p>
+        <p class="tg-help">{{ __('admin.dashboard.telegram_help') }} @can('manage-configuration')<a href="{{ route('admin.settings.telegram.edit') }}"><u>{{ __('admin.dashboard.telegram_configure') }}</u></a>@endcan</p>
     @endif
 </div>
 @endsection

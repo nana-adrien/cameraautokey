@@ -150,8 +150,9 @@ Route::domain($shopDomain)->prefix('admin')->name('admin.')->group(function () {
         Route::put('/account', [Admin\AccountController::class, 'update'])->name('account.update');
 
         Route::middleware(['feature:settings_admin', 'can:manage-configuration'])->group(function () {
-            Route::get('/settings', [Admin\SettingController::class, 'edit'])->name('settings.edit');
-            Route::put('/settings', [Admin\SettingController::class, 'update'])->name('settings.update');
+            Route::get('/settings/telegram', [Admin\TelegramSettingController::class, 'edit'])->name('settings.telegram.edit');
+            Route::get('/settings/{section?}', [Admin\SettingController::class, 'edit'])->whereIn('section', array_keys(Admin\SettingController::SECTIONS))->name('settings.edit');
+            Route::put('/settings/{section}', [Admin\SettingController::class, 'update'])->whereIn('section', array_keys(Admin\SettingController::SECTIONS))->name('settings.update');
             Route::put('/settings/telegram', [Admin\TelegramSettingController::class, 'update'])->name('settings.telegram.update');
             Route::post('/settings/telegram/test', [Admin\TelegramSettingController::class, 'test'])->middleware('throttle:10,1')->name('settings.telegram.test');
             Route::post('/settings/telegram/detect', [Admin\TelegramSettingController::class, 'detect'])->middleware('throttle:10,1')->name('settings.telegram.detect');

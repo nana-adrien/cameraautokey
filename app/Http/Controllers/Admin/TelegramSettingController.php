@@ -8,10 +8,24 @@ use App\Services\TelegramNotifier;
 use App\Support\TelegramConfig;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\View\View;
 
 /** Connexion des notifications à un groupe ou un canal Telegram. */
 class TelegramSettingController extends Controller
 {
+    public function edit(): View
+    {
+        return view('admin.settings.telegram', [
+            'telegram' => [
+                'enabled' => TelegramConfig::enabled(),
+                'chat_id' => TelegramConfig::chatId(),
+                'has_token' => TelegramConfig::token() !== '',
+                'has_stored_token' => TelegramConfig::hasStoredToken(),
+                'configured' => TelegramConfig::configured(),
+            ],
+        ]);
+    }
+
     public function update(Request $request): RedirectResponse
     {
         if (is_string($request->input('telegram_chat_id'))) {
@@ -42,44 +56,43 @@ class TelegramSettingController extends Controller
             TelegramConfig::saveToken(null);
         }
 
-        return $this->backToSection()->with('success', __('admin.telegram.saved'));
+        return $this->backToPage()->with('success', __('admin.telegram.saved'));
     }
 
     public function test(TelegramNotifier $telegram): RedirectResponse
     {
         if (! TelegramConfig::configured()) {
-            return $this->backToSection()->with('error', __('admin.telegram.incomplete'));
+            return $this->backToPage()->with('error', __('admin.telegram.incomplete'));
         }
 
         try {
             $telegram->sendTest();
         } catch (\RuntimeException $e) {
-            return $this->backToSection()->with('error', __('admin.telegram.test_failed', ['error' => $e->getMessage()]));
+            return $this->backToPage()->with('error', __('admin.telegram.test_failed', ['error' => $e->getMessage()]));
         }
 
-        return $this->backToSection()->with('success', __('admin.telegram.test_sent'));
+        return $this->backToPage()->with('success', __('admin.telegram.test_sent'));
     }
 
     public function detect(TelegramNotifier $telegram): RedirectResponse
     {
         if (TelegramConfig::token() === '') {
-            return $this->backToSection()->with('error', __('admin.telegram.token_first'));
+            return $this->backToPage()->with('error', __('admin.telegram.token_first'));
         }
 
         try {
             $chats = $telegram->recentChats();
         } catch (\RuntimeException $e) {
-            return $this->backToSection()->with('error', __('admin.telegram.detect_failed', ['error' => $e->getMessage()]));
+            return $this->backToPage()->with('error', __('admin.telegram.detect_failed', ['error' => $e->getMessage()]));
         }
 
         return $chats === []
-            ? $this->backToSection()->with('error', __('admin.telegram.detect_empty'))
-            : $this->backToSection()->with('telegram_chats', $chats);
+            ? $this->backToPage()->with('error', __('admin.telegram.detect_empty'))
+            : $this->backToPage()->with('telegram_chats', $chats);
     }
 
-    /** La page s'ouvre sur la section Telegram : la réponse s'y affiche aussi, sinon elle resterait hors écran. */
-    private function backToSection(): RedirectResponse
+    private function backToPage(): RedirectResponse
     {
-        return redirect()->to(route('admin.settings.edit').'#telegram')->with('telegram_section', true);
+        return redirect()->route('admin.settings.telegram.edit');
     }
 }

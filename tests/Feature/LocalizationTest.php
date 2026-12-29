@@ -83,7 +83,7 @@ class LocalizationTest extends TestCase
         $values = Setting::all_values();
 
         $this->actingAs($admin)
-            ->put(route('admin.settings.update'), array_merge($values, ['en' => ['hero_title' => 'Lost your car key?']]))
+            ->put(route('admin.settings.update', 'home'), array_merge($values, ['en' => ['hero_title' => 'Lost your car key?']]))
             ->assertRedirect()
             ->assertSessionHasNoErrors();
 
