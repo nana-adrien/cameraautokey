@@ -13,9 +13,9 @@
 return [
     'indexing' => (bool) env('SEO_INDEXING', env('APP_ENV') === 'production'),
 
-    // Images d'aperçu (WhatsApp, Facebook…) — 1200 × 630, dans public/
-    'og_image' => 'images/og/camer-auto-key.jpg',
-    'og_image_garage' => 'images/og/3k-auto-services.jpg',
+    // Images d'aperçu (WhatsApp, Facebook…) : logo de chaque entreprise, 1200 × 630, dans public/
+    'og_image' => 'images/og/logo-camer-auto-key.jpg',
+    'og_image_garage' => 'images/og/logo-3k-auto-services.jpg',
 
     // Région administrative (ISO 3166-2) pour les balises géographiques : Littoral
     'region' => 'CM-LT',

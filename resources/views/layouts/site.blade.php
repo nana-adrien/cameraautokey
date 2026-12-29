@@ -16,9 +16,9 @@
     @include('partials.seo-head', [
         'seoDefaults' => [
             'title' => __('seo.default_title'),
-            'suffix' => $settings['company_name'],
+            'suffix' => $isGarage ? '3K Auto Services' : $settings['company_name'],
             'description' => __('seo.default_description', ['company' => $settings['company_name']]),
-            'og_image' => config('seo.og_image'),
+            'og_image' => config($isGarage ? 'seo.og_image_garage' : 'seo.og_image'),
             'geo' => $settings['shop_lat'].';'.$settings['shop_lng'],
             'site_name' => $isGarage ? $settings['garage_name'] : $settings['company_name'],
             'theme' => '#1a2f5e',

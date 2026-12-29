@@ -77,8 +77,8 @@ return [
 
     // Page d'accueil du garage (pages/garage/home.blade.php).
     'page' => [
-        'seo_title' => 'Garage auto à Douala (Ndogsimbi)',
-        'seo_description' => 'Garage 3K Auto Services à Ndogsimbi, Douala : mécanique, vidange, diagnostic électronique, freins, climatisation, caméras. Devis en FCFA avant travaux.',
+        'seo_title' => 'Garage auto à Douala : mécanique, diagnostic',
+        'seo_description' => 'Panne, vidange, freins, voyant allumé ? 3K Auto Services répare voitures et 4x4 à Ndogsimbi, Douala. Devis en FCFA avant travaux, rendez-vous en ligne.',
         'eyebrow' => 'Garage automobile · Douala 5e',
         'hero_title' => 'Votre garage auto à Douala',
         'hero_text' => '<strong>Mécanique, vidange, diagnostic électronique, freins, climatisation</strong> — à Ndogsimbi, derrière Overline Voyages. Devis annoncé avant chaque intervention.',

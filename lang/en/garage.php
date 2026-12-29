@@ -77,8 +77,8 @@ return [
 
     // Page d'accueil du garage (pages/garage/home.blade.php).
     'page' => [
-        'seo_title' => 'Car garage in Douala (Ndogsimbi)',
-        'seo_description' => '3K Auto Services garage in Ndogsimbi, Douala: mechanics, oil changes, electronic diagnostics, brakes, air conditioning, cameras. Quote in FCFA before any work.',
+        'seo_title' => 'Car garage in Douala: repairs, diagnostics',
+        'seo_description' => 'Breakdown, oil change, brakes, warning light? 3K Auto Services repairs cars and 4x4s in Ndogsimbi, Douala. FCFA quote before work, online booking.',
         'eyebrow' => 'Car garage · Douala 5e',
         'hero_title' => 'Your car garage in Douala',
         'hero_text' => '<strong>Mechanics, oil changes, electronic diagnostics, brakes, air conditioning</strong> — in Ndogsimbi, behind Overline Voyages. A quote before every job.',

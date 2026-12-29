@@ -123,6 +123,22 @@ class CompanyMenuTest extends TestCase
         }
     }
 
+    public function test_shared_link_preview_shows_the_logo_of_the_company(): void
+    {
+        $shop = asset('images/og/logo-camer-auto-key.jpg');
+        $garage = asset('images/og/logo-3k-auto-services.jpg');
+
+        $this->get(route('home'))->assertSee('<meta property="og:image" content="'.$shop.'">', false);
+        $this->get(route('contact'))->assertSee('<meta property="og:image" content="'.$shop.'">', false);
+        $this->get(route('garage'))->assertSee('<meta property="og:image" content="'.$garage.'">', false);
+        $this->get(route('contact', ['entreprise' => '3k']))->assertSee('<meta property="og:image" content="'.$garage.'">', false);
+
+        $this->get(route('contact', ['entreprise' => '3k']))->assertSee('| 3K Auto Services</title>', false);
+
+        $this->assertFileExists(public_path(config('seo.og_image')));
+        $this->assertFileExists(public_path(config('seo.og_image_garage')));
+    }
+
     public function test_garage_has_its_own_faq_page(): void
     {
         $this->get(route('garage.faq'))->assertOk()->assertSee('Où se trouve le garage')->assertSee('"@type":"FAQPage"', false);
