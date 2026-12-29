@@ -26,7 +26,7 @@
                 <td>{{ __('admin.users.roles.'.$user->role) }}</td>
                 <td><span @class(['pill', 'pill-green' => $status === 'active', 'pill-amber' => $status === 'invited', 'pill-gray' => $status === 'disabled'])>{{ __('admin.users.statuses.'.$status) }}</span></td>
                 <td class="muted">{{ $user->last_login_at?->format(__('admin.layout.datetime_format')) ?? '—' }}</td>
-                <td><div class="actions">
+                <td><div class="actions" style="flex-wrap:wrap">
                     @if ($status === 'invited' || ($status === 'active' && $user->pending_email))
                         <form method="POST" action="{{ route('admin.users.resend', $user) }}">@csrf<button class="btn btn-light btn-sm">{{ __('admin.users.resend') }}</button></form>
                     @endif
