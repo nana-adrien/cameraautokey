@@ -3,7 +3,7 @@
 @section('description', \Illuminate\Support\Str::limit($offer->tr('summary'), 155))
 
 @section('content')
-@include('partials.page-hero', ['image' => 'photos/installation-camera-recul.webp', 'titleHtml' => e($offer->tr('title')), 'title' => $offer->tr('title'), 'subtitle' => e($offer->companyLabel()).' · '.e($offer->tr('contract_type')).' · '.e($offer->tr('location')), 'cta' => false, 'trust' => false])
+@include('partials.page-hero', ['image' => 'photos/installation-camera-360.webp', 'titleHtml' => e($offer->tr('title')), 'title' => $offer->tr('title'), 'subtitle' => e($offer->companyLabel()).' · '.e($offer->tr('contract_type')).' · '.e($offer->tr('location')), 'cta' => false, 'trust' => false])
 <div class="content-wrap grid">
     <div>
         <x-sc num="1" title="{{ __('pages.careers.the_job') }}">

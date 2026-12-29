@@ -13,7 +13,7 @@
 
 @section('content')
 @include('partials.page-hero', [
-    'image' => 'photos/'.(in_array($service['photo'], ['diagnostic-tablette.webp', 'pont-elevateur-toyota.webp']) ? 'f150-pont-elevateur.webp' : $service['photo']),
+    'image' => 'photos/'.($service['photo'] === 'pont-elevateur-toyota.webp' ? 'f150-pont-elevateur.webp' : $service['photo']),
     'title' => $service['title'],
     'titleHtml' => __('garage.service_page.title_html', ['title' => e($service['title'])]),
     'subtitle' => e($service['excerpt']).' <strong>'.e(__('garage.service_page.quote_note')).'</strong>',

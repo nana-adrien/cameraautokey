@@ -20,6 +20,7 @@
     'lead' => '<strong>'.e($service->tr('title')).'</strong> — '.nl2br(e(\Illuminate\Support\Str::before($service->tr('content'), "\n\n"))).' '.__('services.show.lead_price', ['price' => '<strong>'.\App\Support\Money::fcfa($service->price_from).'</strong>']),
     'subject' => mb_strtolower($service->tr('title')),
     'priceFrom' => $service->price_from,
+    'priceLimits' => $service->slug === 'reparation-telecommande-voiture' ? config('pricing.shell_repair') : null,
     'links' => $others->mapWithKeys(fn ($o) => [route('services.show', $o) => $o->tr('title')])->all(),
 ])
 @endsection

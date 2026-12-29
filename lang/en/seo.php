@@ -6,7 +6,7 @@ return [
     'shop' => [
         'description' => 'Copying, programming and replacement of car, truck and motorbike keys in Douala: mechanical, transponder, remote, keyless and start-card keys.',
         'payment' => 'Cash, Orange Money, MTN Mobile Money, Bank card',
-        'price_range' => 'From 25,000 FCFA',
+        'price_range' => '15,000 to 500,000 FCFA',
         'catalog' => 'Car key services',
     ],
     'garage' => [

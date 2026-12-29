@@ -3,7 +3,7 @@
 @section('description', __('pages.become.description'))
 
 @section('content')
-@include('partials.page-hero', ['image' => 'photos/installation-camera-recul.webp', 'titleHtml' => __('pages.become.hero_title'), 'title' => __('pages.become.title_label'), 'subtitle' => __('pages.become.subtitle'), 'cta' => false, 'trust' => false])
+@include('partials.page-hero', ['image' => 'photos/installation-camera-360.webp', 'titleHtml' => __('pages.become.hero_title'), 'title' => __('pages.become.title_label'), 'subtitle' => __('pages.become.subtitle'), 'cta' => false, 'trust' => false])
 <div class="content-wrap grid">
     <div>
         <x-sc num="1" title="{{ __('pages.become.why_title') }}">

@@ -30,11 +30,11 @@
         ['facade-camer-auto-key.webp', __('home.gallery.captions.workshop_facade')],
         ['equipe-camer-auto-key.webp', __('home.gallery.captions.workshop_team')],
         ['taille-cle-condor.webp', __('home.gallery.captions.workshop_cut')],
-        ['diagnostic-tablette.webp', __('home.gallery.captions.workshop_diag')],
-        ['mecanicien-capot-toyota.webp', __('home.gallery.captions.workshop_hood')],
-        ['installation-camera-recul.webp', __('home.gallery.captions.workshop_camera')],
+        ['diagnostic-sur-tablette.webp', __('home.gallery.captions.workshop_diag')],
+        ['mecanicien-sous-capot.webp', __('home.gallery.captions.workshop_hood')],
+        ['installation-camera-360.webp', __('home.gallery.captions.workshop_camera')],
         ['f150-pont-elevateur.webp', __('home.gallery.captions.workshop_lift')],
-        ['atelier-cour.webp', __('home.gallery.captions.workshop_yard')],
+        ['cour-atelier.webp', __('home.gallery.captions.workshop_yard')],
     ];
     $vehicleImages = ['auto' => 'voiture.svg', 'pl' => 'camion.svg', 'moto' => 'moto.svg'];
 @endphp
@@ -119,20 +119,20 @@
             <p>{{ __('home.keys.subtitle') }}</p>
         </div>
         <div class="keys-band-grid">
+            <a href="{{ route('services.show', 'reparation-telecommande-voiture') }}" class="key-type-card is-featured">
+                <span class="key-type-icon"><svg viewBox="0 0 64 64" fill="none"><g filter="url(#soft)"><g transform="translate(3.5 0) rotate(32 50 48)"><rect x="47.5" y="33" width="5" height="15" rx="1.8" fill="url(#metal)" stroke="#4a5a76" stroke-opacity=".55" stroke-width="1.2"/><rect x="45" y="46" width="10" height="11" rx="3.2" fill="url(#red)" stroke="#7d0f15" stroke-opacity=".6" stroke-width="1.2"/><path d="M48 49.5h4" stroke="#fff" stroke-opacity=".5" stroke-width="1.2" stroke-linecap="round"/></g><rect x="14.5" y="5" width="34" height="41" rx="10" fill="url(#plastic)" stroke="#0b1322" stroke-opacity=".6" stroke-width="1.4"/><rect x="18" y="8.5" width="27" height="34" rx="7" fill="none" stroke="#fff" stroke-opacity=".12" stroke-width="1.4"/><circle cx="32" cy="10.5" r="2.6" fill="#0b1322" stroke="url(#chrome)" stroke-width="1.8"/><circle cx="23" cy="13" r="1.4" fill="#e2493f"/><rect x="21" y="18" width="17" height="6.6" rx="3.3" fill="#0b1526" stroke="#fff" stroke-opacity=".14"/><rect x="21" y="26.5" width="17" height="6.6" rx="3.3" fill="#0b1526" stroke="#fff" stroke-opacity=".14"/><path d="M45.5 8l-5.5 9 4.5 6.5-6 8 3 10" stroke="#e2493f" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M46.3 8.4l-5.5 9 4.5 6.5-6 8 3 10" stroke="#fff" stroke-opacity=".22" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/></g></svg></span>
+                <b>{{ __('home.keys.repair_title') }}</b>
+                <small>{{ __('home.keys.repair_hint') }}</small>
+                <span class="key-type-price">{{ \App\Support\Pricing::rangeLabel($pricing['shell_repair']) }}<small>{{ __('home.keys.per_key') }}</small></span>
+            </a>
             @foreach ($pricing['key_types'] as $key => $opt)
                 <a href="#form-area" class="key-type-card" data-preselect-key="{{ $key }}">
                     <span class="key-type-icon">{!! $keyIcons[$key] !!}</span>
                     <b>{{ $opt['label'] }}</b>
                     <small>{{ $opt['hint'] }}</small>
-                    <span class="key-type-price">{{ __('home.keys.copy_from', ['price' => \App\Support\Money::fcfa($pricing['needs']['double']['base'] + $opt['extra'])]) }}</span>
+                    <span class="key-type-price">{{ \App\Support\Pricing::rangeLabel($opt) }}<small>{{ __('home.keys.per_model') }}</small></span>
                 </a>
             @endforeach
-            <a href="{{ route('services.show', 'reparation-telecommande-voiture') }}" class="key-type-card">
-                <span class="key-type-icon"><svg viewBox="0 0 64 64" fill="none"><g filter="url(#soft)"><g transform="translate(3.5 0) rotate(32 50 48)"><rect x="47.5" y="33" width="5" height="15" rx="1.8" fill="url(#metal)" stroke="#4a5a76" stroke-opacity=".55" stroke-width="1.2"/><rect x="45" y="46" width="10" height="11" rx="3.2" fill="url(#red)" stroke="#7d0f15" stroke-opacity=".6" stroke-width="1.2"/><path d="M48 49.5h4" stroke="#fff" stroke-opacity=".5" stroke-width="1.2" stroke-linecap="round"/></g><rect x="14.5" y="5" width="34" height="41" rx="10" fill="url(#plastic)" stroke="#0b1322" stroke-opacity=".6" stroke-width="1.4"/><rect x="18" y="8.5" width="27" height="34" rx="7" fill="none" stroke="#fff" stroke-opacity=".12" stroke-width="1.4"/><circle cx="32" cy="10.5" r="2.6" fill="#0b1322" stroke="url(#chrome)" stroke-width="1.8"/><circle cx="23" cy="13" r="1.4" fill="#e2493f"/><rect x="21" y="18" width="17" height="6.6" rx="3.3" fill="#0b1526" stroke="#fff" stroke-opacity=".14"/><rect x="21" y="26.5" width="17" height="6.6" rx="3.3" fill="#0b1526" stroke="#fff" stroke-opacity=".14"/><path d="M45.5 8l-5.5 9 4.5 6.5-6 8 3 10" stroke="#e2493f" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M46.3 8.4l-5.5 9 4.5 6.5-6 8 3 10" stroke="#fff" stroke-opacity=".22" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/></g></svg></span>
-                <b>{{ __('home.keys.repair_title') }}</b>
-                <small>{{ __('home.keys.repair_hint') }}</small>
-                <span class="key-type-price">{{ __('home.keys.repair_from', ['price' => \App\Support\Money::fcfa(15000)]) }}</span>
-            </a>
         </div>
     </div>
 </section>
@@ -492,7 +492,7 @@
             </div>
             <div class="garage-auto-photos">
                 <img src="{{ asset('images/photos/thumbs/f150-pont-elevateur.webp') }}" alt="{{ __('home.garage.photo_lift') }}" width="800" height="600" loading="lazy" class="ga-photo-main">
-                <img src="{{ asset('images/photos/thumbs/mecanicien-capot-toyota.webp') }}" alt="{{ __('home.garage.photo_hood') }}" width="800" height="600" loading="lazy">
+                <img src="{{ asset('images/photos/thumbs/mecanicien-sous-capot.webp') }}" alt="{{ __('home.garage.photo_hood') }}" width="800" height="600" loading="lazy">
                 <img src="{{ asset('images/photos/thumbs/vidange-moteur.webp') }}" alt="{{ __('home.garage.photo_oil') }}" width="800" height="600" loading="lazy">
             </div>
         </div>

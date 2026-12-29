@@ -11,13 +11,15 @@
     $directions = \App\Support\GoogleMaps::forPlace('garage')['directions'];
     $atelier = [
         ['f150-pont-elevateur.webp', __('garage.page.captions.lift')],
-        ['mecanicien-capot-toyota.webp', __('garage.page.captions.hood')],
-        ['atelier-cour.webp', __('garage.page.captions.yard')],
+        ['mecanicien-sous-capot.webp', __('garage.page.captions.hood')],
+        ['cour-atelier.webp', __('garage.page.captions.yard')],
         ['vidange-moteur.webp', __('garage.page.captions.oil')],
-        ['installation-camera-recul.webp', __('garage.page.captions.camera')],
+        ['installation-camera-360.webp', __('garage.page.captions.camera')],
         ['pont-elevateur-toyota.webp', __('garage.page.captions.hilux')],
-        ['diagnostic-tablette.webp', __('garage.page.captions.tablet')],
+        ['diagnostic-sur-tablette.webp', __('garage.page.captions.tablet')],
         ['equipe-camer-auto-key.webp', __('garage.page.captions.team')],
+        ['echange-atelier-ponts.webp', __('garage.page.captions.exchange')],
+        ['visite-nord-reprog.webp', __('garage.page.captions.visit')],
     ];
 @endphp
 
@@ -104,7 +106,7 @@
             <span class="sub-title">{{ __('garage.page.workshop_eyebrow') }}</span>
             <h2 class="main-title">{{ __('garage.page.workshop_title') }}</h2>
         </div>
-        <div class="gallery-grid">
+        <div class="gallery-grid cols-5">
             @foreach ($atelier as [$file, $caption])
                 <button type="button" class="gallery-item" data-full="{{ asset('images/photos/'.$file) }}" data-caption="{{ $caption }}">
                     <img src="{{ asset('images/photos/thumbs/'.$file) }}" alt="{{ $caption }}" loading="lazy" width="800" height="600">

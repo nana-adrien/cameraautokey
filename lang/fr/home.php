@@ -18,10 +18,12 @@ return [
     'keys' => [
         'title' => 'Quelle clé <em>avez-vous ?</em>',
         'subtitle' => 'Touchez votre modèle pour préparer votre demande — même si vous n’avez plus la clé.',
-        'copy_from' => 'Copie dès :price',
         'repair_title' => 'Réparation de coque',
         'repair_hint' => 'Coque cassée, boutons usés, pile',
-        'repair_from' => 'Dès :price',
+        'price_range' => 'De :min à :max',
+        'price_from' => 'Dès :min',
+        'per_key' => 'selon la clé',
+        'per_model' => 'selon le modèle',
     ],
 
     'steps' => [

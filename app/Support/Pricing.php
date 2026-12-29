@@ -25,4 +25,16 @@ class Pricing
 
         return $pricing;
     }
+
+    /**
+     * Fourchette de prix affichable : « De 30 000 à 60 000 FCFA », ou « Dès … » sans maximum.
+     *
+     * @param  array{min: int, max: ?int}  $range
+     */
+    public static function rangeLabel(array $range): string
+    {
+        return $range['max'] === null
+            ? __('home.keys.price_from', ['min' => Money::fcfa($range['min'])])
+            : __('home.keys.price_range', ['min' => str_replace(' FCFA', '', Money::fcfa($range['min'])), 'max' => Money::fcfa($range['max'])]);
+    }
 }

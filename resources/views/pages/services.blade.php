@@ -3,7 +3,7 @@
 @section('description', __('services.index.description'))
 
 @section('content')
-@include('partials.page-hero', ['image' => 'photos/mecanicien-capot-toyota.webp', 'titleHtml' => __('services.index.hero_title'), 'title' => __('services.index.title'), 'subtitle' => __('services.index.subtitle')])
+@include('partials.page-hero', ['image' => 'photos/mecanicien-sous-capot.webp', 'titleHtml' => __('services.index.hero_title'), 'title' => __('services.index.title'), 'subtitle' => __('services.index.subtitle')])
 <div class="content-wrap">
     <div class="card-grid">
         @foreach ($services as $service)

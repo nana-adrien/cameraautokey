@@ -121,6 +121,8 @@ return [
             'hilux' => 'Toyota Hilux sur pont',
             'tablet' => 'Diagnostic sur tablette',
             'team' => 'L’équipe du garage',
+            'exchange' => 'Échange avec un confrère, entre deux ponts',
+            'visit' => 'En visite à l’atelier Nord Reprog',
         ],
     ],
 

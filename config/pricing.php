@@ -13,19 +13,23 @@ return [
         'moto' => ['icon' => '🏍️', 'multiplier' => 0.85],
     ],
 
+    // Supplément ajouté au prix de la clé.
     'needs' => [
-        'double' => ['base' => 25000],
-        'lost' => ['base' => 75000],
-        'opening' => ['base' => 90000],
+        'double' => ['extra' => 0],
+        'lost' => ['extra' => 50000],
+        'opening' => ['extra' => 65000],
     ],
 
+    // Prix d'une clé selon le modèle du véhicule : affiché sur l'accueil, et bornes du prix estimé.
     'key_types' => [
-        'simple' => ['extra' => 0],
-        'transponder' => ['extra' => 15000],
-        'remote' => ['extra' => 30000],
-        'smart' => ['extra' => 60000],
-        'card' => ['extra' => 60000],
+        'simple' => ['min' => 30000, 'max' => 60000],
+        'transponder' => ['min' => 55000, 'max' => 120000],
+        'remote' => ['min' => 85000, 'max' => 500000],
+        'smart' => ['min' => 85000, 'max' => null],
+        'card' => ['min' => 85000, 'max' => 500000],
     ],
+
+    'shell_repair' => ['min' => 15000, 'max' => 40000],
 
     'desired_keys' => [
         'generic' => ['extra' => 0],

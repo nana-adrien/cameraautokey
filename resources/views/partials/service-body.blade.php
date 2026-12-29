@@ -1,6 +1,7 @@
 {{--
     Corps commun des pages service et marque.
-    Variables : $lead (HTML), $subject (ex. « perte totale de clés »), $priceFrom (int), $faqs, $brands, $testimonials, $links
+    Variables : $lead (HTML), $subject (ex. « perte totale de clés »), $priceFrom (int), $faqs, $brands, $testimonials, $links,
+    $priceLimits (min et max à ne pas dépasser), facultatif
 --}}
 @php
     $tel = preg_replace('/\s+/', '', $settings['phone']);
@@ -11,7 +12,7 @@
         [__('services.body.row_truck'), 1.4, 2.4],
         [__('services.body.row_moto'), 0.6, 1.2],
     ];
-    $round = fn ($n) => \App\Support\Money::fcfa(round($n / 5000) * 5000);
+    $round = fn ($n) => \App\Support\Money::fcfa(min(max(round($n / 5000) * 5000, $priceLimits['min'] ?? 0), $priceLimits['max'] ?? INF));
     $zones = ['Douala – Akwa', 'Bonanjo', 'Bonapriso', 'Bali', 'Deïdo', 'Bonabéri', 'Bonamoussadi', 'Makepe', 'Kotto', 'Logpom', 'Ndokoti', 'Bassa', 'PK14', 'Yaoundé', 'Kribi', 'Limbé', 'Buea', 'Edéa', 'Bafoussam', 'Bamenda'];
 @endphp
 <div class="content-wrap grid">

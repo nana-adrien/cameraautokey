@@ -18,10 +18,12 @@ return [
     'keys' => [
         'title' => 'Which key <em>do you have?</em>',
         'subtitle' => 'Tap your model to prepare your request — even if you no longer have the key.',
-        'copy_from' => 'Copy from :price',
         'repair_title' => 'Remote shell repair',
         'repair_hint' => 'Cracked shell, worn buttons, battery',
-        'repair_from' => 'From :price',
+        'price_range' => ':min to :max',
+        'price_from' => 'From :min',
+        'per_key' => 'depending on the key',
+        'per_model' => 'depending on the model',
     ],
 
     'steps' => [

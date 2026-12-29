@@ -121,6 +121,8 @@ return [
             'hilux' => 'Toyota Hilux on the lift',
             'tablet' => 'Diagnosis on a tablet',
             'team' => 'The garage team',
+            'exchange' => 'Meeting a fellow mechanic between two lifts',
+            'visit' => 'Visiting the Nord Reprog workshop',
         ],
     ],
 

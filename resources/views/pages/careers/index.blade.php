@@ -3,7 +3,7 @@
 @section('description', __('pages.careers.index_description'))
 
 @section('content')
-@include('partials.page-hero', ['image' => 'photos/installation-camera-recul.webp', 'titleHtml' => __('pages.careers.hero_title'), 'title' => __('pages.careers.title_label'), 'subtitle' => __('pages.careers.subtitle'), 'cta' => false, 'trust' => false])
+@include('partials.page-hero', ['image' => 'photos/installation-camera-360.webp', 'titleHtml' => __('pages.careers.hero_title'), 'title' => __('pages.careers.title_label'), 'subtitle' => __('pages.careers.subtitle'), 'cta' => false, 'trust' => false])
 <div class="content-wrap">
     <nav class="job-filter" aria-label="{{ __('pages.careers.filter_aria') }}">
         <a href="{{ route('careers.index') }}" @class(['active' => $company === ''])>{{ __('pages.careers.all_offers') }}</a>

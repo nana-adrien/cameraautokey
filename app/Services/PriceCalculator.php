@@ -13,10 +13,14 @@ class PriceCalculator
     {
         $config = config('pricing');
 
-        $unit = ($config['needs'][$data['need']]['base']
-            + $config['key_types'][$data['key_type']]['extra']
-            + $config['desired_keys'][$data['desired_key']]['extra'])
-            * $config['vehicle_types'][$data['vehicle_type']]['multiplier'];
+        $range = $config['key_types'][$data['key_type']];
+        $multiplier = $config['vehicle_types'][$data['vehicle_type']]['multiplier'];
+
+        // Le prix de la clé reste dans la fourchette annoncée sur l'accueil.
+        $key = ($range['min'] + $config['desired_keys'][$data['desired_key']]['extra']) * $multiplier;
+        $key = min(max($key, $range['min']), $range['max'] ?? INF);
+
+        $unit = $key + $config['needs'][$data['need']]['extra'] * $multiplier;
 
         $quantity = max(1, min(2, (int) $data['quantity']));
 

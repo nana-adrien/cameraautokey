@@ -6,7 +6,7 @@ return [
     'shop' => [
         'description' => 'Copie, codage et remplacement de clés de voitures, camions et motos à Douala : clé mécanique, à puce, télécommande, mains libres et carte de démarrage.',
         'payment' => 'Espèces, Orange Money, MTN Mobile Money, Carte bancaire',
-        'price_range' => 'À partir de 25 000 FCFA',
+        'price_range' => 'De 15 000 à 500 000 FCFA',
         'catalog' => 'Prestations clés automobiles',
     ],
     'garage' => [
