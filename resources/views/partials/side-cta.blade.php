@@ -1,3 +1,6 @@
+@if (\App\Support\Garage::isCurrent(request()))
+@include('partials.side-garage')
+@else
 @php $tel = preg_replace('/\s+/', '', $settings['phone']); @endphp
 <div class="sidebar-sticky">
     <x-sc icon="fas fa-bolt" title="{{ $sideTitle ?? __('common.side.title') }}" sub="{{ __('common.side.sub') }}" class="side-card">
@@ -27,3 +30,4 @@
         <a href="{{ route('garage') }}" class="btn-outline" style="justify-content:center;width:100%;margin-top:10px"><i class="fas fa-wrench"></i> {{ __('common.side.garage_cta') }}</a>
     </x-sc>
 </div>
+@endif

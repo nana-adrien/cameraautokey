@@ -35,6 +35,10 @@ class CompanyDomainsTest extends TestCase
             ->assertSee('Boulevard de la République, Akwa');
 
         $this->get(self::GARAGE.'/prestations/freinage')->assertOk();
+        $this->get(self::GARAGE.'/faq')->assertOk()->assertSee('Où se trouve le garage');
+        $this->get(self::SHOP.'/faq')->assertOk()->assertDontSee('Où se trouve le garage');
+        $this->get(self::GARAGE.'/rendez-vous')->assertOk()->assertSee('action="'.self::GARAGE.'/rendez-vous"', false);
+        $this->get(self::GARAGE.'/qui-sommes-nous?entreprise=3k')->assertOk();
     }
 
     /** @return array<string, array{0: string, 1: string}> */
@@ -48,6 +52,8 @@ class CompanyDomainsTest extends TestCase
             'http vers https' => ['http://3kautoservices.com/prestations/freinage', self::GARAGE.'/prestations/freinage'],
             'recrutement du garage' => [self::SHOP.'/recrutement?entreprise=3k', self::GARAGE.'/recrutement?entreprise=3k'],
             'contact du garage' => [self::SHOP.'/contact?entreprise=3k', self::GARAGE.'/contact?entreprise=3k'],
+            'à propos du garage' => [self::SHOP.'/qui-sommes-nous?entreprise=3k', self::GARAGE.'/qui-sommes-nous?entreprise=3k'],
+            'ancienne FAQ du garage' => [self::SHOP.'/garage-3k-auto-services/faq', self::GARAGE.'/faq'],
             'contact de la boutique' => [self::GARAGE.'/contact', self::SHOP.'/contact'],
             'recrutement de la boutique' => [self::GARAGE.'/recrutement?entreprise=cak', self::SHOP.'/recrutement?entreprise=cak'],
         ];

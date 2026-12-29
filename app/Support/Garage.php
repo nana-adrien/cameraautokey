@@ -11,6 +11,9 @@ use Illuminate\Http\Request;
  */
 class Garage
 {
+    /** Pages communes aux deux entreprises : « ?entreprise=3k » les affiche avec le menu du garage. */
+    public const SHARED_ROUTES = ['contact', 'careers.index', 'about', 'professionals', 'become-technician'];
+
     /** Domaine propre au garage (GARAGE_DOMAIN), ou null s'il reste sur le site de la boutique. */
     public static function domain(): ?string
     {
@@ -27,7 +30,7 @@ class Garage
 
     /**
      * La page affichée appartient-elle au garage 3K ? Pages du garage
-     * (adresses inconnues comprises), contact et recrutement ouverts depuis 3K, offres d'emploi du garage.
+     * (adresses inconnues comprises), pages communes ouvertes depuis 3K, offres d'emploi du garage.
      */
     public static function isCurrent(Request $request): bool
     {
@@ -41,7 +44,7 @@ class Garage
             return true;
         }
 
-        if ($request->routeIs('careers.index', 'contact')) {
+        if ($request->routeIs(self::SHARED_ROUTES)) {
             return $request->query('entreprise') === '3k';
         }
 
@@ -51,10 +54,10 @@ class Garage
     }
 
     /**
-     * Adresse d'une page commune aux deux entreprises (contact, recrutement), en gardant
+     * Adresse d'une page commune aux deux entreprises (voir SHARED_ROUTES), en gardant
      * le menu de l'entreprise affichée.
      *
-     * @param  'contact'|'careers.index'  $name
+     * @param  value-of<self::SHARED_ROUTES>  $name
      */
     public static function sharedRoute(string $name): string
     {

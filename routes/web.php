@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\Admin;
 use App\Http\Controllers\AnalyticsController;
+use App\Http\Controllers\AppointmentController;
 use App\Http\Controllers\CareerController;
 use App\Http\Controllers\CatalogController;
 use App\Http\Controllers\GarageController;
@@ -40,6 +41,11 @@ Route::post('/_track', AnalyticsController::class)->middleware('throttle:120,1')
 Route::post('/newsletter', [PageController::class, 'subscribe'])->middleware('throttle:5,1')->name('newsletter');
 Route::get('/contact', [PageController::class, 'contact'])->name('contact');
 Route::post('/contact', [PageController::class, 'sendMessage'])->middleware('throttle:5,1')->name('contact.send');
+Route::controller(PageController::class)->middleware('feature:info_pages')->group(function () {
+    Route::get('/qui-sommes-nous', 'about')->name('about');
+    Route::get('/professionnels', 'professionals')->name('professionals');
+    Route::get('/devenir-intervenant', 'becomeTechnician')->name('become-technician');
+});
 
 // Purge des données d'audience, déclenchée par le cron Vercel (Authorization: Bearer <CRON_SECRET>).
 Route::get('/cron/analytics-prune', function (Request $request) {
@@ -81,9 +87,6 @@ Route::domain($shopDomain)->group(function () {
     Route::get('/marques', [CatalogController::class, 'brands'])->middleware('feature:brands')->name('brands.index');
 
     Route::controller(PageController::class)->group(function () {
-        Route::get('/qui-sommes-nous', 'about')->middleware('feature:info_pages')->name('about');
-        Route::get('/professionnels', 'professionals')->middleware('feature:info_pages')->name('professionals');
-        Route::get('/devenir-intervenant', 'becomeTechnician')->middleware('feature:info_pages')->name('become-technician');
         Route::get('/faq', 'faq')->middleware('feature:info_pages')->name('faq');
         Route::get('/mentions-legales', 'legal')->name('legal');
         Route::get('/conditions-intervention', 'terms')->name('terms');
@@ -98,6 +101,9 @@ Route::domain($shopDomain)->group(function () {
 Route::domain($garageDomain ?? $shopDomain)->prefix($garageDomain === null ? 'garage-3k-auto-services' : '')->controller(GarageController::class)->group(function () {
     Route::get('/', 'home')->name('garage');
     Route::get('/prestations/{slug}', 'service')->where('slug', '[a-z0-9-]+')->middleware('feature:garage_services')->name('garage.service');
+    Route::get('/faq', 'faq')->middleware('feature:info_pages')->name('garage.faq');
+    Route::get('/rendez-vous', [AppointmentController::class, 'create'])->name('garage.appointment');
+    Route::post('/rendez-vous', [AppointmentController::class, 'store'])->middleware('throttle:5,1')->name('garage.appointment.store');
 });
 
 if ($garageDomain !== null) {
@@ -142,6 +148,7 @@ Route::domain($adminDomain ?? $shopDomain)->prefix($adminDomain === null ? 'admi
 
         Route::resource('orders', Admin\OrderController::class)->only(['index', 'show', 'update', 'destroy'])->middleware('feature:orders_admin');
         Route::get('/orders/{order}/pdf', [Admin\OrderController::class, 'pdf'])->middleware('feature:pdf')->name('orders.pdf');
+        Route::resource('appointments', Admin\AppointmentController::class)->only(['index', 'show', 'update', 'destroy'])->middleware('feature:appointments_admin');
         Route::resource('messages', Admin\MessageController::class)->only(['index', 'show', 'destroy'])->middleware('feature:messages_admin');
         Route::get('/messages/{message}/pdf', [Admin\MessageController::class, 'pdf'])->middleware('feature:pdf')->name('messages.pdf');
 

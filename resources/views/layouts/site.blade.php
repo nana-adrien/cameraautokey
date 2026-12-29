@@ -60,7 +60,7 @@
 
 {{-- ─── NAVIGATION ─── --}}
 <header class="site-nav">
-    {{-- Logo « carrousel vertical » : bascule sur 3K tant que la section [data-brand-switch="garage"] est à l'écran --}}
+    {{-- Logo « carrousel vertical » : montre l'autre entreprise tant que sa section [data-brand-switch] est à l'écran --}}
     <a href="{{ $isGarage ? route('garage') : route('home') }}" class="brand-lockup brand-roll" aria-label="{{ $isGarage ? __('common.brand.garage_home', ['name' => $settings['garage_name']]) : __('common.brand.shop_home', ['name' => $settings['company_name']]) }}">
         <span class="brand-track">
             <span class="brand-face" data-face="shop" @if ($isGarage) aria-hidden="true" @endif>
@@ -121,13 +121,13 @@
                 <ul class="ft-links">
                     <li><a href="{{ route('home') }}">– {{ __('common.footer.home') }}</a></li>
                     <li><a href="{{ route('orders.track') }}">– {{ __('common.footer.track') }}</a></li>
-                    <li><a href="{{ route('about') }}">– {{ __('common.footer.about') }}</a></li>
+                    <li><a href="{{ \App\Support\Garage::sharedRoute('about') }}">– {{ __('common.footer.about') }}</a></li>
                     <li><a href="{{ route('terms') }}">– {{ __('common.footer.terms') }}</a></li>
                     <li><a href="{{ route('brands.index') }}">– {{ __('common.footer.brands') }}</a></li>
-                    <li><a href="{{ route('faq') }}">– {{ __('common.footer.faq') }}</a></li>
+                    <li><a href="{{ $isGarage ? route('garage.faq') : route('faq') }}">– {{ __('common.footer.faq') }}</a></li>
                     <li><a href="{{ \App\Support\Garage::sharedRoute('contact') }}">– {{ __('common.footer.contact') }}</a></li>
                     <li><a href="{{ \App\Support\Garage::sharedRoute('careers.index') }}">– {{ __('common.footer.careers') }}</a></li>
-                    <li><a href="{{ route('become-technician') }}">– {{ __('common.footer.become') }}</a></li>
+                    <li><a href="{{ \App\Support\Garage::sharedRoute('become-technician') }}">– {{ __('common.footer.become') }}</a></li>
                     <li><a href="{{ route('legal') }}">– {{ __('common.footer.legal') }}</a></li>
                 </ul>
             </div>
@@ -138,7 +138,7 @@
                         <li><a href="{{ route('services.show', $s) }}">– {{ $s->tr('title') }}</a></li>
                     @endforeach
                     <li><a href="{{ route('garage') }}">– {{ __('common.footer.garage') }}</a></li>
-                    <li><a href="{{ route('professionals') }}">– {{ __('common.footer.professionals') }}</a></li>
+                    <li><a href="{{ \App\Support\Garage::sharedRoute('professionals') }}">– {{ __('common.footer.professionals') }}</a></li>
                 </ul>
             </div>
             <div>
@@ -189,16 +189,16 @@
             <div class="ft-box">
                 <div>
                     <h4>{{ __('common.footer.technician_title') }}</h4>
-                    <p>{{ __('common.footer.technician_text', ['company' => $settings['company_name']]) }}</p>
+                    <p>{{ __('common.footer.technician_text', ['company' => $settings[$isGarage ? 'garage_name' : 'company_name']]) }}</p>
                 </div>
-                <a href="{{ route('become-technician') }}" class="btn-ft">{{ __('common.footer.technician_cta') }}</a>
+                <a href="{{ \App\Support\Garage::sharedRoute('become-technician') }}" class="btn-ft">{{ __('common.footer.technician_cta') }}</a>
             </div>
             <div class="ft-box">
                 <div>
                     <h4>{{ __('common.footer.pros_title') }}</h4>
                     <p>{{ __('common.footer.pros_text') }}</p>
                 </div>
-                <a href="{{ route('professionals') }}" class="btn-ft">{{ __('common.footer.pros_cta') }}</a>
+                <a href="{{ \App\Support\Garage::sharedRoute('professionals') }}" class="btn-ft">{{ __('common.footer.pros_cta') }}</a>
             </div>
         </div>
     </div>
@@ -210,13 +210,13 @@
     <div class="ft-copy">© Copyright {{ date('Y') }} {{ $settings['company_name'] }} — {{ __('common.footer.rights') }} · <a href="{{ route('legal') }}">{{ __('common.footer.legal') }}</a></div>
 </footer>
 
-@if ($settings['whatsapp'])
-    <a class="wa-float" href="https://wa.me/{{ $settings['whatsapp'] }}" target="_blank" rel="noopener" aria-label="{{ __('common.footer.whatsapp_aria') }}">
+@if ($barWhatsapp = $settings[$isGarage ? 'garage_whatsapp' : 'whatsapp'])
+    <a class="wa-float" href="https://wa.me/{{ $barWhatsapp }}" target="_blank" rel="noopener" aria-label="{{ __('common.footer.whatsapp_aria') }}">
         <i class="fab fa-whatsapp"></i><span class="wa-label">{{ __('common.footer.whatsapp') }}</span>
     </a>
 @endif
 
-<script src="{{ asset('js/site.js') }}?v=4"></script>
+<script src="{{ asset('js/site.js') }}?v=5"></script>
 <script src="{{ asset('js/theme.js') }}?v=1"></script>
 @stack('scripts')
 </body>

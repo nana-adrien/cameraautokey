@@ -1,5 +1,4 @@
 {{-- Menu de 3K AUTO SERVICES (garage). --}}
-@php $garagePhone = preg_replace('/\s+/', '', $settings['garage_phone']); @endphp
 <li><a href="{{ route('garage') }}" @class(['nav-active' => request()->routeIs('garage')]) @if (request()->routeIs('garage')) aria-current="page" @endif>{{ __('common.nav.home') }}</a></li>
 <li @class(['has-sub', 'has-mega', 'nav-active' => request()->routeIs('garage.service')])>
     <a href="{{ route('garage') }}#prestations">{{ __('common.nav.garage_services') }}</a>
@@ -19,14 +18,21 @@
         </div>
     </div>
 </li>
-<li><a href="{{ route('garage') }}#atelier">{{ __('common.nav.workshop') }}</a></li>
-<li><a href="{{ route('careers.index', ['entreprise' => '3k']) }}" @class(['nav-active' => request()->routeIs('careers.*')]) @if (request()->routeIs('careers.*')) aria-current="page" @endif>{{ __('common.nav.careers') }}</a></li>
-<li><a href="{{ route('garage') }}#faq">{{ __('common.nav.faq') }}</a></li>
-<li><a href="{{ route('contact', ['entreprise' => '3k']) }}" @class(['nav-active' => request()->routeIs('contact')]) @if (request()->routeIs('contact')) aria-current="page" @endif>{{ __('common.nav.contact') }}</a></li>
-<li>
-    @if ($settings['garage_whatsapp'])
-        <a href="https://wa.me/{{ $settings['garage_whatsapp'] }}" class="nav-cta" target="_blank" rel="noopener"><i class="fab fa-whatsapp"></i> {{ __('common.nav.appointment') }}</a>
-    @else
-        <a href="tel:{{ $garagePhone }}" class="nav-cta"><i class="fas fa-phone-alt"></i> {{ __('common.nav.appointment') }}</a>
-    @endif
+<li @class(['has-sub', 'nav-active' => request()->routeIs('about')])>
+    <a href="{{ route('about', ['entreprise' => '3k']) }}">{{ __('common.nav.about') }}</a>
+    <div class="sub-menu">
+        <a href="{{ route('about', ['entreprise' => '3k']) }}" @class(['current' => request()->routeIs('about')])>{{ __('common.nav.who_we_are') }}</a>
+        <a href="{{ route('garage') }}#atelier">{{ __('common.nav.workshop') }}</a>
+    </div>
 </li>
+<li><a href="{{ route('professionals', ['entreprise' => '3k']) }}" @class(['nav-active' => request()->routeIs('professionals')]) @if (request()->routeIs('professionals')) aria-current="page" @endif>{{ __('common.nav.professionals') }}</a></li>
+<li @class(['has-sub', 'nav-active' => request()->routeIs('careers.*', 'become-technician')])>
+    <a href="{{ route('careers.index', ['entreprise' => '3k']) }}">{{ __('common.nav.careers') }}</a>
+    <div class="sub-menu">
+        <a href="{{ route('careers.index', ['entreprise' => '3k']) }}" @class(['current' => request()->routeIs('careers.*')])>{{ __('common.nav.job_offers') }}</a>
+        <a href="{{ route('become-technician', ['entreprise' => '3k']) }}" @class(['current' => request()->routeIs('become-technician')])>{{ __('common.nav.become_technician') }}</a>
+    </div>
+</li>
+<li><a href="{{ route('garage.faq') }}" @class(['nav-active' => request()->routeIs('garage.faq')]) @if (request()->routeIs('garage.faq')) aria-current="page" @endif>{{ __('common.nav.faq') }}</a></li>
+<li><a href="{{ route('contact', ['entreprise' => '3k']) }}" @class(['nav-active' => request()->routeIs('contact')]) @if (request()->routeIs('contact')) aria-current="page" @endif>{{ __('common.nav.contact') }}</a></li>
+<li><a href="{{ route('garage.appointment') }}" class="nav-cta" @if (request()->routeIs('garage.appointment')) aria-current="page" @endif><i class="far fa-calendar-check"></i> {{ __('common.nav.appointment') }}</a></li>

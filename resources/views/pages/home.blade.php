@@ -504,9 +504,7 @@
         </div>
         <div class="garage-auto-actions">
             <a href="{{ route('garage') }}" class="ga-btn ga-btn-primary">{{ __('home.garage.discover') }}</a>
-            @if ($settings['garage_whatsapp'])
-                <a href="https://wa.me/{{ $settings['garage_whatsapp'] }}" class="ga-btn" target="_blank" rel="noopener"><i class="fab fa-whatsapp"></i> {{ __('home.garage.appointment') }}</a>
-            @endif
+            <a href="{{ route('garage.appointment') }}" class="ga-btn"><i class="far fa-calendar-check"></i> {{ __('home.garage.appointment') }}</a>
             @if ($garageDirections = \App\Support\GoogleMaps::forPlace('garage')['directions'])
                 <a href="{{ $garageDirections }}" class="ga-btn" target="_blank" rel="noopener"><i class="fas fa-route"></i> {{ __('home.garage.directions') }}</a>
             @endif

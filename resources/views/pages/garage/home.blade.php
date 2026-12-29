@@ -6,8 +6,6 @@
 @section('geo', $settings['garage_lat'].';'.$settings['garage_lng'])
 
 @php
-    $gTel = preg_replace('/\s+/', '', $settings['garage_phone']);
-    $gWa = $settings['garage_whatsapp'];
     $directions = \App\Support\GoogleMaps::forPlace('garage')['directions'];
     $atelier = [
         ['f150-pont-elevateur.webp', __('garage.page.captions.lift')],
@@ -29,7 +27,6 @@
 @if (\App\Support\Garage::domain())
 <script type="application/ld+json">{!! \App\Support\Seo::json(\App\Support\Seo::garageWebsite()) !!}</script>
 @endif
-<script type="application/ld+json">{!! \App\Support\Seo::json(\App\Support\Seo::faqFromArray(\App\Support\Garage::faqs())) !!}</script>
 @endpush
 
 @section('content')
@@ -47,7 +44,7 @@
         <h1>{{ __('garage.page.hero_title') }}<br><span class="hl">3K Auto Services</span></h1>
         <p>{!! __('garage.page.hero_text') !!}</p>
         <div class="hero-actions">
-            @if ($gWa)<a href="https://wa.me/{{ $gWa }}" class="hero-cta g-cta" target="_blank" rel="noopener"><i class="fab fa-whatsapp"></i> {{ __('garage.page.appointment') }}</a>@endif
+            <a href="{{ route('garage.appointment') }}" class="hero-cta g-cta"><i class="far fa-calendar-check"></i> {{ __('garage.page.appointment') }}</a>
             <a href="#prestations" class="hero-cta hero-cta-ghost g-ghost"><i class="fas fa-list"></i> {{ __('garage.page.our_services') }}</a>
         </div>
         <div class="hero-badges">
@@ -118,7 +115,7 @@
 </section>
 
 {{-- ─── PARTENAIRE : CAMER AUTO KEY ─── --}}
-<section class="g-partner" aria-labelledby="partner-title">
+<section class="g-partner" data-brand-switch="shop" aria-labelledby="partner-title">
     <div class="container g-partner-inner">
         <div class="g-partner-media">
             <img src="{{ asset('images/photos/thumbs/cles-toyota-tacoma.webp') }}" alt="{{ __('garage.page.partner_alt', ['company' => $settings['company_name']]) }}" width="800" height="600" loading="lazy">
@@ -153,10 +150,11 @@
                 <h2 class="main-title" style="font-size:28px">{{ __('garage.page.faq_title') }}</h2>
             </div>
             <div class="faq-list wide">
-                @foreach (\App\Support\Garage::faqs() as $i => [$q, $a])
+                @foreach (array_slice(\App\Support\Garage::faqs(), 0, 3) as $i => [$q, $a])
                     <details class="faq-item" @if ($i === 0) open @endif><summary>{{ $q }}</summary><div class="faq-a">{{ $a }}</div></details>
                 @endforeach
             </div>
+            <a href="{{ route('garage.faq') }}" class="btn-outline" style="margin-top:16px">{{ __('garage.faq_page.all') }} →</a>
         </div>
         <div id="acces">
             @include('partials.location-card', [

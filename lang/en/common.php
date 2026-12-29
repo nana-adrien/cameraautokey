@@ -13,6 +13,8 @@ return [
         'all_garage_services' => 'All services →',
         'workshop' => 'Workshop',
         'access' => 'Contact & directions',
+        'who_we_are' => 'Who we are',
+        'job_offers' => 'Job offers',
         'appointment' => 'Book a visit',
         'garage_mech' => 'Mechanics & servicing',
         'garage_equip' => 'Equipment & bodywork',
@@ -181,6 +183,19 @@ return [
             'shortlisted' => 'Shortlisted',
             'interview' => 'Interview',
             'rejected' => 'Rejected',
+        ],
+    ],
+
+    'appointments' => [
+        'statuses' => [
+            'pending' => 'To confirm',
+            'confirmed' => 'Confirmed',
+            'completed' => 'Completed',
+            'cancelled' => 'Cancelled',
+        ],
+        'periods' => [
+            'morning' => 'Morning',
+            'afternoon' => 'Afternoon',
         ],
     ],
 

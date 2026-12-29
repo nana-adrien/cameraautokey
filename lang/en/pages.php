@@ -30,6 +30,10 @@ return [
         'commitment_3_text' => 'A technician near you, day and night.',
         'commitment_4_title' => 'Warranty',
         'commitment_4_text' => 'Every key we make is guaranteed for one month, extendable to one year.',
+        'garage_title' => 'Who are we? Car garage in Douala',
+        'garage_description' => '3K Auto Services, a garage in Ndogsimbi, and its partner shop CAMER AUTO KEY, car key specialist in Akwa: one team in Douala.',
+        'garage_subtitle' => ':garage is a car garage in Ndogsimbi, Douala: <strong>mechanics, servicing and diagnostics</strong>.',
+        'garage_method' => 'How we work',
     ],
 
     'professionals' => [
@@ -51,6 +55,12 @@ return [
         'quote_sub' => 'Reply within 24 business hours',
         'quote_message' => 'Your needs (number of vehicles, brands…)',
         'quote_button' => 'Send my request',
+        'garage_title' => 'Garage for fleets and businesses in Douala',
+        'garage_description' => 'Taxis, hauliers, rental companies, businesses: servicing, diagnostics and repairs for your vehicles at the 3K Auto Services garage in Douala.',
+        'garage_subtitle' => 'Taxis, rental companies, hauliers and businesses: <strong>one garage</strong> to service and repair your vehicles.',
+        'garage_sol_1_text' => 'Servicing, diagnostics and repairs for your company and utility vehicles.',
+        'garage_sol_2_title' => 'Keys for your vehicles',
+        'garage_sol_2_text' => 'Spare and lost keys: our partner CAMER AUTO KEY takes care of them.',
     ],
 
     'become' => [
@@ -74,6 +84,9 @@ return [
         'apply_message' => 'Your experience, your area and your equipment',
         'apply_button' => 'Apply',
         'question' => 'A question?',
+        'garage_description' => 'Mechanic, auto electrician or diagnostics technician in Cameroon? Join the 3K Auto Services and CAMER AUTO KEY network.',
+        'garage_subtitle' => 'Mechanic, auto electrician or diagnostics technician? <strong>Join our network</strong> and receive requests near you.',
+        'garage_reason_4_text' => 'Experience in car mechanics, electrics or diagnostics, and your own tools.',
     ],
 
     'faq' => [
@@ -164,6 +177,7 @@ return [
             'garage_services' => 'Garage service pages',
             'info_pages' => 'Information pages',
             'orders_admin' => 'Request management',
+            'appointments_admin' => 'Garage appointment management',
             'messages_admin' => 'Received messages',
             'catalog_admin' => 'Service and brand management',
             'settings_admin' => 'Site settings',

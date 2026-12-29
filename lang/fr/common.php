@@ -13,6 +13,8 @@ return [
         'all_garage_services' => 'Toutes les prestations →',
         'workshop' => 'L’atelier',
         'access' => 'Contact & accès',
+        'who_we_are' => 'Qui sommes-nous ?',
+        'job_offers' => 'Offres d’emploi',
         'appointment' => 'Rendez-vous',
         'garage_mech' => 'Mécanique & entretien',
         'garage_equip' => 'Équipements & carrosserie',
@@ -181,6 +183,19 @@ return [
             'shortlisted' => 'Retenue',
             'interview' => 'Entretien',
             'rejected' => 'Refusée',
+        ],
+    ],
+
+    'appointments' => [
+        'statuses' => [
+            'pending' => 'À confirmer',
+            'confirmed' => 'Confirmé',
+            'completed' => 'Terminé',
+            'cancelled' => 'Annulé',
+        ],
+        'periods' => [
+            'morning' => 'Matin',
+            'afternoon' => 'Après-midi',
         ],
     ],
 

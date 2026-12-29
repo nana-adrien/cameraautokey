@@ -1,6 +1,7 @@
 @php
     // « Accueil » ramène à l'accueil de l'entreprise affichée.
-    $breadcrumbRoot ??= \App\Support\Garage::isCurrent(request()) ? [__('common.nav.home'), route('garage')] : null;
+    $isGarage = \App\Support\Garage::isCurrent(request());
+    $breadcrumbRoot ??= $isGarage ? [__('common.nav.home'), route('garage')] : null;
 @endphp
 @push('jsonld')
 <script type="application/ld+json">{!! \App\Support\Seo::json(\App\Support\Seo::breadcrumb($breadcrumbItems ?? [[strip_tags($crumb ?? ($title ?? '')), null]], $breadcrumbRoot ?? null)) !!}</script>
@@ -21,7 +22,7 @@
         <h1>{!! $titleHtml ?? e($title) !!}</h1>
         @isset($subtitle)<p>{!! $subtitle !!}</p>@endisset
         @if ($cta ?? true)
-            <a href="{{ route('home') }}#commande" class="btn-red">{{ __('common.alerts.describe_key') }}</a>
+            <a href="{{ $isGarage ? route('garage.appointment') : route('home').'#commande' }}" class="btn-red">{{ __($isGarage ? 'garage.page.appointment' : 'common.alerts.describe_key') }}</a>
         @endif
         @if (! empty($badges))
             <div class="hero-badges">
@@ -31,7 +32,8 @@
     </div>
     </div>
 </section>
-@if ($trust ?? true)
+{{-- Ces arguments ne concernent que les clés. --}}
+@if (($trust ?? true) && ! $isGarage)
     <div class="trust-strip">
         <span><i class="fas fa-map-marker-alt"></i> {{ __('common.trust.shop') }}</span>
         <span><i class="fas fa-key"></i> {{ __('common.trust.new_key') }}</span>

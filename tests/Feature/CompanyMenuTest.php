@@ -3,6 +3,7 @@
 namespace Tests\Feature;
 
 use App\Models\JobOffer;
+use App\Support\Garage;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use PHPUnit\Framework\Attributes\DataProvider;
 use Tests\TestCase;
@@ -11,7 +12,7 @@ class CompanyMenuTest extends TestCase
 {
     use RefreshDatabase;
 
-    private const SHOP_MENU = '/<ul class="nav-links".*?Devenir intervenant.*?<\/header>/s';
+    private const SHOP_MENU = '/<ul class="nav-links".*?Ma clé.*?<\/header>/s';
 
     private const GARAGE_MENU = '/<ul class="nav-links".*?Rendez-vous.*?<\/header>/s';
 
@@ -21,6 +22,10 @@ class CompanyMenuTest extends TestCase
         return [
             'accueil' => ['home', []],
             'contact' => ['contact', []],
+            'à propos' => ['about', []],
+            'professionnels' => ['professionals', []],
+            'devenir intervenant' => ['become-technician', []],
+            'FAQ' => ['faq', []],
             'toutes les offres' => ['careers.index', []],
             'offres CAMER AUTO KEY' => ['careers.index', ['entreprise' => 'cak']],
         ];
@@ -34,6 +39,11 @@ class CompanyMenuTest extends TestCase
             'prestation' => ['garage.service', ['slug' => 'freinage']],
             'offres du garage' => ['careers.index', ['entreprise' => '3k']],
             'contact du garage' => ['contact', ['entreprise' => '3k']],
+            'à propos du garage' => ['about', ['entreprise' => '3k']],
+            'professionnels du garage' => ['professionals', ['entreprise' => '3k']],
+            'devenir intervenant du garage' => ['become-technician', ['entreprise' => '3k']],
+            'FAQ du garage' => ['garage.faq', []],
+            'rendez-vous' => ['garage.appointment', []],
         ];
     }
 
@@ -57,13 +67,14 @@ class CompanyMenuTest extends TestCase
         $this->assertShopMenu(route('careers.show', JobOffer::factory()->create(['company' => 'cak'])));
     }
 
-    public function test_contact_and_careers_are_in_both_menus(): void
+    public function test_shared_pages_are_in_both_menus(): void
     {
         foreach (['home' => [], 'garage' => ['entreprise' => '3k']] as $home => $parameters) {
             preg_match('/<ul class="nav-links".*?<\/header>/s', $this->get(route($home))->assertOk()->getContent(), $menu);
 
-            $this->assertStringContainsString('href="'.route('contact', $parameters).'"', $menu[0]);
-            $this->assertStringContainsString('href="'.route('careers.index', $parameters).'"', $menu[0]);
+            foreach (Garage::SHARED_ROUTES as $route) {
+                $this->assertStringContainsString('href="'.route($route, $parameters).'"', $menu[0]);
+            }
         }
     }
 
@@ -72,6 +83,18 @@ class CompanyMenuTest extends TestCase
         $this->get(route('contact', ['entreprise' => '3k']))->assertSee('name="company" value="3K AUTO SERVICES SARL"', false)
             ->assertSee('<div class="breadcrumb"><a href="'.route('garage').'"', false);
         $this->get(route('contact'))->assertDontSee('name="company"', false);
+    }
+
+    public function test_garage_has_its_own_faq_page(): void
+    {
+        $this->get(route('garage.faq'))->assertOk()->assertSee('Où se trouve le garage')->assertSee('"@type":"FAQPage"', false);
+        $this->get(route('faq'))->assertOk()->assertDontSee('Où se trouve le garage');
+    }
+
+    public function test_application_sent_from_the_garage_names_the_garage(): void
+    {
+        $this->get(route('become-technician', ['entreprise' => '3k']))->assertSee('name="subject" value="3K AUTO SERVICES SARL"', false);
+        $this->get(route('become-technician'))->assertDontSee('name="subject"', false);
     }
 
     private function assertShopMenu(string $url): void

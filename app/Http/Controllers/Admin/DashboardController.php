@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
+use App\Models\Appointment;
 use App\Models\ContactMessage;
 use App\Models\JobApplication;
 use App\Models\JobOffer;
@@ -29,6 +30,7 @@ class DashboardController extends Controller
     {
         $features = [
             'orders' => ! DemoFeatures::isLocked('orders_admin'),
+            'appointments' => ! DemoFeatures::isLocked('appointments_admin'),
             'messages' => ! DemoFeatures::isLocked('messages_admin'),
             'recruitment' => ! DemoFeatures::isLocked('recruitment'),
             'analytics' => ! DemoFeatures::isLocked('analytics'),
@@ -68,7 +70,7 @@ class DashboardController extends Controller
     }
 
     /**
-     * Fil unique de tout ce qui attend une action : demandes en attente,
+     * Fil unique de tout ce qui attend une action : demandes et rendez-vous en attente,
      * messages non lus et candidatures non lues, les urgences en premier.
      *
      * @param  array<string, bool>  $features
@@ -88,6 +90,19 @@ class DashboardController extends Controller
                     'at' => $order->created_at,
                     'url' => route('admin.orders.show', $order),
                     'flag' => $order->emergency ? 'emergency' : ($order->created_at < $lateBefore ? 'late' : null),
+                ]));
+        }
+
+        if ($features['appointments']) {
+            $items = $items->concat(Appointment::where('status', 'pending')->latest()->take(15)->get()
+                ->map(fn (Appointment $appointment): array => [
+                    'kind' => __('admin.dashboard.kind_appointment'),
+                    'icon' => '📅',
+                    'title' => $appointment->name.' · '.$appointment->vehicleLabel(),
+                    'subtitle' => implode(' · ', array_filter([$appointment->slotLabel(), $appointment->serviceLabel(), $appointment->phone])),
+                    'at' => $appointment->created_at,
+                    'url' => route('admin.appointments.show', $appointment),
+                    'flag' => null,
                 ]));
         }
 

@@ -17,13 +17,13 @@
         nav.querySelectorAll('li:not(.has-sub) > a[href*="#"], .sub-menu a[href*="#"]').forEach((a) => a.addEventListener('click', () => toggle(false)));
     }
 
-    /* Logo de l'en-tête : bascule vers le logo du garage quand sa section passe au milieu de l'écran. */
-    const zone = document.querySelector('[data-brand-switch="garage"]');
+    /* Logo de l'en-tête : bascule vers l'autre entreprise quand sa section passe au milieu de l'écran. */
+    const zone = document.querySelector('[data-brand-switch]');
     const roll = document.querySelector('.brand-roll');
     if (zone && roll && 'IntersectionObserver' in window) {
         const faces = roll.querySelectorAll('.brand-face');
         new IntersectionObserver(([entry]) => {
-            const garage = entry.isIntersecting;
+            const garage = entry.isIntersecting === (zone.dataset.brandSwitch === 'garage');
             document.body.classList.toggle('brand-garage', garage);
             faces[0].setAttribute('aria-hidden', garage ? 'true' : 'false');
             faces[1].setAttribute('aria-hidden', garage ? 'false' : 'true');

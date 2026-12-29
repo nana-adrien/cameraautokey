@@ -5,8 +5,6 @@
 @section('geo', $settings['garage_lat'].';'.$settings['garage_lng'])
 @section('description', \Illuminate\Support\Str::limit($service['excerpt'].' '.__('garage.service_page.description_suffix'), 152))
 
-@php $gWa = $settings['garage_whatsapp']; @endphp
-
 @push('jsonld')
 <script type="application/ld+json">{!! \App\Support\Seo::json(\App\Support\Seo::garageService($service)) !!}</script>
 @endpush
@@ -55,7 +53,7 @@
         <div class="seo-cta g-cta-band">
             <h3>{{ __('garage.service_page.cta_title') }}</h3>
             <p>{{ __('garage.service_page.cta_text') }}</p>
-            @if ($gWa)<a href="https://wa.me/{{ $gWa }}" class="btn-white" target="_blank" rel="noopener"><i class="fab fa-whatsapp"></i> {{ __('garage.service_page.cta_button') }}</a>@endif
+            <a href="{{ route('garage.appointment', ['prestation' => $slug]) }}" class="btn-white"><i class="far fa-calendar-check"></i> {{ __('garage.service_page.cta_button') }}</a>
         </div>
     </div>
     <aside>

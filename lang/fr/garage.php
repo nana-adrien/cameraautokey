@@ -68,7 +68,7 @@ return [
     ],
 
     'faqs' => [
-        ['Faut-il prendre rendez-vous au garage ?', 'C’est préférable pour être servi rapidement : un message WhatsApp ou un appel suffit. Pour une urgence, appelez-nous directement.'],
+        ['Faut-il prendre rendez-vous au garage ?', 'C’est préférable pour être servi rapidement : réservez en ligne, par WhatsApp ou par téléphone. Pour une urgence, appelez-nous directement.'],
         ['Comment se passe le devis ?', 'Nous examinons le véhicule (avec un diagnostic électronique si besoin), puis nous vous annonçons le prix en FCFA. Aucun travail n’est fait sans votre accord.'],
         ['Où se trouve le garage ?', 'À Ndogsimbi, derrière l’agence Overline Voyages (Douala 5e). Utilisez le bouton « Itinéraire » de la page Contact pour être guidé.'],
         ['Quels véhicules prenez-vous en charge ?', 'Voitures, SUV, 4x4, pick-up et utilitaires de la plupart des marques : Toyota, Hyundai, Kia, Nissan, Mercedes, Ford, RAM…'],
@@ -126,6 +126,42 @@ return [
         ],
     ],
 
+    // Formulaire de rendez-vous (pages/garage/appointment.blade.php).
+    'appointment' => [
+        'seo_title' => 'Prendre rendez-vous au garage à Douala',
+        'seo_description' => 'Réservez votre passage au garage 3K Auto Services à Ndogsimbi, Douala : vos coordonnées, votre voiture et le jour souhaité. Nous vous rappelons pour confirmer.',
+        'title' => 'Rendez-vous',
+        'title_html' => 'Prendre <em>rendez-vous</em>',
+        'subtitle' => 'Indiquez vos coordonnées, votre voiture et le jour qui vous arrange. <strong>Nous vous rappelons pour confirmer.</strong>',
+        'form_title' => 'Réserver une visite au garage',
+        'form_sub' => 'Le rendez-vous est confirmé après notre appel',
+        'contact' => 'Vos coordonnées',
+        'vehicle' => 'Votre voiture',
+        'visit' => 'Votre visite',
+        'brand_model' => 'Marque et modèle',
+        'year' => 'Année',
+        'plate' => 'Immatriculation',
+        'service' => 'Prestation souhaitée',
+        'service_unknown' => 'Je ne sais pas encore',
+        'date' => 'Jour souhaité',
+        'period' => 'Moment de la journée',
+        'period_any' => 'Peu importe',
+        'message' => 'Le problème constaté ou vos précisions',
+        'submit' => 'Envoyer ma demande',
+        'sent' => 'Votre demande de rendez-vous est bien envoyée. Le garage vous appelle pour confirmer le créneau.',
+    ],
+
+    'faq_page' => [
+        'seo_title' => 'Garage à Douala : questions fréquentes',
+        'seo_description' => 'Rendez-vous, devis, adresse, véhicules pris en charge : les réponses du garage 3K Auto Services à Ndogsimbi, Douala.',
+        'subtitle' => 'Rendez-vous, devis, adresse, véhicules pris en charge : l’essentiel avant de venir au garage.',
+        'all' => 'Toutes les questions',
+    ],
+
+    'side' => [
+        'title' => 'Besoin du garage ?',
+    ],
+
     // Page d'une prestation du garage (pages/garage/service.blade.php).
     'service_page' => [
         'description_suffix' => 'Garage 3K Auto Services à Ndogsimbi, Douala. Devis avant travaux.',
@@ -137,7 +173,7 @@ return [
         'what_we_do' => 'Ce que nous faisons',
         'how_title' => 'Comment ça se passe ?',
         'step_1_title' => 'Prise de rendez-vous',
-        'step_1_text' => 'Par WhatsApp ou téléphone, avec le modèle du véhicule et le symptôme.',
+        'step_1_text' => 'En ligne, par WhatsApp ou par téléphone, avec le modèle du véhicule et le symptôme.',
         'step_2_title' => 'Diagnostic',
         'step_2_text' => 'Contrôle visuel et, si besoin, valise électronique pour trouver la cause.',
         'step_3_title' => 'Devis',
@@ -145,8 +181,8 @@ return [
         'step_4_title' => 'Réparation et essai',
         'step_4_text' => 'Travaux réalisés, essai du véhicule, puis restitution et paiement.',
         'cta_title' => 'Votre véhicule a besoin d’un passage au garage ?',
-        'cta_text' => 'Envoyez-nous le modèle et le problème : nous vous répondons avec un créneau et une première estimation.',
-        'cta_button' => 'Rendez-vous WhatsApp',
+        'cta_text' => 'Indiquez-nous votre voiture, le problème et le jour souhaité : nous vous rappelons pour confirmer.',
+        'cta_button' => 'Prendre rendez-vous',
         'others' => 'Autres prestations',
         'key_title' => 'Un souci de clé ?',
         'key_text' => 'Clé perdue ou télécommande en panne : notre partenaire à Akwa la refait et la code.',

@@ -30,6 +30,10 @@ return [
         'commitment_3_text' => 'Un technicien proche de chez vous, de jour comme de nuit.',
         'commitment_4_title' => 'Garantie',
         'commitment_4_text' => 'Chaque clé fabriquée est garantie un mois, extensible à un an.',
+        'garage_title' => 'Qui sommes-nous ? Garage auto à Douala',
+        'garage_description' => '3K Auto Services, garage à Ndogsimbi, et sa boutique partenaire CAMER AUTO KEY, spécialiste des clés de voiture à Akwa : une même équipe à Douala.',
+        'garage_subtitle' => ':garage est un garage automobile de Ndogsimbi, à Douala : <strong>mécanique, entretien et diagnostic</strong>.',
+        'garage_method' => 'Notre façon de travailler',
     ],
 
     'professionals' => [
@@ -51,6 +55,12 @@ return [
         'quote_sub' => 'Réponse sous 24 heures ouvrées',
         'quote_message' => 'Votre besoin (nombre de véhicules, marques…)',
         'quote_button' => 'Envoyer ma demande',
+        'garage_title' => 'Garage pour flottes et professionnels à Douala',
+        'garage_description' => 'Taxis, transporteurs, loueurs, entreprises : entretien, diagnostic et réparation de vos véhicules au garage 3K Auto Services, à Douala.',
+        'garage_subtitle' => 'Taxis, loueurs, transporteurs et entreprises : <strong>un seul garage</strong> pour entretenir et réparer vos véhicules.',
+        'garage_sol_1_text' => 'Entretien, diagnostic et réparation de vos véhicules de service et utilitaires.',
+        'garage_sol_2_title' => 'Clés de vos véhicules',
+        'garage_sol_2_text' => 'Doubles et clés perdues : notre partenaire CAMER AUTO KEY s’en occupe.',
     ],
 
     'become' => [
@@ -74,6 +84,9 @@ return [
         'apply_message' => 'Votre expérience, votre zone et votre matériel',
         'apply_button' => 'Postuler',
         'question' => 'Une question ?',
+        'garage_description' => 'Mécanicien, électricien auto ou technicien en diagnostic au Cameroun ? Rejoignez le réseau de 3K Auto Services et de CAMER AUTO KEY.',
+        'garage_subtitle' => 'Mécanicien, électricien auto ou technicien en diagnostic ? <strong>Rejoignez notre réseau</strong> et recevez des demandes près de chez vous.',
+        'garage_reason_4_text' => 'Expérience en mécanique, électricité ou diagnostic automobile, et votre propre outillage.',
     ],
 
     'faq' => [

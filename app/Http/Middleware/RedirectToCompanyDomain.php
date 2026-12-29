@@ -25,8 +25,8 @@ class RedirectToCompanyDomain
             return $next($request);
         }
 
-        // Contact et recrutement : seules pages communes aux deux entreprises.
-        if (($garage !== null || $target === $admin) && $request->routeIs('careers.*', 'contact')) {
+        // Pages communes aux deux entreprises.
+        if (($garage !== null || $target === $admin) && $request->routeIs('careers.*', ...Garage::SHARED_ROUTES)) {
             $target = $garage !== null && Garage::concerns($request) ? $garage : Garage::shopHost();
         }
 

@@ -13,6 +13,11 @@ class GarageController extends Controller
         return view('pages.garage.home');
     }
 
+    public function faq(): View
+    {
+        return view('pages.garage.faq');
+    }
+
     public function service(string $slug): View
     {
         $service = Garage::service($slug);

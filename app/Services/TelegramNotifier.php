@@ -2,6 +2,7 @@
 
 namespace App\Services;
 
+use App\Models\Appointment;
 use App\Models\ContactMessage;
 use App\Models\JobApplication;
 use App\Models\Order;
@@ -60,6 +61,15 @@ class TelegramNotifier
                 $this->sendText($caption, 'admin.messages.show', $message);
             }
         });
+    }
+
+    public function sendAppointment(Appointment $appointment): void
+    {
+        if (! $this->active()) {
+            return;
+        }
+
+        $this->later(fn () => $this->sendText($this->appointmentCaption($appointment), 'admin.appointments.show', $appointment));
     }
 
     public function sendJobApplication(JobApplication $application): void
@@ -222,6 +232,19 @@ class TelegramNotifier
         $lines[] = $this->escape(Str::limit($message->message, 600, '…'));
 
         return implode("\n", $lines);
+    }
+
+    private function appointmentCaption(Appointment $appointment): string
+    {
+        return implode("\n", array_filter([
+            '📅 <b>Nouveau rendez-vous garage</b>',
+            '👤 '.$this->escape($appointment->name).' — '.$this->escape($appointment->phone),
+            $appointment->email ? '✉️ '.$this->escape($appointment->email) : null,
+            '🚗 '.$this->escape($appointment->vehicleLabel()),
+            $appointment->service ? '🔧 '.$this->escape($appointment->serviceLabel()) : null,
+            $appointment->slotLabel() ? '🕗 '.$this->escape($appointment->slotLabel()) : null,
+            $appointment->message ? "\n".$this->escape(Str::limit($appointment->message, 600, '…')) : null,
+        ]));
     }
 
     private function applicationCaption(JobApplication $application): string

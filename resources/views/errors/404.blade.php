@@ -7,6 +7,7 @@
     $links = $isGarage
         ? [
             [route('garage').'#prestations', 'fas fa-wrench', __('common.nav.garage_services')],
+            [route('garage.appointment'), 'far fa-calendar-check', __('common.nav.appointment')],
             [route('garage').'#acces', 'fas fa-map-marker-alt', __('common.nav.access')],
             [route('careers.index', ['entreprise' => '3k']), 'fas fa-briefcase', __('common.nav.careers')],
         ]

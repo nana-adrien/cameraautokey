@@ -11,6 +11,7 @@ return [
     */
 
     'accepted' => 'Vous devez accepter :attribute.',
+    'after_or_equal' => 'Le champ :attribute doit être une date à partir d’aujourd’hui.',
     'alpha_dash' => 'Le champ :attribute ne peut contenir que des lettres, des chiffres, des tirets et des tirets bas.',
     'array' => 'Le champ :attribute doit être une liste.',
     'between' => [
@@ -24,6 +25,7 @@ return [
     'confirmed' => 'La confirmation du champ :attribute ne correspond pas.',
     'current_password' => 'Le mot de passe actuel est incorrect.',
     'digits' => 'Le champ :attribute doit contenir :digits chiffres.',
+    'date_format' => 'Le champ :attribute doit être une date valide.',
     'email' => 'Le champ :attribute doit être une adresse e-mail valide.',
     'exists' => 'La valeur sélectionnée pour :attribute est invalide.',
     'file' => 'Le champ :attribute doit être un fichier.',
@@ -80,6 +82,9 @@ return [
         'notes' => 'précisions',
         'phone' => 'téléphone',
         'plate' => 'immatriculation',
+        'preferred_date' => 'jour souhaité',
+        'preferred_period' => 'moment de la journée',
+        'service' => 'prestation',
         'quantity' => 'nombre de clés',
         'reference' => 'référence',
         'subject' => 'sujet',

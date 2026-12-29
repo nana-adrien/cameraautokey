@@ -68,7 +68,7 @@ return [
     ],
 
     'faqs' => [
-        ['Do I need an appointment at the garage?', 'It is better so you are served quickly: a WhatsApp message or a call is enough. For an emergency, call us directly.'],
+        ['Do I need an appointment at the garage?', 'It is better so you are served quickly: book online, on WhatsApp or by phone. For an emergency, call us directly.'],
         ['How does the quote work?', 'We examine the vehicle (with electronic diagnostics if needed), then give you the price in FCFA. No work is done without your approval.'],
         ['Where is the garage?', 'In Ndogsimbi, behind the Overline Voyages agency (Douala 5e). Use the “Directions” button on the Contact page to be guided.'],
         ['Which vehicles do you handle?', 'Cars, SUVs, 4x4s, pick-ups and vans from most brands: Toyota, Hyundai, Kia, Nissan, Mercedes, Ford, RAM…'],
@@ -126,6 +126,42 @@ return [
         ],
     ],
 
+    // Formulaire de rendez-vous (pages/garage/appointment.blade.php).
+    'appointment' => [
+        'seo_title' => 'Book a garage appointment in Douala',
+        'seo_description' => 'Book your visit to the 3K Auto Services garage in Ndogsimbi, Douala: your contact details, your car and the day you prefer. We call you back to confirm.',
+        'title' => 'Appointment',
+        'title_html' => 'Book an <em>appointment</em>',
+        'subtitle' => 'Give us your contact details, your car and the day that suits you. <strong>We call you back to confirm.</strong>',
+        'form_title' => 'Book a visit to the garage',
+        'form_sub' => 'The appointment is confirmed after our call',
+        'contact' => 'Your contact details',
+        'vehicle' => 'Your car',
+        'visit' => 'Your visit',
+        'brand_model' => 'Make and model',
+        'year' => 'Year',
+        'plate' => 'Registration number',
+        'service' => 'Service needed',
+        'service_unknown' => 'I don’t know yet',
+        'date' => 'Preferred day',
+        'period' => 'Time of day',
+        'period_any' => 'Any time',
+        'message' => 'The problem you noticed, or any details',
+        'submit' => 'Send my request',
+        'sent' => 'Your appointment request has been sent. The garage will call you to confirm the time slot.',
+    ],
+
+    'faq_page' => [
+        'seo_title' => 'Garage in Douala: frequently asked questions',
+        'seo_description' => 'Appointments, quotes, address, vehicles we handle: answers from the 3K Auto Services garage in Ndogsimbi, Douala.',
+        'subtitle' => 'Appointments, quotes, address, vehicles we handle: the essentials before you come to the garage.',
+        'all' => 'All questions',
+    ],
+
+    'side' => [
+        'title' => 'Need the garage?',
+    ],
+
     // Page d'une prestation du garage (pages/garage/service.blade.php).
     'service_page' => [
         'description_suffix' => '3K Auto Services garage in Ndogsimbi, Douala. Quote before work.',
@@ -137,7 +173,7 @@ return [
         'what_we_do' => 'What we do',
         'how_title' => 'How does it work?',
         'step_1_title' => 'Booking',
-        'step_1_text' => 'By WhatsApp or phone, with the vehicle model and the symptom.',
+        'step_1_text' => 'Online, on WhatsApp or by phone, with the vehicle model and the symptom.',
         'step_2_title' => 'Diagnosis',
         'step_2_text' => 'Visual inspection and, if needed, an electronic scan tool to find the cause.',
         'step_3_title' => 'Quote',
@@ -145,8 +181,8 @@ return [
         'step_4_title' => 'Repair and test drive',
         'step_4_text' => 'Work carried out, vehicle road-tested, then handed back and paid for.',
         'cta_title' => 'Does your vehicle need a trip to the garage?',
-        'cta_text' => 'Send us the model and the problem: we reply with a time slot and a first estimate.',
-        'cta_button' => 'Book on WhatsApp',
+        'cta_text' => 'Tell us your car, the problem and the day you prefer: we call you back to confirm.',
+        'cta_button' => 'Book an appointment',
         'others' => 'Other services',
         'key_title' => 'A key problem?',
         'key_text' => 'Lost key or broken remote: our partner in Akwa remakes and programs it.',
