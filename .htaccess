@@ -2,6 +2,11 @@
 # Tout passe par public/ ; .env, .git, storage/ et le code restent inaccessibles.
 Options -Indexes
 
+# /lang/fr est une page du site, mais aussi un dossier du projet : ne pas y ajouter de « / ».
+<IfModule mod_dir.c>
+    DirectorySlash Off
+</IfModule>
+
 <IfModule mod_rewrite.c>
     RewriteEngine On
 
