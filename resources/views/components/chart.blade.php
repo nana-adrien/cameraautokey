@@ -5,8 +5,8 @@
         <span>{{ $title }}@if ($total !== null)<small>{{ $total }}</small>@endif</span>
         @if ($points->sum('value') > 0)
             <span class="viz-switch" role="group" aria-label="{{ __('admin.analytics.chart_type') }}">
-                <button type="button" data-viz-type="bar" aria-pressed="true"><i class="fas fa-chart-bar" aria-hidden="true"></i> {{ __('admin.analytics.bars') }}</button>
-                <button type="button" data-viz-type="line" aria-pressed="false"><i class="fas fa-chart-line" aria-hidden="true"></i> {{ __('admin.analytics.line') }}</button>
+                <button type="button" data-viz-type="line" aria-pressed="true"><i class="fas fa-chart-line" aria-hidden="true"></i> {{ __('admin.analytics.line') }}</button>
+                <button type="button" data-viz-type="bar" aria-pressed="false"><i class="fas fa-chart-bar" aria-hidden="true"></i> {{ __('admin.analytics.bars') }}</button>
             </span>
         @endif
     </div>

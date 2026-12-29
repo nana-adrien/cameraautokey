@@ -342,7 +342,9 @@ tbody tr.empty-row:hover { background: none; }
 .viz-table > div { max-height: 220px; overflow-y: auto; margin-top: 8px; border-top: 1px solid var(--line); }
 .viz-table td { padding: 6px 4px; }
 .donut { display: grid; grid-template-columns: 160px 1fr; gap: 24px; align-items: center; }
-.stack .donut { grid-template-columns: 1fr; justify-items: center; }
+/* La légende passe sous le diagramme quand la carte est étroite. */
+.viz { container-type: inline-size; }
+@container (max-width: 400px) { .donut { grid-template-columns: 1fr; justify-items: center; } }
 .donut-ring { position: relative; width: 160px; height: 160px; }
 .donut-ring svg { transform: rotate(-90deg); }
 .donut-ring circle { transition: opacity .12s; }
@@ -358,7 +360,7 @@ tbody tr.empty-row:hover { background: none; }
 .legend small { color: var(--muted); }
 .legend .track { display: none; grid-column: 2 / -1; height: 10px; }
 .legend .track div { height: 100%; border-radius: 0 4px 4px 0; }
-.donut.as-bars, .stack .donut.as-bars { grid-template-columns: 1fr; }
+.donut.as-bars { grid-template-columns: 1fr; }
 .donut.as-bars .donut-ring { display: none; }
 .donut.as-bars .track { display: block; }
 
@@ -371,4 +373,20 @@ tbody tr.empty-row:hover { background: none; }
     .topbar > .muted { flex: 1; min-width: 0; margin: 0 10px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
     .topbar .user { gap: 8px; }
 }
-@media (max-width: 480px) { .donut { grid-template-columns: 1fr; justify-items: center; } }
+
+/* Animation des diagrammes à leur apparition */
+@media screen and (prefers-reduced-motion: no-preference) {
+    .viz-plot.anim .line { animation: viz-draw 1.1s cubic-bezier(.4,0,.2,1) backwards; }
+    .viz-plot.anim .area { animation: viz-fade .6s .7s ease-out backwards; }
+    .viz-plot.anim .peak { animation: viz-appear .3s .9s ease-out backwards; }
+    .viz-plot.anim .bar { transform-box: fill-box; transform-origin: bottom; animation: viz-grow .5s cubic-bezier(.2,.8,.2,1) backwards; }
+    .donut-ring circle { animation: viz-turn .9s cubic-bezier(.4,0,.2,1) backwards; }
+    .viz .bar-fill, .viz .funnel-fill, .legend .track div { transform-origin: left; animation: viz-stretch .7s cubic-bezier(.2,.8,.2,1) backwards; }
+    .viz:not(.in) :is(.line, .area, .peak, .bar, circle, .bar-fill, .funnel-fill, .track div) { animation-play-state: paused !important; }
+}
+@keyframes viz-draw { from { stroke-dasharray: 1; stroke-dashoffset: 1; } to { stroke-dasharray: 1; stroke-dashoffset: 0; } }
+@keyframes viz-fade { from { opacity: 0; } to { opacity: .1; } }
+@keyframes viz-appear { from { opacity: 0; } }
+@keyframes viz-grow { from { transform: scaleY(0); } }
+@keyframes viz-stretch { from { transform: scaleX(0); } }
+@keyframes viz-turn { from { stroke-dasharray: 0 415; } }

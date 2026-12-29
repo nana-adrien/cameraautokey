@@ -133,4 +133,4 @@
 </section>
 @endsection
 
-@push('scripts')<script src="{{ asset('js/charts.js') }}?v=1"></script>@endpush
+@push('scripts')<script src="{{ asset('js/charts.js') }}?v=2"></script>@endpush

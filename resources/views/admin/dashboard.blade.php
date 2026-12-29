@@ -24,6 +24,12 @@
     <x-kpi icon="chart-line" :url="route('admin.analytics')" :label="__('admin.dashboard.kpi_visits')" :value="$number($activity['visits'])" :current="$activity['visits']" :previous="$activity['visits_before']" :against="__('admin.dashboard.against_30_days')">{{ __('admin.dashboard.kpi_visits_link') }}</x-kpi>
 </div>
 
+{{-- Diagrammes --}}
+<div class="grid-2">
+    <x-chart id="dashboard-orders" :title="__('admin.dashboard.chart_title')" :points="$chart" :total="$number($chart->sum('value'))" :empty-title="__('admin.dashboard.chart_empty')" :empty-text="__('admin.dashboard.chart_empty_text')" />
+    <x-donut id="dashboard-statuses" :title="__('admin.dashboard.status_title')" :items="$statuses" :caption="__('admin.analytics.orders_unit')" :empty-title="__('admin.empty.orders')" :empty-text="__('admin.empty.orders_text')" />
+</div>
+
 <div class="grid-2">
     {{-- À traiter --}}
     <section class="card flush">
@@ -63,30 +69,6 @@
     </section>
 
     <div class="stack">
-        <x-donut id="dashboard-statuses" :title="__('admin.dashboard.status_title')" :items="$statuses" :caption="__('admin.analytics.orders_unit')" :empty-title="__('admin.empty.orders')" :empty-text="__('admin.empty.orders_text')" />
-        <div class="card health">
-            <div class="card-title" style="margin:0">{{ __('admin.dashboard.health') }}</div>
-            <div class="health-items">
-                <span><i class="fab fa-telegram-plane" aria-hidden="true"></i> {{ __('admin.dashboard.telegram') }}
-                    @if ($telegram['locked'])<span class="pill pill-amber">{{ __('admin.dashboard.telegram_locked') }}</span>
-                    @elseif ($telegram['configured'] && ! $telegram['enabled'])<span class="pill pill-gray">{{ __('admin.dashboard.telegram_off') }}</span>
-                    @elseif ($telegram['configured'])<span class="pill pill-green">{{ __('admin.dashboard.telegram_active') }}</span>
-                    @else<span class="pill pill-red">{{ __('admin.dashboard.telegram_missing') }}</span>@endif
-                </span>
-                <span><i class="fas fa-lock" aria-hidden="true"></i> {{ __('admin.dashboard.demo_modules') }}
-                    @if ($lockedFeatures->isEmpty())<span class="pill pill-green">{{ __('admin.dashboard.demo_none') }}</span>
-                    @else<span class="pill pill-amber" title="{{ $lockedFeatures->implode(', ') }}">{{ __('admin.dashboard.demo_locked', ['count' => $lockedFeatures->count()]) }}</span>@endif
-                </span>
-            </div>
-            @if (! $telegram['configured'] && ! $telegram['locked'])
-                <p class="tg-help">{{ __('admin.dashboard.telegram_help') }} @can('manage-configuration')<a href="{{ route('admin.settings.telegram.edit') }}"><u>{{ __('admin.dashboard.telegram_configure') }}</u></a>@endcan</p>
-            @endif
-        </div>
-    </div>
-</div>
-
-<div class="grid-2">
-    <x-chart id="dashboard-orders" :title="__('admin.dashboard.chart_title')" :points="$chart" :total="$number($chart->sum('value'))" :empty-title="__('admin.dashboard.chart_empty')" :empty-text="__('admin.dashboard.chart_empty_text')" />
     <div class="card">
         <div class="card-title">
             {{ __('admin.dashboard.recruitment') }}
@@ -121,7 +103,26 @@
             <p class="muted" style="margin:0">{{ __('admin.dashboard.recruitment_locked') }}</p>
         @endif
     </div>
+        <div class="card health">
+            <div class="card-title" style="margin:0">{{ __('admin.dashboard.health') }}</div>
+            <div class="health-items">
+                <span><i class="fab fa-telegram-plane" aria-hidden="true"></i> {{ __('admin.dashboard.telegram') }}
+                    @if ($telegram['locked'])<span class="pill pill-amber">{{ __('admin.dashboard.telegram_locked') }}</span>
+                    @elseif ($telegram['configured'] && ! $telegram['enabled'])<span class="pill pill-gray">{{ __('admin.dashboard.telegram_off') }}</span>
+                    @elseif ($telegram['configured'])<span class="pill pill-green">{{ __('admin.dashboard.telegram_active') }}</span>
+                    @else<span class="pill pill-red">{{ __('admin.dashboard.telegram_missing') }}</span>@endif
+                </span>
+                <span><i class="fas fa-lock" aria-hidden="true"></i> {{ __('admin.dashboard.demo_modules') }}
+                    @if ($lockedFeatures->isEmpty())<span class="pill pill-green">{{ __('admin.dashboard.demo_none') }}</span>
+                    @else<span class="pill pill-amber" title="{{ $lockedFeatures->implode(', ') }}">{{ __('admin.dashboard.demo_locked', ['count' => $lockedFeatures->count()]) }}</span>@endif
+                </span>
+            </div>
+            @if (! $telegram['configured'] && ! $telegram['locked'])
+                <p class="tg-help">{{ __('admin.dashboard.telegram_help') }} @can('manage-configuration')<a href="{{ route('admin.settings.telegram.edit') }}"><u>{{ __('admin.dashboard.telegram_configure') }}</u></a>@endcan</p>
+            @endif
+        </div>
+    </div>
 </div>
 @endsection
 
-@push('scripts')<script src="{{ asset('js/charts.js') }}?v=1"></script>@endpush
+@push('scripts')<script src="{{ asset('js/charts.js') }}?v=2"></script>@endpush

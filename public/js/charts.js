@@ -79,13 +79,13 @@
         if (type === 'line') {
             const path = points.map((p, i) => `${i ? 'L' : 'M'}${x(i)},${y(p.value)}`).join('');
             make(svg, 'path', { d: `${path}L${x(points.length - 1)},${base}L${x(0)},${base}Z`, class: 'area' });
-            make(svg, 'path', { d: path, class: 'line' });
+            make(svg, 'path', { d: path, class: 'line', pathLength: 1 });
         } else {
             const w = Math.max(1, Math.min(24, band - 2));
             points.forEach((point, i) => {
                 const h = base - y(point.value);
                 const r = Math.min(4, w / 2, h);
-                marks.push(h > 0 ? make(svg, 'path', { d: `M${x(i) - w / 2},${base}v${r - h}q0,${-r} ${r},${-r}h${w - 2 * r}q${r},0 ${r},${r}v${h - r}Z`, class: 'bar' }) : null);
+                marks.push(h > 0 ? make(svg, 'path', { d: `M${x(i) - w / 2},${base}v${r - h}q0,${-r} ${r},${-r}h${w - 2 * r}q${r},0 ${r},${r}v${h - r}Z`, class: 'bar', style: `animation-delay: ${Math.round(i / points.length * 350)}ms` }) : null);
             });
         }
         // Seul le plus haut point porte sa valeur ; les autres se lisent au survol ou dans le tableau.
@@ -143,14 +143,23 @@
 
     document.querySelectorAll('[data-chart]').forEach((box) => {
         box.points = JSON.parse(box.dataset.points);
-        wire(box, box.dataset.chart, 'bar', (type) => draw(box, type));
+        wire(box, box.dataset.chart, 'line', (type) => { box.classList.add('anim'); draw(box, type); });
         let width = box.clientWidth;
         new ResizeObserver(() => {
             if (box.clientWidth === width) return;
             width = box.clientWidth;
+            box.classList.remove('anim');
             draw(box, box.type);
         }).observe(box);
     });
+
+    // L'animation attend que le diagramme soit visible à l'écran.
+    const seen = new IntersectionObserver((entries) => entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add('in');
+        seen.unobserve(entry.target);
+    }), { threshold: 0.2 });
+    document.querySelectorAll('.viz').forEach((card) => seen.observe(card));
 
     document.querySelectorAll('[data-donut]').forEach((donut) => {
         wire(donut, donut.dataset.donut, 'donut', (type) => donut.classList.toggle('as-bars', type === 'bar'));
