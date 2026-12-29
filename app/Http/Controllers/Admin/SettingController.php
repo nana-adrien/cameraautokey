@@ -4,68 +4,62 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Models\Setting;
+use App\Support\GoogleMaps;
+use App\Support\TelegramConfig;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Lang;
 use Illuminate\View\View;
 
 class SettingController extends Controller
 {
-    public const LABELS = [
-        'company_name' => 'Nom de l’entreprise',
-        'phone' => 'Téléphone principal',
-        'phone_secondary' => 'Téléphone secondaire (Yaoundé ou autre agence)',
-        'email' => 'E-mail de contact',
-        'whatsapp' => 'Numéro WhatsApp (format international, sans +)',
-        'address' => 'Adresse de la boutique Camer Auto Key',
-        'garage_name' => 'Nom du garage',
-        'garage_phone' => 'Téléphone du garage',
-        'garage_whatsapp' => 'WhatsApp du garage (format international, sans +)',
-        'shop_lat' => 'Boutique Camer Auto Key — latitude GPS (ex. 4.0614)',
-        'shop_lng' => 'Boutique Camer Auto Key — longitude GPS (ex. 9.7347)',
-        'shop_maps_url' => 'Boutique Camer Auto Key — lien de la fiche Google Maps',
-        'garage_address' => 'Adresse du garage',
-        'garage_hours' => 'Horaires du garage',
-        'garage_lat' => 'Garage — latitude GPS',
-        'garage_lng' => 'Garage — longitude GPS',
-        'garage_maps_url' => 'Garage — lien de la fiche Google Maps',
-        'opening_hours' => 'Horaires d’ouverture de l’atelier',
-        'social_facebook' => 'Lien Facebook',
-        'social_tiktok' => 'Lien TikTok',
-        'social_youtube' => 'Lien YouTube',
-        'social_instagram' => 'Lien Instagram',
-        'hero_title' => 'Titre de la page d’accueil',
-        'hero_subtitle' => 'Sous-titre de la page d’accueil',
+    /** Réglages du formulaire, regroupés par section de la page. */
+    public const GROUPS = [
+        'shop' => ['company_name', 'phone', 'phone_secondary', 'email', 'whatsapp', 'address', 'opening_hours'],
+        'garage' => ['garage_name', 'garage_phone', 'garage_email', 'garage_whatsapp', 'garage_address', 'garage_hours'],
+        'shop_map' => [
+            'shop_lat', 'shop_lng', 'shop_maps_url', 'shop_map_embed',
+            'shop_street_enabled', 'shop_street_test', 'shop_street_url', 'shop_street_lat', 'shop_street_lng', 'shop_street_heading', 'shop_street_pitch',
+        ],
+        'garage_map' => [
+            'garage_lat', 'garage_lng', 'garage_maps_url', 'garage_map_embed',
+            'garage_street_enabled', 'garage_street_test', 'garage_street_url', 'garage_street_lat', 'garage_street_lng', 'garage_street_heading', 'garage_street_pitch',
+        ],
+        'social' => ['social_facebook', 'social_tiktok', 'social_youtube', 'social_instagram'],
+        'home' => ['hero_title', 'hero_subtitle'],
     ];
+
+    /** Réglages affichés sous forme de case à cocher. */
+    public const SWITCHES = ['shop_street_enabled', 'shop_street_test', 'garage_street_enabled', 'garage_street_test'];
 
     public function edit(): View
     {
         return view('admin.settings', [
+            'groups' => self::GROUPS,
+            'switches' => self::SWITCHES,
             'values' => Setting::all_values(),
             'englishValues' => Setting::query()->whereIn('key', Setting::TRANSLATABLE)->pluck('value_en', 'key')->all(),
-            'labels' => collect(self::LABELS)->map(fn (string $label, string $key): string => Lang::hasForLocale("admin.settings.labels.$key") ? __("admin.settings.labels.$key") : $label)->all(),
+            'telegram' => [
+                'enabled' => TelegramConfig::enabled(),
+                'chat_id' => TelegramConfig::chatId(),
+                'has_token' => TelegramConfig::token() !== '',
+                'has_stored_token' => TelegramConfig::hasStoredToken(),
+                'configured' => TelegramConfig::configured(),
+            ],
         ]);
     }
 
     public function update(Request $request): RedirectResponse
     {
-        $rules = array_fill_keys(array_keys(self::LABELS), ['nullable', 'string', 'max:300']);
-        $rules['email'] = ['required', 'email'];
-        $rules['company_name'] = ['required', 'string', 'max:100'];
-        foreach (['shop_lat', 'garage_lat'] as $key) {
-            $rules[$key] = ['nullable', 'numeric', 'between:-90,90'];
-        }
-        foreach (['shop_lng', 'garage_lng'] as $key) {
-            $rules[$key] = ['nullable', 'numeric', 'between:-180,180'];
-        }
-        $rules['garage_maps_url'] = ['nullable', 'url', 'max:300'];
-        $rules['shop_maps_url'] = ['nullable', 'url', 'max:300'];
-
-        foreach (Setting::TRANSLATABLE as $key) {
-            $rules['en.'.$key] = ['nullable', 'string', 'max:300'];
+        foreach (['shop', 'garage'] as $place) {
+            $this->readGoogleMapsFields($request, $place);
         }
 
-        $validated = $request->validate($rules);
+        $validated = $request->validate($this->rules(), [
+            'shop_map_embed.regex' => __('admin.settings.embed_invalid'),
+            'garage_map_embed.regex' => __('admin.settings.embed_invalid'),
+            'shop_street_url.regex' => __('admin.settings.street_invalid'),
+            'garage_street_url.regex' => __('admin.settings.street_invalid'),
+        ], (array) __('admin.settings.labels'));
         $english = $validated['en'] ?? [];
         unset($validated['en']);
 
@@ -80,5 +74,64 @@ class SettingController extends Controller
         }
 
         return back()->with('success', __('admin.settings.saved'));
+    }
+
+    /**
+     * Accepte le code <iframe> de Google Maps, et déduit la position et l'orientation
+     * quand on colle un simple lien Street View.
+     */
+    private function readGoogleMapsFields(Request $request, string $place): void
+    {
+        foreach (["{$place}_map_embed", "{$place}_street_url"] as $key) {
+            if ($request->has($key) && is_string($request->input($key))) {
+                $request->merge([$key => GoogleMaps::embedUrl($request->input($key))]);
+            }
+        }
+
+        $streetUrl = $request->input("{$place}_street_url");
+        $panorama = is_string($streetUrl) ? GoogleMaps::panorama($streetUrl) : null;
+
+        if ($panorama !== null) {
+            $request->merge([
+                "{$place}_street_url" => null,
+                "{$place}_street_lat" => $panorama['lat'],
+                "{$place}_street_lng" => $panorama['lng'],
+                "{$place}_street_heading" => $panorama['heading'],
+                "{$place}_street_pitch" => $panorama['pitch'],
+            ]);
+        }
+    }
+
+    /** @return array<string, array<int, string>> */
+    private function rules(): array
+    {
+        $rules = array_fill_keys(array_merge(...array_values(self::GROUPS)), ['nullable', 'string', 'max:300']);
+        $rules['email'] = ['required', 'email'];
+        $rules['garage_email'] = ['nullable', 'email'];
+        $rules['company_name'] = ['required', 'string', 'max:100'];
+
+        foreach (['shop', 'garage'] as $place) {
+            foreach (["{$place}_lat", "{$place}_street_lat"] as $key) {
+                $rules[$key] = ['nullable', 'numeric', 'between:-90,90'];
+            }
+            foreach (["{$place}_lng", "{$place}_street_lng"] as $key) {
+                $rules[$key] = ['nullable', 'numeric', 'between:-180,180'];
+            }
+            $rules["{$place}_maps_url"] = ['nullable', 'url:http,https', 'max:300'];
+            $rules["{$place}_map_embed"] = ['nullable', 'string', 'max:2000', 'regex:'.GoogleMaps::EMBED_PATTERN];
+            $rules["{$place}_street_url"] = ['nullable', 'string', 'max:2000', 'regex:'.GoogleMaps::EMBED_PATTERN];
+            $rules["{$place}_street_heading"] = ['nullable', 'numeric', 'between:0,360'];
+            $rules["{$place}_street_pitch"] = ['nullable', 'numeric', 'between:-90,90'];
+        }
+
+        foreach (self::SWITCHES as $key) {
+            $rules[$key] = ['sometimes', 'in:0,1'];
+        }
+
+        foreach (Setting::TRANSLATABLE as $key) {
+            $rules['en.'.$key] = ['nullable', 'string', 'max:300'];
+        }
+
+        return $rules;
     }
 }

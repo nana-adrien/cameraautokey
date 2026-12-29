@@ -9,7 +9,7 @@
     <link rel="apple-touch-icon" href="{{ asset('images/logo-camer-auto-key-160.png') }}">
     <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@500;600;700;800;900&family=Barlow+Condensed:wght@700;800;900&family=DM+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
     @include('partials.theme-init')
-    <link rel="stylesheet" href="{{ asset('css/admin.css') }}?v=7">
+    <link rel="stylesheet" href="{{ asset('css/admin.css') }}?v=8">
 </head>
 <body>
 <div class="app">
@@ -35,7 +35,11 @@
         <a href="{{ route('admin.job-offers.index') }}" @class(['active' => request()->routeIs('admin.job-offers.*')])>💼 {{ __('admin.layout.job_offers') }} @if (\App\Services\DemoFeatures::isLocked('recruitment'))<span class="soon">{{ __('admin.layout.soon') }}</span>@endif</a>
 
         <div class="group">{{ __('admin.layout.configuration') }}</div>
+        @can('manage-configuration')
         <a href="{{ route('admin.settings.edit') }}" @class(['active' => request()->routeIs('admin.settings.*')])>⚙️ {{ __('admin.layout.settings') }} @if (\App\Services\DemoFeatures::isLocked('settings_admin'))<span class="soon">{{ __('admin.layout.soon') }}</span>@endif</a>
+        <a href="{{ route('admin.users.index') }}" @class(['active' => request()->routeIs('admin.users.*')])>👥 {{ __('admin.layout.users') }} @if (\App\Services\DemoFeatures::isLocked('settings_admin'))<span class="soon">{{ __('admin.layout.soon') }}</span>@endif</a>
+        @endcan
+        <a href="{{ route('admin.account.edit') }}" @class(['active' => request()->routeIs('admin.account.*')])>👤 {{ __('admin.layout.account') }}</a>
         <a href="{{ route('home') }}" target="_blank">🌐 {{ __('admin.layout.view_site') }}</a>
     </aside>
 
@@ -58,6 +62,9 @@
         <div class="content">
             @if (session('success'))
                 <div class="alert alert-success">✔ {{ session('success') }}</div>
+            @endif
+            @if (session('error'))
+                <div class="alert alert-error">{{ session('error') }}</div>
             @endif
             @if ($errors->any())
                 <div class="alert alert-error">{{ __('admin.layout.fix_errors') }}</div>

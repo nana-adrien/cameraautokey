@@ -150,6 +150,7 @@
     <div class="health-items">
         <span>{{ __('admin.dashboard.telegram') }}
             @if ($telegram['locked'])<span class="pill pill-amber">{{ __('admin.dashboard.telegram_locked') }}</span>
+            @elseif ($telegram['configured'] && ! $telegram['enabled'])<span class="pill pill-gray">{{ __('admin.dashboard.telegram_off') }}</span>
             @elseif ($telegram['configured'])<span class="pill pill-green">{{ __('admin.dashboard.telegram_active') }}</span>
             @else<span class="pill pill-red">{{ __('admin.dashboard.telegram_missing') }}</span>@endif
         </span>
@@ -159,7 +160,7 @@
         </span>
     </div>
     @if (! $telegram['configured'] && ! $telegram['locked'])
-        <p class="tg-help">{!! __('admin.dashboard.telegram_help') !!}</p>
+        <p class="tg-help">{{ __('admin.dashboard.telegram_help') }} @can('manage-configuration')<a href="{{ route('admin.settings.edit') }}#telegram"><u>{{ __('admin.dashboard.telegram_configure') }}</u></a>@endcan</p>
     @endif
 </div>
 @endsection

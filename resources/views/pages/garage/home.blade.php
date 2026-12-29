@@ -161,7 +161,9 @@
                 'lat' => $settings['garage_lat'],
                 'lng' => $settings['garage_lng'],
                 'mapsUrl' => $settings['garage_maps_url'],
-                'streetView' => config('streetview.garage'),
+                'mapEmbed' => $settings['garage_map_embed'],
+                'email' => $settings['garage_email'],
+                'streetView' => \App\Models\Setting::streetView('garage'),
             ])
         </div>
     </div>

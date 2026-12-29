@@ -8,9 +8,11 @@ use App\Models\JobApplication;
 use App\Models\Order;
 use App\Models\Service;
 use App\Models\Setting;
+use App\Models\User;
 use App\Support\Garage;
 use Illuminate\Pagination\Paginator;
 use Illuminate\Support\Carbon;
+use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\Facades\View;
 use Illuminate\Support\ServiceProvider;
 
@@ -25,6 +27,9 @@ class AppServiceProvider extends ServiceProvider
     {
         Carbon::setLocale(config('app.locale'));
         Paginator::defaultView('partials.pagination');
+
+        // Paramètres et utilisateurs : réservés au rôle « administrateur ».
+        Gate::define('manage-configuration', fn (User $user): bool => $user->isAdministrator());
 
         View::composer('layouts.site', function ($view) {
             $view->with([

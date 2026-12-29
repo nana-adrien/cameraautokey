@@ -15,7 +15,9 @@ class AuthController extends Controller
 {
     public function showLogin(): View|RedirectResponse
     {
-        if (Auth::user()?->is_admin) {
+        if (Auth::user()?->canAccessAdmin()) {
+            session()->reflash();
+
             return redirect()->route('admin.dashboard');
         }
 
@@ -37,13 +39,18 @@ class AuthController extends Controller
             ]);
         }
 
-        if (! Auth::attempt($credentials + ['is_admin' => true], $request->boolean('remember'))) {
+        if (! Auth::attempt($credentials + [
+            'is_admin' => true,
+            'is_active' => true,
+            'verified' => fn ($query) => $query->whereNotNull('email_verified_at'),
+        ], $request->boolean('remember'))) {
             RateLimiter::hit($throttleKey, 60);
 
             throw ValidationException::withMessages(['email' => __('admin.login.failed')]);
         }
 
         RateLimiter::clear($throttleKey);
+        Auth::user()->forceFill(['last_login_at' => now()])->save();
         $request->session()->regenerate();
 
         return redirect()->intended(route('admin.dashboard'));

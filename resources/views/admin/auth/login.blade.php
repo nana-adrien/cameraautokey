@@ -9,7 +9,7 @@
     <link rel="apple-touch-icon" href="{{ asset('images/logo-camer-auto-key-160.png') }}">
     <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@500;600;700;800;900&family=Barlow+Condensed:wght@700;800;900&family=DM+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
     @include('partials.theme-init')
-    <link rel="stylesheet" href="{{ asset('css/admin.css') }}?v=7">
+    <link rel="stylesheet" href="{{ asset('css/admin.css') }}?v=8">
 </head>
 <body>
 <div class="login-page">
@@ -20,6 +20,8 @@
             <h1 style="font-size:1.4rem">CAMER AUTO KEY</h1>
             <p class="muted" style="margin:4px 0 0">{{ __('admin.login.subtitle') }}</p>
         </div>
+        @if (session('success'))<div class="alert alert-success" style="margin:0">{{ session('success') }}</div>@endif
+        @if (session('error'))<div class="alert alert-error" style="margin:0">{{ session('error') }}</div>@endif
         <div class="field">
             <label for="email">{{ __('admin.orders.email') }}</label>
             <input id="email" type="email" name="email" value="{{ old('email') }}" required autofocus autocomplete="username">
@@ -31,6 +33,7 @@
         </div>
         <label class="switch"><input type="checkbox" name="remember" value="1"> {{ __('admin.login.remember') }}</label>
         <button class="btn btn-primary" style="justify-content:center;padding:12px">{{ __('admin.login.submit') }}</button>
+        <a href="{{ route('admin.password.request') }}" style="text-align:center;font-size:.88rem;font-weight:700">{{ __('admin.account.forgot') }}</a>
         <a href="{{ route('home') }}" class="muted" style="text-align:center;font-size:.88rem">{{ __('admin.login.back') }}</a>
         <div style="display:flex;justify-content:center">@include('partials.theme-toggle')</div>
     </form>

@@ -85,7 +85,19 @@ Route::prefix('admin')->name('admin.')->group(function () {
     Route::get('/login', [Admin\AuthController::class, 'showLogin'])->name('login');
     Route::post('/login', [Admin\AuthController::class, 'login'])->name('login.attempt');
 
-    Route::middleware('admin')->group(function () {
+    // Liens reçus par e-mail
+    Route::middleware(['signed', 'throttle:20,1'])->group(function () {
+        Route::get('/invitation/{user}', [Admin\AccountController::class, 'showInvitation'])->name('invitation.show');
+        Route::post('/invitation/{user}', [Admin\AccountController::class, 'acceptInvitation'])->name('invitation.accept');
+        Route::get('/email/{user}', [Admin\AccountController::class, 'confirmEmail'])->name('email.confirm');
+    });
+    Route::get('/forgot-password', [Admin\AccountController::class, 'showForgotPassword'])->name('password.request');
+    Route::post('/forgot-password', [Admin\AccountController::class, 'sendResetLink'])->middleware('throttle:5,1')->name('password.email');
+    Route::get('/reset-password/{token}', [Admin\AccountController::class, 'showResetPassword'])->name('password.reset');
+    Route::post('/reset-password', [Admin\AccountController::class, 'resetPassword'])->middleware('throttle:10,1')->name('password.update');
+
+    // auth.session : changer de mot de passe déconnecte les autres appareils.
+    Route::middleware(['admin', 'auth.session'])->group(function () {
         Route::post('/logout', [Admin\AuthController::class, 'logout'])->name('logout');
         Route::get('/', Admin\DashboardController::class)->name('dashboard');
         Route::get('/analytics', Admin\AnalyticsController::class)->middleware('feature:analytics')->name('analytics');
@@ -107,7 +119,18 @@ Route::prefix('admin')->name('admin.')->group(function () {
             Route::get('/applications/{application}/cv', [Admin\JobApplicationController::class, 'cv'])->name('applications.cv');
         });
 
-        Route::get('/settings', [Admin\SettingController::class, 'edit'])->middleware('feature:settings_admin')->name('settings.edit');
-        Route::put('/settings', [Admin\SettingController::class, 'update'])->middleware('feature:settings_admin')->name('settings.update');
+        Route::get('/account', [Admin\AccountController::class, 'edit'])->name('account.edit');
+        Route::put('/account', [Admin\AccountController::class, 'update'])->name('account.update');
+
+        Route::middleware(['feature:settings_admin', 'can:manage-configuration'])->group(function () {
+            Route::get('/settings', [Admin\SettingController::class, 'edit'])->name('settings.edit');
+            Route::put('/settings', [Admin\SettingController::class, 'update'])->name('settings.update');
+            Route::put('/settings/telegram', [Admin\TelegramSettingController::class, 'update'])->name('settings.telegram.update');
+            Route::post('/settings/telegram/test', [Admin\TelegramSettingController::class, 'test'])->middleware('throttle:10,1')->name('settings.telegram.test');
+            Route::post('/settings/telegram/detect', [Admin\TelegramSettingController::class, 'detect'])->middleware('throttle:10,1')->name('settings.telegram.detect');
+
+            Route::resource('users', Admin\UserController::class)->except('show');
+            Route::post('/users/{user}/resend', [Admin\UserController::class, 'resend'])->middleware('throttle:10,1')->name('users.resend');
+        });
     });
 });

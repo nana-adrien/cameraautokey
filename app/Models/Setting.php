@@ -17,15 +17,34 @@ class Setting extends Model
         'garage_name' => '3K AUTO SERVICES SARL',
         'garage_phone' => '+237 678 12 00 47',
         'garage_whatsapp' => '237678120047',
+        'garage_email' => '',
         // Localisation (coordonnées GPS décimales : latitude, longitude)
         'shop_lat' => '4.0494763',
         'shop_lng' => '9.7013123',
         'shop_maps_url' => 'https://maps.google.com/?cid=13981568319697940457',
+        // Vue 360° de TEST (Akwa, à environ 700 m de la boutique) : à remplacer dans l'administration.
+        'shop_map_embed' => '',
+        'shop_street_enabled' => '1',
+        'shop_street_test' => '1',
+        'shop_street_url' => '',
+        'shop_street_lat' => '4.0485',
+        'shop_street_lng' => '9.6950',
+        'shop_street_heading' => '326',
+        'shop_street_pitch' => '0',
         'garage_address' => 'Ndogsimbi, derrière l’agence Overline Voyages, Douala 5e',
         'garage_hours' => 'Ouvert de 8h00 à 17h30',
         'garage_lat' => '4.061387',
         'garage_lng' => '9.7346894',
         'garage_maps_url' => 'https://maps.google.com/?cid=15614242871044277534',
+        // Aucune photo 360° n'existe autour de Ndogsimbi : on réutilise la vue de test d'Akwa.
+        'garage_map_embed' => '',
+        'garage_street_enabled' => '1',
+        'garage_street_test' => '1',
+        'garage_street_url' => '',
+        'garage_street_lat' => '4.0485',
+        'garage_street_lng' => '9.6950',
+        'garage_street_heading' => '326',
+        'garage_street_pitch' => '0',
         'opening_hours' => 'Ouvert de 8h00 à 18h00',
         'social_facebook' => 'https://www.facebook.com/camerautokeyy/',
         'social_tiktok' => '',
@@ -34,6 +53,9 @@ class Setting extends Model
         'hero_title' => 'Clé perdue, abîmée ou en un seul exemplaire ?',
         'hero_subtitle' => 'Passez sans rendez-vous à la boutique, ou faites venir un technicien.',
     ];
+
+    /** Réglages internes : jamais mis en cache ni transmis aux pages du site. */
+    public const PRIVATE_KEYS = ['telegram_enabled', 'telegram_bot_token', 'telegram_chat_id'];
 
     /** Réglages dont le texte se traduit (champ EN dans l'administration). */
     public const TRANSLATABLE = ['address', 'garage_address', 'garage_hours', 'opening_hours', 'hero_title', 'hero_subtitle'];
@@ -57,14 +79,43 @@ class Setting extends Model
     /** @return array<string, string> */
     public static function all_values(): array
     {
-        return Cache::rememberForever('settings', function () {
-            return array_merge(self::DEFAULTS, static::query()->pluck('value', 'key')->filter()->all());
+        $stored = Cache::rememberForever('settings', function () {
+            return static::query()->whereNotIn('key', self::PRIVATE_KEYS)->pluck('value', 'key')->filter(fn ($value) => filled($value))->all();
         });
+
+        return array_merge(self::DEFAULTS, $stored);
     }
 
     public static function get(string $key): string
     {
         return (string) (self::all_values()[$key] ?? '');
+    }
+
+    /** Réglage interne (voir PRIVATE_KEYS), lu directement en base. */
+    public static function private(string $key): string
+    {
+        return (string) static::query()->where('key', $key)->value('value');
+    }
+
+    /**
+     * Vue Street View d'une adresse, pour partials/location-card.
+     *
+     * @param  'shop'|'garage'  $place
+     * @return array{enabled: bool, test: bool, embed_url: string, lat: string, lng: string, heading: string, pitch: string}
+     */
+    public static function streetView(string $place): array
+    {
+        $values = self::all_values();
+
+        return [
+            'enabled' => $values["{$place}_street_enabled"] === '1',
+            'test' => $values["{$place}_street_test"] === '1',
+            'embed_url' => $values["{$place}_street_url"],
+            'lat' => $values["{$place}_street_lat"],
+            'lng' => $values["{$place}_street_lng"],
+            'heading' => $values["{$place}_street_heading"],
+            'pitch' => $values["{$place}_street_pitch"],
+        ];
     }
 
     /**

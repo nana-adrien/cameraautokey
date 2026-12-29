@@ -4,6 +4,7 @@
     // Entreprise affichée : elle choisit la barre du haut, le logo, le menu et l'icône d'onglet.
     $isGarage = \App\Support\Garage::isCurrent(request());
     $barPhone = $isGarage ? $settings['garage_phone'] : $settings['phone'];
+    $barEmail = $isGarage && $settings['garage_email'] ? $settings['garage_email'] : $settings['email'];
 @endphp
 <!DOCTYPE html>
 <html lang="{{ app()->getLocale() }}-CM">
@@ -156,7 +157,7 @@
                     @if ($settings['phone_secondary'])
                         <li><i class="fas fa-phone-alt"></i><a href="tel:{{ $telBe }}">{{ $settings['phone_secondary'] }}</a></li>
                     @endif
-                    <li><i class="fas fa-envelope"></i><a href="mailto:{{ $settings['email'] }}">{{ $settings['email'] }}</a></li>
+                    <li><i class="fas fa-envelope"></i><a href="mailto:{{ $barEmail }}">{{ $barEmail }}</a></li>
                     <li><i class="fas fa-map-marker-alt"></i><span>{{ $settings['address'] }}</span></li>
                 </ul>
                 <p style="margin:16px 0 0">{{ __('common.footer.newsletter') }}</p>

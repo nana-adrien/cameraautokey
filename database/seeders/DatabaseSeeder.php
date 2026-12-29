@@ -27,10 +27,14 @@ class DatabaseSeeder extends Seeder
             throw new \RuntimeException('ADMIN_PASSWORD doit être défini hors développement local.');
         }
 
-        User::updateOrCreate(
+        $admin = User::updateOrCreate(
             ['email' => env('ADMIN_EMAIL', 'admin@cameraautokey.fr')],
-            ['name' => 'Administrateur', 'password' => $adminPassword, 'is_admin' => true],
+            ['name' => 'Administrateur', 'password' => $adminPassword, 'is_admin' => true, 'role' => User::ROLE_ADMIN, 'is_active' => true],
         );
+
+        if (! $admin->hasVerifiedEmail()) {
+            $admin->markEmailAsVerified();
+        }
 
         $this->seedServices();
         $this->seedBrands();

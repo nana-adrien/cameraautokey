@@ -5,7 +5,10 @@ namespace App\Services;
 use App\Models\ContactMessage;
 use App\Models\JobApplication;
 use App\Models\Order;
+use App\Models\Setting;
 use App\Support\Money;
+use App\Support\TelegramConfig;
+use Illuminate\Http\Client\ConnectionException;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Storage;
@@ -15,7 +18,7 @@ class TelegramNotifier
 {
     public function sendOrder(Order $order): void
     {
-        if (! $this->configured() || DemoFeatures::isLocked('telegram')) {
+        if (! $this->active()) {
             return;
         }
 
@@ -38,7 +41,7 @@ class TelegramNotifier
 
     public function sendContactMessage(ContactMessage $message): void
     {
-        if (! $this->configured() || DemoFeatures::isLocked('telegram') || $message->type === 'newsletter') {
+        if (! $this->active() || $message->type === 'newsletter') {
             return;
         }
 
@@ -61,7 +64,7 @@ class TelegramNotifier
 
     public function sendJobApplication(JobApplication $application): void
     {
-        if (! $this->configured() || DemoFeatures::isLocked('telegram')) {
+        if (! $this->active()) {
             return;
         }
 
@@ -79,6 +82,60 @@ class TelegramNotifier
                 $this->sendText($caption, 'admin.applications.show', $application);
             }
         });
+    }
+
+    /**
+     * Message d'essai envoyé depuis les paramètres.
+     *
+     * @throws \RuntimeException avec l'explication de Telegram, sans le jeton
+     */
+    public function sendTest(): void
+    {
+        $this->call('sendMessage', [
+            'chat_id' => $this->chatId(),
+            'text' => '✅ '.__('admin.telegram.test_message', ['company' => Setting::get('company_name')]),
+        ]);
+    }
+
+    /**
+     * Groupes, canaux et conversations où le bot a été vu récemment.
+     *
+     * @return array<int, array{id: string, title: string, type: string}>
+     *
+     * @throws \RuntimeException avec l'explication de Telegram, sans le jeton
+     */
+    public function recentChats(): array
+    {
+        return collect($this->call('getUpdates', ['limit' => 100])['result'] ?? [])
+            ->map(fn (array $update) => $update['my_chat_member']['chat'] ?? $update['channel_post']['chat'] ?? $update['message']['chat'] ?? null)
+            ->filter()
+            ->unique('id')
+            ->map(fn (array $chat): array => [
+                'id' => (string) $chat['id'],
+                'title' => $chat['title'] ?? trim(($chat['first_name'] ?? '').' '.($chat['last_name'] ?? '')),
+                'type' => $chat['type'],
+            ])
+            ->values()
+            ->all();
+    }
+
+    /**
+     * @param  array<string, mixed>  $payload
+     * @return array<string, mixed>
+     */
+    private function call(string $method, array $payload): array
+    {
+        try {
+            $response = Http::timeout(15)->post($this->url($method), $payload);
+        } catch (ConnectionException $e) {
+            throw new \RuntimeException($this->redact($e->getMessage()));
+        }
+
+        if ($response->failed()) {
+            throw new \RuntimeException((string) ($response->json('description') ?? 'HTTP '.$response->status()));
+        }
+
+        return (array) $response->json();
     }
 
     /**
@@ -224,19 +281,19 @@ class TelegramNotifier
         return 'https://api.telegram.org/bot'.$this->token().'/'.$method;
     }
 
-    private function configured(): bool
+    private function active(): bool
     {
-        return $this->token() !== '' && $this->chatId() !== '';
+        return TelegramConfig::enabled() && TelegramConfig::configured() && ! DemoFeatures::isLocked('telegram');
     }
 
     private function token(): string
     {
-        return (string) config('services.telegram.bot_token');
+        return TelegramConfig::token();
     }
 
     private function chatId(): string
     {
-        return (string) config('services.telegram.chat_id');
+        return TelegramConfig::chatId();
     }
 
     private function escape(?string $value): string

@@ -8,9 +8,10 @@ use Symfony\Component\HttpFoundation\Response;
 
 class EnsureUserIsAdmin
 {
+    /** Vérifié à chaque page : un compte désactivé perd l'accès immédiatement. */
     public function handle(Request $request, Closure $next): Response
     {
-        if (! $request->user()?->is_admin) {
+        if (! $request->user()?->canAccessAdmin()) {
             return redirect()->route('admin.login');
         }
 

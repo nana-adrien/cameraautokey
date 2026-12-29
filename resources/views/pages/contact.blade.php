@@ -67,7 +67,9 @@
                     'lat' => $settings['shop_lat'],
                     'lng' => $settings['shop_lng'],
                     'mapsUrl' => $settings['shop_maps_url'],
-                    'streetView' => config('streetview.shop'),
+                    'mapEmbed' => $settings['shop_map_embed'],
+                    'email' => $settings['email'],
+                    'streetView' => \App\Models\Setting::streetView('shop'),
                 ])
                 @include('partials.location-card', [
                     'name' => $settings['garage_name'],
@@ -78,7 +80,9 @@
                     'lat' => $settings['garage_lat'],
                     'lng' => $settings['garage_lng'],
                     'mapsUrl' => $settings['garage_maps_url'],
-                    'streetView' => config('streetview.garage'),
+                    'mapEmbed' => $settings['garage_map_embed'],
+                    'email' => $settings['garage_email'],
+                    'streetView' => \App\Models\Setting::streetView('garage'),
                 ])
             </div>
         @endif

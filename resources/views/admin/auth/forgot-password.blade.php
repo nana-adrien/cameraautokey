@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="{{ app()->getLocale() }}">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noindex">
+    <title>{{ __('admin.login.title') }}</title>
+    <link rel="icon" type="image/png" href="{{ asset('images/favicon-64.png') }}">
+    <link rel="apple-touch-icon" href="{{ asset('images/logo-camer-auto-key-160.png') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@500;600;700;800;900&family=Barlow+Condensed:wght@700;800;900&family=DM+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+    @include('partials.theme-init')
+    <link rel="stylesheet" href="{{ asset('css/admin.css') }}?v=8">
+</head>
+<body>
+<div class="login-page">
+    <form method="POST" action="{{ route('admin.password.email') }}" class="login-card form">
+        @csrf
+        <div style="text-align:center">
+            <img src="{{ asset('images/logo-camer-auto-key-160.png') }}" alt="CAMER AUTO KEY" width="76" height="76" class="login-logo">
+            <h1 style="font-size:1.4rem">{{ __('admin.account.forgot') }}</h1>
+            <p class="muted" style="margin:4px 0 0">{{ __('admin.account.forgot_intro') }}</p>
+        </div>
+        @if (session('success'))<div class="alert alert-success" style="margin:0">{{ session('success') }}</div>@endif
+        @if (session('error'))<div class="alert alert-error" style="margin:0">{{ session('error') }}</div>@endif
+        <div class="field">
+            <label for="email">{{ __('admin.login.email') }}</label>
+            <input id="email" type="email" name="email" value="{{ old('email') }}" required autofocus autocomplete="username">
+            @error('email')<div class="err">{{ $message }}</div>@enderror
+        </div>
+        <button class="btn btn-primary" style="justify-content:center;padding:12px">{{ __('admin.account.send_link') }}</button>
+        <a href="{{ route('admin.login') }}" class="muted" style="text-align:center;font-size:.88rem">{{ __('admin.account.back_to_login') }}</a>
+        <div style="display:flex;justify-content:center">@include('partials.theme-toggle')</div>
+    </form>
+</div>
+<script src="{{ asset('js/theme.js') }}?v=1"></script>
+</body>
+</html>
