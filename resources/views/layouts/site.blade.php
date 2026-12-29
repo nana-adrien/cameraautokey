@@ -171,7 +171,11 @@
         <span><i class="fas fa-map-marker-alt"></i>{{ __($isGarage ? 'common.footer.trust_area_garage' : 'common.footer.trust_area') }}</span>
         <span><i class="fas fa-star"></i>{{ __('common.footer.trust_clients') }}</span>
     </div>
-    <div class="ft-copy">© Copyright {{ date('Y') }} {{ $settings[$isGarage ? 'garage_name' : 'company_name'] }} — {{ __('common.footer.rights') }} · <a href="{{ \App\Support\Garage::sharedRoute('legal') }}">{{ __('common.footer.legal') }}</a></div>
+    <div class="ft-copy">© Copyright {{ date('Y') }} {{ $settings[$isGarage ? 'garage_name' : 'company_name'] }} — {{ __('common.footer.rights') }} · <a href="{{ \App\Support\Garage::sharedRoute('legal') }}">{{ __('common.footer.legal') }}</a>
+        @if (config('app.author.name'))
+            <div style="margin-top:6px">Powered by @if (config('app.author.url'))<a href="{{ config('app.author.url') }}" target="_blank" rel="noopener" style="color:#9db7ff;font-weight:600">{{ config('app.author.name') }}</a>@else{{ config('app.author.name') }}@endif</div>
+        @endif
+    </div>
 </footer>
 
 @if ($barWhatsapp = $settings[$isGarage ? 'garage_whatsapp' : 'whatsapp'])

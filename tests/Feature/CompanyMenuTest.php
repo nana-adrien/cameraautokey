@@ -148,6 +148,18 @@ class CompanyMenuTest extends TestCase
         }
     }
 
+    public function test_footer_credits_the_configured_author_on_both_sites(): void
+    {
+        config(['app.author' => ['name' => 'Studio Test', 'url' => 'https://studio.example/']]);
+
+        foreach ([route('home'), route('garage')] as $url) {
+            $this->get($url)->assertSee('href="https://studio.example/"', false)->assertSeeInOrder(['Powered by', 'Studio Test']);
+        }
+
+        config(['app.author.name' => '']);
+        $this->get(route('home'))->assertDontSee('Powered by');
+    }
+
     public function test_garage_has_its_own_faq_page(): void
     {
         $this->get(route('garage.faq'))->assertOk()->assertSee('Où se trouve le garage')->assertSee('"@type":"FAQPage"', false);

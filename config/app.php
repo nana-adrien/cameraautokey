@@ -57,6 +57,12 @@ return [
     // Sous-domaine de l'administration (ex. console.camerautokey.com). Vide : /admin sur APP_URL.
     'admin_domain' => env('ADMIN_DOMAIN'),
 
+    // Mention « Powered by » du pied de page. Nom vide : mention masquée.
+    'author' => [
+        'name' => env('AUTHOR_NAME', 'Nana Adrien'),
+        'url' => env('AUTHOR_URL', 'https://nana-adrien-porfolio.vercel.app/'),
+    ],
+
     /*
     |--------------------------------------------------------------------------
     | Application Timezone
