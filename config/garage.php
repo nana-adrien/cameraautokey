@@ -11,6 +11,9 @@
 
 return [
 
+    // Domaine propre au garage (ex. 3kautoservices.com). Vide : /garage-3k-auto-services sur le site de la boutique.
+    'domain' => env('GARAGE_DOMAIN'),
+
     'hero_slides' => [
         ['f150-pont-elevateur.webp', '55% 55%'],
         ['mecanicien-capot-toyota.webp', '60% 45%'],

@@ -27,10 +27,10 @@ class Seo
         return array_filter([
             '@context' => 'https://schema.org',
             '@type' => ['Locksmith', 'AutomotiveBusiness'],
-            '@id' => url('/').'#camer-auto-key',
+            '@id' => route('home').'#camer-auto-key',
             'name' => $s['company_name'],
             'description' => __('seo.shop.description'),
-            'url' => url('/'),
+            'url' => route('home'),
             'logo' => asset('images/logo-camer-auto-key.png'),
             'image' => [asset(config('seo.og_image')), asset('images/photos/facade-camer-auto-key.webp')],
             'telephone' => self::phone($s['phone']),
@@ -84,16 +84,30 @@ class Seo
         ]);
     }
 
+    /** Nom du site affiché par Google : une fiche par domaine. */
+    public static function garageWebsite(): array
+    {
+        return [
+            '@context' => 'https://schema.org',
+            '@type' => 'WebSite',
+            '@id' => route('garage').'#website',
+            'name' => Setting::get('garage_name'),
+            'url' => route('garage'),
+            'inLanguage' => app()->getLocale() === 'fr' ? 'fr-CM' : 'en-CM',
+            'publisher' => ['@id' => route('garage').'#3k-auto-services'],
+        ];
+    }
+
     public static function website(): array
     {
         return [
             '@context' => 'https://schema.org',
             '@type' => 'WebSite',
-            '@id' => url('/').'#website',
+            '@id' => route('home').'#website',
             'name' => Setting::get('company_name'),
-            'url' => url('/'),
+            'url' => route('home'),
             'inLanguage' => app()->getLocale() === 'fr' ? 'fr-CM' : 'en-CM',
-            'publisher' => ['@id' => url('/').'#camer-auto-key'],
+            'publisher' => ['@id' => route('home').'#camer-auto-key'],
         ];
     }
 
@@ -103,7 +117,7 @@ class Seo
      */
     public static function breadcrumb(array $items, ?array $root = null): array
     {
-        $items = array_merge([$root ?? [__('common.nav.home'), url('/')]], $items);
+        $items = array_merge([$root ?? [__('common.nav.home'), route('home')]], $items);
 
         return [
             '@context' => 'https://schema.org',
@@ -125,7 +139,7 @@ class Seo
             'name' => $name,
             'description' => $description,
             'serviceType' => __('seo.service.service_type'),
-            'provider' => ['@id' => url('/').'#camer-auto-key'],
+            'provider' => ['@id' => route('home').'#camer-auto-key'],
             'areaServed' => self::areaServed(),
             'url' => url()->current(),
             'offers' => $priceFrom ? ['@type' => 'Offer', 'priceCurrency' => 'XAF', 'price' => $priceFrom, 'description' => __('seo.service.price_note')] : null,

@@ -23,6 +23,10 @@
 
 @push('jsonld')
 <script type="application/ld+json">{!! \App\Support\Seo::json(\App\Support\Seo::garage()) !!}</script>
+<script type="application/ld+json">{!! \App\Support\Seo::json(\App\Support\Seo::shop()) !!}</script>
+@if (\App\Support\Garage::domain())
+<script type="application/ld+json">{!! \App\Support\Seo::json(\App\Support\Seo::garageWebsite()) !!}</script>
+@endif
 <script type="application/ld+json">{!! \App\Support\Seo::json(\App\Support\Seo::faqFromArray(\App\Support\Garage::faqs())) !!}</script>
 @endpush
 
@@ -128,6 +132,7 @@
                 <li><i class="fas fa-check"></i> {{ __('garage.page.partner_3') }}</li>
                 <li><i class="fas fa-check"></i> {{ __('garage.page.partner_4') }}</li>
             </ul>
+            @include('partials.company-info', ['company' => 'shop', 'class' => 'on-dark'])
             <div class="hero-actions" style="margin:0">
                 <a href="{{ route('home') }}" class="btn-red"><i class="fas fa-key"></i> {{ __('garage.page.partner_discover', ['company' => $settings['company_name']]) }}</a>
                 <a href="{{ route('home') }}#form-area" class="btn-outline g-outline-light">{{ __('garage.page.partner_cta') }}</a>

@@ -895,3 +895,11 @@ input:focus-visible, select:focus-visible, textarea:focus-visible, button:focus-
   .nf-code { margin-bottom: 30px; }
 }
 @media (prefers-reduced-motion: reduce) { .nf-zero { animation: none; } }
+
+/* ─── Coordonnées de l'autre entreprise ─── */
+.company-info { list-style: none; display: grid; gap: 7px; margin: 12px 0; font-size: 13.5px; line-height: 1.45; }
+.company-info li { display: flex; gap: 9px; align-items: baseline; }
+.company-info i { width: 14px; text-align: center; color: var(--red); font-size: 12px; flex-shrink: 0; }
+.company-info a { font-weight: 700; }
+.company-info.on-dark { font-size: 15px; margin: 0 0 22px; }
+.company-info.on-dark i { color: #ffcf33; }

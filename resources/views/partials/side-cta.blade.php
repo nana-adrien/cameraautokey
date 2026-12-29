@@ -23,6 +23,7 @@
             <img src="{{ asset('images/logo-3k-auto-services.webp') }}" alt="" width="54" height="50" loading="lazy">
             <p style="font-size:13.5px;color:var(--muted)">{{ __('common.side.garage_text') }}</p>
         </div>
+        @include('partials.company-info', ['company' => 'garage'])
         <a href="{{ route('garage') }}" class="btn-outline" style="justify-content:center;width:100%;margin-top:10px"><i class="fas fa-wrench"></i> {{ __('common.side.garage_cta') }}</a>
     </x-sc>
 </div>

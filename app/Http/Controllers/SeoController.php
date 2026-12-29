@@ -5,16 +5,20 @@ namespace App\Http\Controllers;
 use App\Models\Brand;
 use App\Models\Service;
 use App\Support\Garage;
+use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 
 class SeoController extends Controller
 {
     /** Plan du site pour Google (pages publiques, services, marques). */
-    public function sitemap(): Response
+    public function sitemap(Request $request): Response
     {
+        $garageUrls = collect(Garage::slugs())
+            ->map(fn ($slug) => [route('garage.service', $slug), '0.8', 'monthly', null])
+            ->prepend([route('garage'), '0.9', 'monthly', null]);
+
         $urls = collect([
             [route('home'), '1.0', 'weekly', null],
-            [route('garage'), '0.9', 'monthly', null],
             [route('services.index'), '0.8', 'monthly', null],
             [route('brands.index'), '0.7', 'monthly', null],
             [route('contact'), '0.8', 'yearly', null],
@@ -27,7 +31,12 @@ class SeoController extends Controller
         ])
             ->merge(Service::active()->get()->map(fn (Service $s) => [route('services.show', $s), '0.8', 'monthly', $s->updated_at]))
             ->merge(Brand::active()->get()->map(fn (Brand $b) => [route('brands.show', $b), '0.6', 'monthly', $b->updated_at]))
-            ->merge(collect(Garage::slugs())->map(fn ($slug) => [route('garage.service', $slug), '0.8', 'monthly', null]));
+            ->when(Garage::domain() === null, fn ($shopUrls) => $shopUrls->merge($garageUrls));
+
+        // Chaque domaine a son propre plan : Google ignore les adresses d'un autre domaine.
+        if ($request->getHost() === Garage::domain()) {
+            $urls = $garageUrls;
+        }
 
         $xml = '<?xml version="1.0" encoding="UTF-8"?>'."\n".'<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'."\n";
         foreach ($urls as [$loc, $priority, $freq, $updated]) {

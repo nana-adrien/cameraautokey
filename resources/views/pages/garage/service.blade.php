@@ -69,6 +69,7 @@
             </x-sc>
             <x-sc icon="fas fa-key" title="{{ __('garage.service_page.key_title') }}" sub="{{ $settings['company_name'] }}">
                 <p style="font-size:13.5px;color:var(--muted);margin-bottom:10px">{{ __('garage.service_page.key_text') }}</p>
+                @include('partials.company-info', ['company' => 'shop'])
                 <a href="{{ route('home') }}" class="btn-outline" style="justify-content:center;width:100%"><i class="fas fa-key"></i> {{ __('garage.service_page.key_button') }}</a>
             </x-sc>
         </div>

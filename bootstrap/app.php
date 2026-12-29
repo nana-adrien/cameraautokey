@@ -2,6 +2,7 @@
 
 use App\Http\Middleware\EnsureFeatureIsUnlocked;
 use App\Http\Middleware\EnsureUserIsAdmin;
+use App\Http\Middleware\RedirectToCompanyDomain;
 use App\Http\Middleware\SeoRobotsHeader;
 use App\Http\Middleware\SetLocale;
 use App\Http\Middleware\TrackVisit;
@@ -25,6 +26,7 @@ return Application::configure(basePath: dirname(__DIR__))
         $middleware->trustProxies(at: '*');
         // Référencement : noindex hors production (voir config/seo.php).
         $middleware->web(append: [
+            RedirectToCompanyDomain::class,
             SetLocale::class,
             SeoRobotsHeader::class,
             TrackVisit::class,

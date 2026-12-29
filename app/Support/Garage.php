@@ -11,11 +11,31 @@ use Illuminate\Http\Request;
  */
 class Garage
 {
+    /** Domaine propre au garage (GARAGE_DOMAIN), ou null s'il reste sur le site de la boutique. */
+    public static function domain(): ?string
+    {
+        $domain = preg_replace('#^(https?://)?(www\.)?|/.*$#', '', strtolower(trim((string) config('garage.domain'))));
+
+        return $domain !== '' && $domain !== self::shopHost() ? $domain : null;
+    }
+
+    /** Domaine de la boutique de clés, tiré de APP_URL. */
+    public static function shopHost(): string
+    {
+        return preg_replace('/^www\./', '', (string) parse_url((string) config('app.url'), PHP_URL_HOST));
+    }
+
     /**
      * La page affichée appartient-elle au garage 3K ? Pages du garage
      * (adresses inconnues comprises), liste de recrutement filtrée sur 3K et offres d'emploi du garage.
      */
     public static function isCurrent(Request $request): bool
+    {
+        return $request->getHost() === self::domain() || self::concerns($request);
+    }
+
+    /** Le contenu demandé est-il celui du garage, quel que soit le domaine ? */
+    public static function concerns(Request $request): bool
     {
         if ($request->routeIs('garage', 'garage.*') || $request->is('garage-3k-auto-services/*')) {
             return true;

@@ -10,26 +10,31 @@ use App\Http\Controllers\LocaleController;
 use App\Http\Controllers\OrderController;
 use App\Http\Controllers\PageController;
 use App\Http\Controllers\SeoController;
+use App\Support\Garage;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\Route;
 
 /*
 |--------------------------------------------------------------------------
-| Site public
+| Domaines
+|--------------------------------------------------------------------------
+| GARAGE_DOMAIN vide : tout est servi sur le même site.
+| GARAGE_DOMAIN rempli : chaque entreprise a son domaine, route() choisit le bon.
+*/
+$garageDomain = Garage::domain();
+$shopDomain = $garageDomain === null ? null : Garage::shopHost();
+
+/*
+|--------------------------------------------------------------------------
+| Commun aux deux entreprises
 |--------------------------------------------------------------------------
 */
-Route::get('/', HomeController::class)->name('home');
 Route::get('/lang/{locale}', LocaleController::class)->name('locale.switch');
 Route::get('/sitemap.xml', [SeoController::class, 'sitemap'])->name('sitemap');
 Route::get('/robots.txt', [SeoController::class, 'robots'])->name('robots');
-
-Route::post('/demande', [OrderController::class, 'store'])->middleware('throttle:10,1')->name('orders.store');
-Route::get('/demande/{order:reference}/confirmation', [OrderController::class, 'confirmation'])->middleware('signed')->name('orders.confirmation');
-Route::get('/demande/{order:reference}/pdf', [OrderController::class, 'pdf'])->middleware(['signed', 'feature:pdf'])->name('orders.pdf');
 Route::post('/_track', AnalyticsController::class)->middleware('throttle:120,1')->name('analytics.track');
-Route::get('/suivre-ma-demande', [OrderController::class, 'trackForm'])->middleware('feature:tracking')->name('orders.track');
-Route::post('/suivre-ma-demande', [OrderController::class, 'track'])->middleware(['throttle:10,1', 'feature:tracking'])->name('orders.track.search');
+Route::post('/newsletter', [PageController::class, 'subscribe'])->middleware('throttle:5,1')->name('newsletter');
 
 // Purge des données d'audience, déclenchée par le cron Vercel (Authorization: Bearer <CRON_SECRET>).
 Route::get('/cron/analytics-prune', function (Request $request) {
@@ -42,19 +47,6 @@ Route::get('/cron/analytics-prune', function (Request $request) {
     return response()->noContent();
 })->middleware('throttle:6,1')->name('cron.analytics-prune');
 
-Route::get('/services', [CatalogController::class, 'services'])->name('services.index');
-Route::get('/service/reproduction-cle-{brand}', [CatalogController::class, 'brand'])->middleware('feature:brands')->name('brands.show');
-Route::get('/service/{service}', [CatalogController::class, 'service'])->name('services.show');
-Route::get('/marques', [CatalogController::class, 'brands'])->middleware('feature:brands')->name('brands.index');
-
-/*
-| Mini-site du garage 3K AUTO SERVICES
-*/
-Route::prefix('garage-3k-auto-services')->controller(GarageController::class)->group(function () {
-    Route::get('/', 'home')->name('garage');
-    Route::get('/prestations/{slug}', 'service')->where('slug', '[a-z0-9-]+')->middleware('feature:garage_services')->name('garage.service');
-});
-
 /*
 | Espace recrutement (CAMER AUTO KEY et 3K AUTO SERVICES)
 */
@@ -64,24 +56,59 @@ Route::prefix('recrutement')->name('careers.')->middleware('feature:recruitment'
     Route::post('/{jobOffer}/postuler', 'apply')->middleware('throttle:5,1')->name('apply');
 });
 
-Route::controller(PageController::class)->group(function () {
-    Route::get('/qui-sommes-nous', 'about')->middleware('feature:info_pages')->name('about');
-    Route::get('/professionnels', 'professionals')->middleware('feature:info_pages')->name('professionals');
-    Route::get('/devenir-intervenant', 'becomeTechnician')->middleware('feature:info_pages')->name('become-technician');
-    Route::get('/faq', 'faq')->middleware('feature:info_pages')->name('faq');
-    Route::get('/contact', 'contact')->name('contact');
-    Route::get('/mentions-legales', 'legal')->name('legal');
-    Route::get('/conditions-intervention', 'terms')->name('terms');
-    Route::post('/newsletter', 'subscribe')->middleware('throttle:5,1')->name('newsletter');
-    Route::post('/contact', 'sendMessage')->middleware('throttle:5,1')->name('contact.send');
+/*
+|--------------------------------------------------------------------------
+| CAMER AUTO KEY (boutique de clés)
+|--------------------------------------------------------------------------
+*/
+Route::domain($shopDomain)->group(function () {
+    Route::get('/', HomeController::class)->name('home');
+
+    Route::post('/demande', [OrderController::class, 'store'])->middleware('throttle:10,1')->name('orders.store');
+    Route::get('/demande/{order:reference}/confirmation', [OrderController::class, 'confirmation'])->middleware('signed')->name('orders.confirmation');
+    Route::get('/demande/{order:reference}/pdf', [OrderController::class, 'pdf'])->middleware(['signed', 'feature:pdf'])->name('orders.pdf');
+    Route::get('/suivre-ma-demande', [OrderController::class, 'trackForm'])->middleware('feature:tracking')->name('orders.track');
+    Route::post('/suivre-ma-demande', [OrderController::class, 'track'])->middleware(['throttle:10,1', 'feature:tracking'])->name('orders.track.search');
+
+    Route::get('/services', [CatalogController::class, 'services'])->name('services.index');
+    Route::get('/service/reproduction-cle-{brand}', [CatalogController::class, 'brand'])->middleware('feature:brands')->name('brands.show');
+    Route::get('/service/{service}', [CatalogController::class, 'service'])->name('services.show');
+    Route::get('/marques', [CatalogController::class, 'brands'])->middleware('feature:brands')->name('brands.index');
+
+    Route::controller(PageController::class)->group(function () {
+        Route::get('/qui-sommes-nous', 'about')->middleware('feature:info_pages')->name('about');
+        Route::get('/professionnels', 'professionals')->middleware('feature:info_pages')->name('professionals');
+        Route::get('/devenir-intervenant', 'becomeTechnician')->middleware('feature:info_pages')->name('become-technician');
+        Route::get('/faq', 'faq')->middleware('feature:info_pages')->name('faq');
+        Route::get('/contact', 'contact')->name('contact');
+        Route::get('/mentions-legales', 'legal')->name('legal');
+        Route::get('/conditions-intervention', 'terms')->name('terms');
+        Route::post('/contact', 'sendMessage')->middleware('throttle:5,1')->name('contact.send');
+    });
 });
+
+/*
+|--------------------------------------------------------------------------
+| 3K AUTO SERVICES (garage)
+|--------------------------------------------------------------------------
+*/
+Route::domain($garageDomain)->prefix($garageDomain === null ? 'garage-3k-auto-services' : '')->controller(GarageController::class)->group(function () {
+    Route::get('/', 'home')->name('garage');
+    Route::get('/prestations/{slug}', 'service')->where('slug', '[a-z0-9-]+')->middleware('feature:garage_services')->name('garage.service');
+});
+
+if ($garageDomain !== null) {
+    // Anciennes adresses du garage : déjà partagées ou connues de Google.
+    Route::get('/garage-3k-auto-services/{path?}', fn (string $path = '') => redirect()->away(rtrim(route('garage').'/'.$path, '/'), 301))
+        ->where('path', '.*');
+}
 
 /*
 |--------------------------------------------------------------------------
 | Dashboard administrateur
 |--------------------------------------------------------------------------
 */
-Route::prefix('admin')->name('admin.')->group(function () {
+Route::domain($shopDomain)->prefix('admin')->name('admin.')->group(function () {
     Route::get('/login', [Admin\AuthController::class, 'showLogin'])->name('login');
     Route::post('/login', [Admin\AuthController::class, 'login'])->name('login.attempt');
 

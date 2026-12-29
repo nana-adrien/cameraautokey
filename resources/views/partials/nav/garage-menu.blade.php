@@ -7,13 +7,13 @@
         <div class="mega-col">
             <div class="mega-title">{{ __('common.nav.garage_mech') }}</div>
             @foreach (array_slice($garageServices, 0, 5, true) as $gslug => $gs)
-                <a href="{{ route('garage.service', $gslug) }}" @class(['current' => request()->is('garage-3k-auto-services/prestations/'.$gslug)])>{{ $gs['title'] }}</a>
+                <a href="{{ route('garage.service', $gslug) }}" @class(['current' => request()->routeIs('garage.service') && request()->route('slug') === $gslug])>{{ $gs['title'] }}</a>
             @endforeach
         </div>
         <div class="mega-col">
             <div class="mega-title">{{ __('common.nav.garage_equip') }}</div>
             @foreach (array_slice($garageServices, 5, null, true) as $gslug => $gs)
-                <a href="{{ route('garage.service', $gslug) }}" @class(['current' => request()->is('garage-3k-auto-services/prestations/'.$gslug)])>{{ $gs['title'] }}</a>
+                <a href="{{ route('garage.service', $gslug) }}" @class(['current' => request()->routeIs('garage.service') && request()->route('slug') === $gslug])>{{ $gs['title'] }}</a>
             @endforeach
             <a href="{{ route('garage') }}#prestations" class="is-highlight-link">{{ __('common.nav.all_garage_services') }}</a>
         </div>
