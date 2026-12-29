@@ -77,8 +77,9 @@ class TelegramSettingController extends Controller
             : $this->backToSection()->with('telegram_chats', $chats);
     }
 
+    /** La page s'ouvre sur la section Telegram : la réponse s'y affiche aussi, sinon elle resterait hors écran. */
     private function backToSection(): RedirectResponse
     {
-        return redirect()->to(route('admin.settings.edit').'#telegram');
+        return redirect()->to(route('admin.settings.edit').'#telegram')->with('telegram_section', true);
     }
 }

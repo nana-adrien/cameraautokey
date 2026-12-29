@@ -90,8 +90,10 @@ class AdminSettingsTest extends TestCase
         $this->saveTelegram();
         Http::fake(['*' => Http::response(['ok' => false, 'description' => 'Bad Request: chat not found'], 400)]);
 
-        $this->post(route('admin.settings.telegram.test'))
-            ->assertSessionHas('error', fn (string $error) => str_contains($error, 'chat not found'));
+        // La réponse doit être visible dans la section Telegram, où la page s'ouvre.
+        $this->followingRedirects()->post(route('admin.settings.telegram.test'))
+            ->assertOk()
+            ->assertSeeInOrder(['id="telegram"', 'chat not found'], false);
     }
 
     public function test_street_view_and_map_of_each_company_are_shown_on_the_site(): void

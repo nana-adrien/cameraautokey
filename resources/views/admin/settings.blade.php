@@ -59,6 +59,9 @@
         <h2>{{ __('admin.telegram.title') }}</h2>
         <p class="muted">{{ __('admin.telegram.intro') }}</p>
     </div>
+    @if (session('telegram_section') && (session('success') || session('error')))
+        <div @class(['alert', 'alert-success' => session('success'), 'alert-error' => session('error')]) style="margin:0" role="status">{{ session('success') ?? session('error') }}</div>
+    @endif
     <ol class="steps">
         @foreach (__('admin.telegram.steps') as $step)<li>{{ $step }}</li>@endforeach
     </ol>
