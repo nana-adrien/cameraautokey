@@ -28,9 +28,13 @@ run_composer() {
     fi
 }
 
+unlock() {
+    rmdir "$LOCK" 2>/dev/null || "$PHP" -r 'rmdir($argv[1]);' "$LOCK" || true
+}
+
 finish() {
     status=$?
-    rmdir "$LOCK" 2>/dev/null || true
+    unlock
     if [ "$status" -ne 0 ] && [ "$STARTED" = 1 ]; then
         echo "ÉCHEC : site en maintenance. Corrigez puis relancez sh deploy-lws.sh" >&2
     fi
@@ -38,7 +42,9 @@ finish() {
 
 # Tout est dans une fonction : sh l'a lue en entier avant que Git ne remplace ce fichier.
 main() {
-    cd "$(dirname "$0")"
+    # Sans dirname ni find : ces commandes n'existent pas dans l'environnement LWS.
+    case $0 in */*) cd "${0%/*}" ;; esac
+    [ -d .git ] || fail "lancez ce script depuis le dossier du site."
     MODE=${1:-}
     BRANCH=main
     STARTED=0
@@ -51,9 +57,12 @@ main() {
         exec >>storage/logs/deploy.log 2>&1
     fi
 
+    PHP=$(find_php)
+    [ -n "$PHP" ] || fail "PHP 8.4.1 minimum introuvable (actuel : $(php -r 'echo PHP_VERSION;' 2>/dev/null || echo aucun))."
+
     # Verrou oublié par une mise à jour interrompue (LWS coupe les tâches à 4 minutes).
-    if [ -d "$LOCK" ] && [ -n "$(find "$LOCK" -prune -mmin +10)" ]; then
-        rmdir "$LOCK"
+    if [ -d "$LOCK" ] && "$PHP" -r 'exit(time() - filemtime($argv[1]) > 600 ? 0 : 1);' "$LOCK"; then
+        unlock
     fi
     if ! mkdir "$LOCK" 2>/dev/null; then
         [ "$MODE" = auto ] && exit 0
@@ -75,8 +84,6 @@ main() {
     grep -q '^APP_KEY=..*' .env || fail "APP_KEY est vide dans .env."
     grep -q '^APP_ENV=production' .env || fail "mettez APP_ENV=production dans .env."
     grep -q '^APP_DEBUG=false' .env || fail "mettez APP_DEBUG=false dans .env."
-    PHP=$(find_php)
-    [ -n "$PHP" ] || fail "PHP 8.4.1 minimum introuvable (actuel : $(php -r 'echo PHP_VERSION;' 2>/dev/null || echo aucun))."
     command -v composer >/dev/null 2>&1 || fail "composer est introuvable."
     export COMPOSER_HOME="${COMPOSER_HOME:-${HOME:-$PWD/storage}/.composer}"
 
