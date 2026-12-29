@@ -51,10 +51,7 @@
                 <dt>{{ __('admin.orders.price_fcfa') }}</dt><dd>{{ \App\Support\Money::fcfa($order->estimated_price) }}</dd>
             </dl>
         </div>
-        <form method="POST" action="{{ route('admin.orders.destroy', $order) }}" data-confirm="{{ __('admin.orders.delete_confirm') }}">
-            @csrf @method('DELETE')
-            <button class="btn btn-danger" style="width:100%;justify-content:center"><i class="fas fa-trash-alt" aria-hidden="true"></i> {{ __('admin.orders.delete') }}</button>
-        </form>
+        <x-admin.delete-form :action="route('admin.orders.destroy', $order)" :confirm="__('admin.orders.delete_confirm')" :label="__('admin.orders.delete')" button-style="width:100%;justify-content:center" />
     </div>
 </div>
 

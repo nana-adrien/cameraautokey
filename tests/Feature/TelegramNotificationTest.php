@@ -2,6 +2,7 @@
 
 namespace Tests\Feature;
 
+use App\Models\Order;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\Client\ConnectionException;
 use Illuminate\Support\Facades\Http;
@@ -84,6 +85,28 @@ class TelegramNotificationTest extends TestCase
 
         $this->assertNull($markups[0]);
         $this->assertSame('cameraautokey.cm', parse_url(json_decode($markups[1], true)['inline_keyboard'][0][0]['url'], PHP_URL_HOST));
+    }
+
+    public function test_refused_document_falls_back_to_text_message(): void
+    {
+        Http::fake([
+            '*/sendDocument' => Http::response(['ok' => false], 400),
+            '*/sendMessage' => Http::response(['ok' => true]),
+        ]);
+        Log::spy();
+        config([
+            'services.telegram.bot_token' => 'test-token',
+            'services.telegram.chat_id' => '123456',
+        ]);
+
+        $this->post(route('orders.store'), $this->orderPayload())->assertRedirect();
+
+        $reference = Order::firstOrFail()->reference;
+
+        Http::assertSent(fn ($request) => str_ends_with($request->url(), '/sendMessage')
+            && str_contains($request['text'], $reference));
+        Log::shouldHaveReceived('warning')->withArgs(fn ($message, $context) => $message === 'Telegram: envoi de la demande échoué'
+            && $context['reference'] === $reference);
     }
 
     public function test_bot_token_is_not_written_to_logs(): void

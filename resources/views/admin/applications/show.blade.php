@@ -7,7 +7,7 @@
     <div class="actions">
         <a href="{{ route('admin.applications.cv', $application) }}" class="btn btn-dark"><i class="fas fa-download" aria-hidden="true"></i> {{ __('admin.applications.download_cv') }}</a>
         <a href="mailto:{{ $application->email }}" class="btn btn-light"><i class="fas fa-reply" aria-hidden="true"></i> {{ __('admin.messages.reply') }}</a>
-        <form method="POST" action="{{ route('admin.applications.destroy', $application) }}" data-confirm="{{ __('admin.applications.delete_confirm') }}">@csrf @method('DELETE')<button class="btn btn-danger"><i class="fas fa-trash-alt" aria-hidden="true"></i> {{ __('admin.crud.delete') }}</button></form>
+        <x-admin.delete-form :action="route('admin.applications.destroy', $application)" :confirm="__('admin.applications.delete_confirm')" />
     </div>
 </div>
 <div class="card">

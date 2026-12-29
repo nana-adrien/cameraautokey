@@ -2,12 +2,15 @@
 
 namespace App\Models;
 
+use App\Models\Concerns\HasTranslatedLabels;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Support\Str;
 
 class Order extends Model
 {
+    use HasTranslatedLabels;
+
     public const STATUSES = [
         'pending' => 'En attente',
         'assigned' => 'Technicien attribué',
@@ -53,15 +56,11 @@ class Order extends Model
 
     public function statusLabel(): string
     {
-        $key = 'common.orders.statuses.'.$this->status;
-
-        return __($key) !== $key ? __($key) : ($this->status ?? __('common.orders.statuses.pending'));
+        return $this->translatedLabel('common.orders.statuses.'.$this->status, $this->status ?? __('common.orders.statuses.pending'));
     }
 
     public function label(string $field): string
     {
-        $key = "pricing.{$field}s.{$this->{$field}}.label";
-
-        return __($key) !== $key ? __($key) : (string) $this->{$field};
+        return $this->translatedLabel("pricing.{$field}s.{$this->{$field}}.label", (string) $this->{$field});
     }
 }

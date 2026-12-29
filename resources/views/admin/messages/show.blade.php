@@ -7,7 +7,7 @@
     <div class="actions">
         <a href="mailto:{{ $message->email }}" class="btn btn-dark"><i class="fas fa-reply" aria-hidden="true"></i> {{ __('admin.messages.reply') }}</a>
         <a href="{{ route('admin.messages.pdf', $message) }}" class="btn btn-light"><i class="fas fa-download" aria-hidden="true"></i> {{ __('admin.orders.download') }}</a>
-        <form method="POST" action="{{ route('admin.messages.destroy', $message) }}" data-confirm="{{ __('admin.messages.delete_confirm') }}">@csrf @method('DELETE')<button class="btn btn-danger"><i class="fas fa-trash-alt" aria-hidden="true"></i> {{ __('admin.crud.delete') }}</button></form>
+        <x-admin.delete-form :action="route('admin.messages.destroy', $message)" :confirm="__('admin.messages.delete_confirm')" />
     </div>
 </div>
 <div class="card">

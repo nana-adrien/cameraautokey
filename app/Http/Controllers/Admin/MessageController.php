@@ -28,20 +28,14 @@ class MessageController extends Controller
 
     public function show(ContactMessage $message): View
     {
-        if (! $message->read_at) {
-            $message->update(['read_at' => now()]);
-        }
+        $message->markAsRead();
 
         return view('admin.messages.show', compact('message'));
     }
 
     public function pdf(ContactMessage $message, ContactMessagePdf $pdf): Response
     {
-        return response($pdf->render($message), 200, [
-            'Content-Type' => 'application/pdf',
-            'Content-Disposition' => 'attachment; filename="message-'.$message->id.'.pdf"',
-            'Cache-Control' => 'private, no-store',
-        ]);
+        return $this->pdfResponse($pdf->render($message), $pdf->filename($message));
     }
 
     public function destroy(ContactMessage $message): RedirectResponse

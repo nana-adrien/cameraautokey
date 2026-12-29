@@ -25,14 +25,14 @@ class CareerController extends Controller
 
     public function show(JobOffer $jobOffer): View
     {
-        abort_unless(JobOffer::query()->open()->whereKey($jobOffer->id)->exists(), 404);
+        abort_unless($jobOffer->isOpen(), 404);
 
         return view('pages.careers.show', ['offer' => $jobOffer]);
     }
 
     public function apply(Request $request, JobOffer $jobOffer, TelegramNotifier $telegram): RedirectResponse
     {
-        abort_unless(JobOffer::query()->open()->whereKey($jobOffer->id)->exists(), 404);
+        abort_unless($jobOffer->isOpen(), 404);
 
         $data = $request->validate([
             'name' => ['required', 'string', 'max:100'],

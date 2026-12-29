@@ -9,6 +9,7 @@ use App\Models\Order;
 use App\Models\Setting;
 use App\Support\Money;
 use App\Support\TelegramConfig;
+use Illuminate\Database\Eloquent\Model;
 use Illuminate\Http\Client\ConnectionException;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Log;
@@ -19,48 +20,38 @@ class TelegramNotifier
 {
     public function sendOrder(Order $order): void
     {
-        if (! $this->active()) {
-            return;
-        }
+        $this->notify(
+            $order,
+            'admin.orders.show',
+            fn (): string => $this->orderCaption($order),
+            function () use ($order): array {
+                $pdf = app(OrderPdf::class);
 
-        $this->later(function () use ($order): void {
-            $caption = $this->orderCaption($order);
-
-            try {
-                $pdf = app(OrderPdf::class)->render($order);
-                $this->sendDocument($pdf, "demande-{$order->reference}.pdf", $caption, 'admin.orders.show', $order);
-            } catch (\Throwable $e) {
-                Log::warning('Telegram: envoi de la demande échoué', [
-                    'reference' => $order->reference,
-                    'error' => $this->redact($e->getMessage()),
-                ]);
-
-                $this->sendText($caption, 'admin.orders.show', $order);
-            }
-        });
+                return [$pdf->render($order), $pdf->filename($order)];
+            },
+            'Telegram: envoi de la demande échoué',
+            ['reference' => $order->reference],
+        );
     }
 
     public function sendContactMessage(ContactMessage $message): void
     {
-        if (! $this->active() || $message->type === 'newsletter') {
+        if ($message->type === 'newsletter') {
             return;
         }
 
-        $this->later(function () use ($message): void {
-            $caption = $this->messageCaption($message);
+        $this->notify(
+            $message,
+            'admin.messages.show',
+            fn (): string => $this->messageCaption($message),
+            function () use ($message): array {
+                $pdf = app(ContactMessagePdf::class);
 
-            try {
-                $pdf = app(ContactMessagePdf::class)->render($message);
-                $this->sendDocument($pdf, "message-{$message->id}.pdf", $caption, 'admin.messages.show', $message);
-            } catch (\Throwable $e) {
-                Log::warning('Telegram: envoi du message échoué', [
-                    'message_id' => $message->id,
-                    'error' => $this->redact($e->getMessage()),
-                ]);
-
-                $this->sendText($caption, 'admin.messages.show', $message);
-            }
-        });
+                return [$pdf->render($message), $pdf->filename($message)];
+            },
+            'Telegram: envoi du message échoué',
+            ['message_id' => $message->id],
+        );
     }
 
     public function sendAppointment(Appointment $appointment): void
@@ -74,22 +65,40 @@ class TelegramNotifier
 
     public function sendJobApplication(JobApplication $application): void
     {
+        $this->notify(
+            $application,
+            'admin.applications.show',
+            fn (): string => $this->applicationCaption($application),
+            fn (): array => [Storage::get($application->cv_path), $application->cv_original_name],
+            'Telegram: envoi de la candidature échoué',
+            ['application_id' => $application->id],
+        );
+    }
+
+    /**
+     * Envoie la notification avec son document joint ; si le document ne peut pas
+     * être produit ou envoyé, l'erreur est journalisée et la légende part seule.
+     *
+     * @param  callable(): string  $caption
+     * @param  callable(): array{0: string, 1: string}  $document  contenu et nom du fichier
+     * @param  array<string, mixed>  $logContext
+     */
+    private function notify(Model $model, string $route, callable $caption, callable $document, string $failure, array $logContext): void
+    {
         if (! $this->active()) {
             return;
         }
 
-        $this->later(function () use ($application): void {
-            $caption = $this->applicationCaption($application);
+        $this->later(function () use ($model, $route, $caption, $document, $failure, $logContext): void {
+            $text = $caption();
 
             try {
-                $this->sendDocument(Storage::get($application->cv_path), $application->cv_original_name, $caption, 'admin.applications.show', $application);
+                [$content, $filename] = $document();
+                $this->sendDocument($content, $filename, $text, $route, $model);
             } catch (\Throwable $e) {
-                Log::warning('Telegram: envoi de la candidature échoué', [
-                    'application_id' => $application->id,
-                    'error' => $this->redact($e->getMessage()),
-                ]);
+                Log::warning($failure, $logContext + ['error' => $this->redact($e->getMessage())]);
 
-                $this->sendText($caption, 'admin.applications.show', $application);
+                $this->sendText($text, $route, $model);
             }
         });
     }
@@ -164,10 +173,10 @@ class TelegramNotifier
         $send();
     }
 
-    private function sendDocument(string $pdf, string $filename, string $caption, string $route, object $model): void
+    private function sendDocument(string $content, string $filename, string $caption, string $route, Model $model): void
     {
         $response = Http::timeout(30)
-            ->attach('document', $pdf, $filename)
+            ->attach('document', $content, $filename)
             ->post($this->url('sendDocument'), $this->withKeyboard([
                 'chat_id' => $this->chatId(),
                 'caption' => Str::limit($caption, 1000, '…'),
@@ -179,7 +188,7 @@ class TelegramNotifier
         }
     }
 
-    private function sendText(string $text, string $route, object $model): void
+    private function sendText(string $text, string $route, Model $model): void
     {
         try {
             $response = Http::timeout(15)->post($this->url('sendMessage'), $this->withKeyboard([
@@ -273,7 +282,7 @@ class TelegramNotifier
      * @param  array<string, mixed>  $payload
      * @return array<string, mixed>
      */
-    private function withKeyboard(array $payload, string $route, object $model): array
+    private function withKeyboard(array $payload, string $route, Model $model): array
     {
         $url = route($route, $model);
         $host = (string) parse_url($url, PHP_URL_HOST);

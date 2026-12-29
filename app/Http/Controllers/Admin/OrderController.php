@@ -45,11 +45,7 @@ class OrderController extends Controller
 
     public function pdf(Order $order, OrderPdf $pdf): Response
     {
-        return response($pdf->render($order), 200, [
-            'Content-Type' => 'application/pdf',
-            'Content-Disposition' => 'attachment; filename="demande-'.$order->reference.'.pdf"',
-            'Cache-Control' => 'private, no-store',
-        ]);
+        return $this->pdfResponse($pdf->render($order), $pdf->filename($order));
     }
 
     public function update(Request $request, Order $order): RedirectResponse

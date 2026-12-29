@@ -2,10 +2,14 @@
 
 namespace App\Models;
 
+use App\Models\Concerns\HasReadStatus;
+use App\Models\Concerns\HasTranslatedLabels;
 use Illuminate\Database\Eloquent\Model;
 
 class ContactMessage extends Model
 {
+    use HasReadStatus, HasTranslatedLabels;
+
     public const TYPES = [
         'contact' => 'Contact',
         'intervenant' => 'Candidature intervenant',
@@ -26,8 +30,6 @@ class ContactMessage extends Model
 
     public function typeLabel(): string
     {
-        $key = 'common.orders.message_types.'.$this->type;
-
-        return __($key) !== $key ? __($key) : (string) $this->type;
+        return $this->translatedLabel('common.orders.message_types.'.$this->type, (string) $this->type);
     }
 }

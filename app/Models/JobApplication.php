@@ -2,13 +2,15 @@
 
 namespace App\Models;
 
+use App\Models\Concerns\HasReadStatus;
+use App\Models\Concerns\HasTranslatedLabels;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class JobApplication extends Model
 {
-    use HasFactory;
+    use HasFactory, HasReadStatus, HasTranslatedLabels;
 
     public const STATUSES = [
         'new' => 'Nouvelle',
@@ -34,8 +36,6 @@ class JobApplication extends Model
 
     public function statusLabel(): string
     {
-        $key = 'common.orders.application_statuses.'.$this->status;
-
-        return __($key) !== $key ? __($key) : (string) $this->status;
+        return $this->translatedLabel('common.orders.application_statuses.'.$this->status, (string) $this->status);
     }
 }

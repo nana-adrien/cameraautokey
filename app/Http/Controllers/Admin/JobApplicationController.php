@@ -31,9 +31,7 @@ class JobApplicationController extends Controller
 
     public function show(JobApplication $application): View
     {
-        if (! $application->read_at) {
-            $application->update(['read_at' => now()]);
-        }
+        $application->markAsRead();
 
         return view('admin.applications.show', ['application' => $application->load('jobOffer')]);
     }
