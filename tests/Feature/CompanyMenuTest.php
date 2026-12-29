@@ -139,6 +139,15 @@ class CompanyMenuTest extends TestCase
         $this->assertFileExists(public_path(config('seo.og_image_garage')));
     }
 
+    public function test_legal_notice_is_complete_in_both_languages(): void
+    {
+        foreach (['fr', 'en'] as $locale) {
+            $this->withSession(['locale' => $locale])->get(route('legal'))->assertOk()
+                ->assertSee(['CAMER AUTO KEY', '3K AUTO SERVICES SARL', 'Ligne Web Services', '2024/017'])
+                ->assertDontSee(['À compléter', 'To be completed', ':email', 'pages.legal.']);
+        }
+    }
+
     public function test_garage_has_its_own_faq_page(): void
     {
         $this->get(route('garage.faq'))->assertOk()->assertSee('Où se trouve le garage')->assertSee('"@type":"FAQPage"', false);

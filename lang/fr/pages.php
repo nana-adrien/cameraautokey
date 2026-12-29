@@ -172,15 +172,45 @@ return [
 
     'legal' => [
         'title' => 'Mentions légales',
-        'description' => 'Mentions légales et protection des données personnelles du site CAMER AUTO KEY.',
+        'description' => 'Éditeurs, hébergeur, données personnelles et cookies des sites CAMER AUTO KEY et 3K Auto Services, à Douala.',
         'title_label' => 'Mentions légales',
-        'publisher' => 'Éditeur du site',
-        'publisher_text' => ':company — :address<br>E-mail : :email — Téléphone : :phone',
-        'to_complete' => 'À compléter : forme juridique, capital, numéro RCCM (Registre du Commerce et du Crédit Mobilier), NIU (Numéro d’Identifiant Unique), directeur de la publication.',
+        'publisher' => 'Éditeurs du site',
+        'publisher_intro' => 'Ce site présente deux entreprises partenaires de Douala :',
+        'shop_activity' => 'boutique de clés automobiles',
+        'garage_activity' => 'garage automobile',
+        'address' => 'Adresse',
+        'country' => 'Cameroun',
+        'phone' => 'Téléphone',
+        'email' => 'E-mail',
+        'website' => 'Site',
         'hosting' => 'Hébergement',
-        'hosting_text' => 'À compléter : nom, adresse et téléphone de l’hébergeur.',
+        'hosting_form' => 'SAS au capital de 500 000 euros',
         'data' => 'Données personnelles',
-        'data_text' => 'Les informations saisies dans les formulaires servent uniquement à traiter votre demande d’intervention ou de contact. Conformément à la loi camerounaise n° 2024/017 relative à la protection des données à caractère personnel, vous pouvez exercer vos droits d’accès, de rectification et de suppression en écrivant à :email.',
+        'data_paragraphs' => [
+            'Nous recevons uniquement ce que vous saisissez dans les formulaires : nom, téléphone, e-mail, adresse d’intervention, véhicule, message, et votre CV si vous postulez à une offre.',
+            'Ces informations servent à traiter votre demande, votre rendez-vous, votre message ou votre candidature. Si vous vous inscrivez aux actualités, votre e-mail sert à vous les envoyer. Nous ne vendons pas vos données.',
+            'Elles sont lues par nos équipes dans l’espace d’administration du site. Une alerte contenant votre demande peut aussi leur être envoyée par la messagerie Telegram.',
+            'Conformément à la loi camerounaise n° 2024/017 du 23 décembre 2024 relative à la protection des données à caractère personnel, vous pouvez demander à consulter, corriger ou supprimer vos données en écrivant à :email.',
+        ],
+        'cookies' => 'Cookies et mesure d’audience',
+        'cookies_paragraphs' => [
+            'Le site utilise des cookies pour son fonctionnement (sécurité des formulaires, langue choisie) et un cookie de mesure d’audience, valable un an, qui reconnaît votre navigateur.',
+            'Nous mesurons les pages vues, le temps passé, le type d’appareil, le site de provenance et la ville approximative. Votre adresse IP n’est pas enregistrée en clair dans ces statistiques.',
+            'Le thème clair ou sombre et le brouillon de votre demande de clé sont gardés sur votre appareil. Vous pouvez effacer ces données et les cookies dans les réglages de votre navigateur.',
+        ],
+        'third_parties' => 'Services extérieurs',
+        'third_parties_paragraphs' => [
+            'Certaines pages chargent des éléments d’autres services : polices et cartes Google, icônes et scripts d’affichage (cdnjs, jsDelivr). Ces services reçoivent alors votre adresse IP. Les liens WhatsApp, Facebook et Instagram mènent à des sites qui ont leurs propres règles.',
+        ],
+        'property' => 'Propriété intellectuelle',
+        'property_paragraphs' => [
+            'Les textes, les photos et les logos de CAMER AUTO KEY et de 3K AUTO SERVICES ne peuvent pas être réutilisés sans notre accord écrit.',
+            'Les marques automobiles citées appartiennent à leurs propriétaires. Elles indiquent seulement les véhicules que nous prenons en charge.',
+        ],
+        'liability' => 'Informations du site',
+        'liability_paragraphs' => [
+            'Les prix affichés sont donnés à titre indicatif, en FCFA. Le tarif définitif vous est confirmé avant l’intervention. Si vous voyez une erreur sur le site, écrivez-nous à :email.',
+        ],
     ],
 
     'terms' => [

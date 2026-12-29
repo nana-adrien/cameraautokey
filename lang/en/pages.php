@@ -190,15 +190,45 @@ return [
 
     'legal' => [
         'title' => 'Legal notice',
-        'description' => 'Legal notice and personal data protection for the CAMER AUTO KEY website.',
+        'description' => 'Publishers, host, personal data and cookies for the CAMER AUTO KEY and 3K Auto Services websites in Douala.',
         'title_label' => 'Legal notice',
-        'publisher' => 'Site publisher',
-        'publisher_text' => ':company — :address<br>E-mail: :email — Phone: :phone',
-        'to_complete' => 'To be completed: legal form, share capital, RCCM number (Trade and Personal Property Credit Register), NIU (Unique Identification Number), publication director.',
+        'publisher' => 'Site publishers',
+        'publisher_intro' => 'This site presents two partner companies in Douala:',
+        'shop_activity' => 'car key shop',
+        'garage_activity' => 'car garage',
+        'address' => 'Address',
+        'country' => 'Cameroon',
+        'phone' => 'Phone',
+        'email' => 'E-mail',
+        'website' => 'Website',
         'hosting' => 'Hosting',
-        'hosting_text' => 'To be completed: name, address and phone number of the host.',
+        'hosting_form' => 'SAS (French simplified joint-stock company) with capital of 500,000 euros',
         'data' => 'Personal data',
-        'data_text' => 'The information entered in the forms is used only to process your service or contact request. In accordance with Cameroonian law No. 2024/017 on the protection of personal data, you may exercise your rights of access, rectification and deletion by writing to :email.',
+        'data_paragraphs' => [
+            'We only receive what you enter in the forms: name, phone, e-mail, service address, vehicle, message, and your CV if you apply for a job.',
+            'This information is used to handle your request, appointment, message or application. If you subscribe to our news, your e-mail is used to send it to you. We do not sell your data.',
+            'It is read by our teams in the site’s administration area. An alert containing your request may also be sent to them through the Telegram messaging service.',
+            'In accordance with Cameroonian law No. 2024/017 of 23 December 2024 on the protection of personal data, you may ask to view, correct or delete your data by writing to :email.',
+        ],
+        'cookies' => 'Cookies and audience measurement',
+        'cookies_paragraphs' => [
+            'The site uses cookies to work (form security, chosen language) and one audience measurement cookie, valid for one year, which recognises your browser.',
+            'We measure pages viewed, time spent, device type, referring site and approximate city. Your IP address is not stored in plain form in these statistics.',
+            'The light or dark theme and the draft of your key request are kept on your device. You can delete this data and the cookies in your browser settings.',
+        ],
+        'third_parties' => 'External services',
+        'third_parties_paragraphs' => [
+            'Some pages load items from other services: Google fonts and maps, icons and display scripts (cdnjs, jsDelivr). These services then receive your IP address. WhatsApp, Facebook and Instagram links lead to sites with their own rules.',
+        ],
+        'property' => 'Intellectual property',
+        'property_paragraphs' => [
+            'The texts, photos and logos of CAMER AUTO KEY and 3K AUTO SERVICES may not be reused without our written consent.',
+            'The car brands mentioned belong to their owners. They only indicate the vehicles we work on.',
+        ],
+        'liability' => 'Information on this site',
+        'liability_paragraphs' => [
+            'The prices shown are indicative, in FCFA. The final price is confirmed to you before the work. If you notice an error on the site, write to us at :email.',
+        ],
     ],
 
     'terms' => [
