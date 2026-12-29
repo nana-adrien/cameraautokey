@@ -26,6 +26,9 @@
         <a href="{{ route('admin.analytics') }}" @class(['active' => request()->routeIs('admin.analytics')])>📈 {{ __('admin.layout.analytics') }} @if (\App\Services\DemoFeatures::isLocked('analytics'))<span class="soon">{{ __('admin.layout.soon') }}</span>@endif</a>
         <a href="{{ route('admin.technicians.index') }}" @class(['active' => request()->routeIs('admin.technicians.*')])>👷 {{ __('admin.layout.technicians') }} @if (\App\Services\DemoFeatures::isLocked('technicians'))<span class="soon">{{ __('admin.layout.soon') }}</span>@endif</a>
         <a href="{{ route('admin.applications.index') }}" @class(['active' => request()->routeIs('admin.applications.*')])>📄 {{ __('admin.layout.applications') }} @if (\App\Services\DemoFeatures::isLocked('recruitment'))<span class="soon">{{ __('admin.layout.soon') }}</span>@elseif ($newApplications)<span class="count">{{ $newApplications }}</span>@endif</a>
+        @can('manage-configuration')
+        <a href="{{ route('admin.users.index') }}" @class(['active' => request()->routeIs('admin.users.*')])>👥 {{ __('admin.layout.users') }} @if (\App\Services\DemoFeatures::isLocked('settings_admin'))<span class="soon">{{ __('admin.layout.soon') }}</span>@endif</a>
+        @endcan
 
         <div class="group">{{ __('admin.layout.content') }}</div>
         <a href="{{ route('admin.services.index') }}" @class(['active' => request()->routeIs('admin.services.*')])>🛠️ {{ __('admin.layout.services') }} @if (\App\Services\DemoFeatures::isLocked('catalog_admin'))<span class="soon">{{ __('admin.layout.soon') }}</span>@endif</a>
@@ -36,8 +39,8 @@
 
         <div class="group">{{ __('admin.layout.configuration') }}</div>
         @can('manage-configuration')
-        <a href="{{ route('admin.settings.edit') }}" @class(['open' => request()->routeIs('admin.settings.*', 'admin.users.*')])>⚙️ {{ __('admin.layout.settings') }} @if (\App\Services\DemoFeatures::isLocked('settings_admin'))<span class="soon">{{ __('admin.layout.soon') }}</span>@endif</a>
-        @if (request()->routeIs('admin.settings.*', 'admin.users.*'))
+        <a href="{{ route('admin.settings.edit') }}" @class(['open' => request()->routeIs('admin.settings.*')])>⚙️ {{ __('admin.layout.settings') }} @if (\App\Services\DemoFeatures::isLocked('settings_admin'))<span class="soon">{{ __('admin.layout.soon') }}</span>@endif</a>
+        @if (request()->routeIs('admin.settings.*'))
             <div class="submenu">@include('admin.settings.links')</div>
         @endif
         @endcan
