@@ -37,10 +37,10 @@ $shopDomain = $garageDomain === null && $adminDomain === null ? null : Garage::s
 Route::get('/lang/{locale}', LocaleController::class)->name('locale.switch');
 Route::get('/sitemap.xml', [SeoController::class, 'sitemap'])->name('sitemap');
 Route::get('/robots.txt', [SeoController::class, 'robots'])->name('robots');
-Route::post('/_track', AnalyticsController::class)->middleware('throttle:120,1')->name('analytics.track');
-Route::post('/newsletter', [PageController::class, 'subscribe'])->middleware('throttle:5,1')->name('newsletter');
+Route::post('/_track', AnalyticsController::class)->middleware('throttle:120,1,analytics-track')->name('analytics.track');
+Route::post('/newsletter', [PageController::class, 'subscribe'])->middleware('throttle:5,1,newsletter')->name('newsletter');
 Route::get('/contact', [PageController::class, 'contact'])->name('contact');
-Route::post('/contact', [PageController::class, 'sendMessage'])->middleware('throttle:5,1')->name('contact.send');
+Route::post('/contact', [PageController::class, 'sendMessage'])->middleware('throttle:5,1,contact-send')->name('contact.send');
 Route::controller(PageController::class)->middleware('feature:info_pages')->group(function () {
     Route::get('/qui-sommes-nous', 'about')->name('about');
     Route::get('/professionnels', 'professionals')->name('professionals');
@@ -56,7 +56,7 @@ Route::get('/cron/analytics-prune', function (Request $request) {
     Artisan::call('analytics:prune');
 
     return response()->noContent();
-})->middleware('throttle:6,1')->name('cron.analytics-prune');
+})->middleware('throttle:6,1,cron-analytics-prune')->name('cron.analytics-prune');
 
 /*
 | Espace recrutement (CAMER AUTO KEY et 3K AUTO SERVICES)
@@ -64,7 +64,7 @@ Route::get('/cron/analytics-prune', function (Request $request) {
 Route::prefix('recrutement')->name('careers.')->middleware('feature:recruitment')->controller(CareerController::class)->group(function () {
     Route::get('/', 'index')->name('index');
     Route::get('/{jobOffer}', 'show')->name('show');
-    Route::post('/{jobOffer}/postuler', 'apply')->middleware('throttle:5,1')->name('apply');
+    Route::post('/{jobOffer}/postuler', 'apply')->middleware('throttle:5,1,apply')->name('apply');
 });
 
 /*
@@ -75,11 +75,11 @@ Route::prefix('recrutement')->name('careers.')->middleware('feature:recruitment'
 Route::domain($shopDomain)->group(function () {
     Route::get('/', HomeController::class)->name('home');
 
-    Route::post('/demande', [OrderController::class, 'store'])->middleware('throttle:10,1')->name('orders.store');
+    Route::post('/demande', [OrderController::class, 'store'])->middleware('throttle:10,1,orders-store')->name('orders.store');
     Route::get('/demande/{order:reference}/confirmation', [OrderController::class, 'confirmation'])->middleware('signed')->name('orders.confirmation');
     Route::get('/demande/{order:reference}/pdf', [OrderController::class, 'pdf'])->middleware(['signed', 'feature:pdf'])->name('orders.pdf');
     Route::get('/suivre-ma-demande', [OrderController::class, 'trackForm'])->middleware('feature:tracking')->name('orders.track');
-    Route::post('/suivre-ma-demande', [OrderController::class, 'track'])->middleware(['throttle:10,1', 'feature:tracking'])->name('orders.track.search');
+    Route::post('/suivre-ma-demande', [OrderController::class, 'track'])->middleware(['throttle:10,1,orders-track-search', 'feature:tracking'])->name('orders.track.search');
 
     Route::get('/services', [CatalogController::class, 'services'])->name('services.index');
     Route::get('/service/reproduction-cle-{brand}', [CatalogController::class, 'brand'])->middleware('feature:brands')->name('brands.show');
@@ -104,7 +104,7 @@ Route::domain($garageDomain ?? $shopDomain)->prefix($garageDomain === null ? 'ga
     Route::get('/realisations', 'gallery')->name('garage.gallery');
     Route::get('/faq', 'faq')->middleware('feature:info_pages')->name('garage.faq');
     Route::get('/rendez-vous', [AppointmentController::class, 'create'])->name('garage.appointment');
-    Route::post('/rendez-vous', [AppointmentController::class, 'store'])->middleware('throttle:5,1')->name('garage.appointment.store');
+    Route::post('/rendez-vous', [AppointmentController::class, 'store'])->middleware('throttle:5,1,garage-appointment-store')->name('garage.appointment.store');
 });
 
 if ($garageDomain !== null) {
@@ -131,15 +131,15 @@ Route::domain($adminDomain ?? $shopDomain)->prefix($adminDomain === null ? 'admi
     Route::post('/login', [Admin\AuthController::class, 'login'])->name('login.attempt');
 
     // Liens reçus par e-mail
-    Route::middleware(['signed', 'throttle:20,1'])->group(function () {
+    Route::middleware(['signed', 'throttle:20,1,account-links'])->group(function () {
         Route::get('/invitation/{user}', [Admin\AccountController::class, 'showInvitation'])->name('invitation.show');
         Route::post('/invitation/{user}', [Admin\AccountController::class, 'acceptInvitation'])->name('invitation.accept');
         Route::get('/email/{user}', [Admin\AccountController::class, 'confirmEmail'])->name('email.confirm');
     });
     Route::get('/forgot-password', [Admin\AccountController::class, 'showForgotPassword'])->name('password.request');
-    Route::post('/forgot-password', [Admin\AccountController::class, 'sendResetLink'])->middleware('throttle:5,1')->name('password.email');
+    Route::post('/forgot-password', [Admin\AccountController::class, 'sendResetLink'])->middleware('throttle:5,1,password-email')->name('password.email');
     Route::get('/reset-password/{token}', [Admin\AccountController::class, 'showResetPassword'])->name('password.reset');
-    Route::post('/reset-password', [Admin\AccountController::class, 'resetPassword'])->middleware('throttle:10,1')->name('password.update');
+    Route::post('/reset-password', [Admin\AccountController::class, 'resetPassword'])->middleware('throttle:10,1,password-update')->name('password.update');
 
     // auth.session : changer de mot de passe déconnecte les autres appareils.
     Route::middleware(['admin', 'auth.session'])->group(function () {
@@ -173,11 +173,11 @@ Route::domain($adminDomain ?? $shopDomain)->prefix($adminDomain === null ? 'admi
             Route::get('/settings/{section?}', [Admin\SettingController::class, 'edit'])->whereIn('section', array_keys(Admin\SettingController::SECTIONS))->name('settings.edit');
             Route::put('/settings/{section}', [Admin\SettingController::class, 'update'])->whereIn('section', array_keys(Admin\SettingController::SECTIONS))->name('settings.update');
             Route::put('/settings/telegram', [Admin\TelegramSettingController::class, 'update'])->name('settings.telegram.update');
-            Route::post('/settings/telegram/test', [Admin\TelegramSettingController::class, 'test'])->middleware('throttle:10,1')->name('settings.telegram.test');
-            Route::post('/settings/telegram/detect', [Admin\TelegramSettingController::class, 'detect'])->middleware('throttle:10,1')->name('settings.telegram.detect');
+            Route::post('/settings/telegram/test', [Admin\TelegramSettingController::class, 'test'])->middleware('throttle:10,1,settings-telegram-test')->name('settings.telegram.test');
+            Route::post('/settings/telegram/detect', [Admin\TelegramSettingController::class, 'detect'])->middleware('throttle:10,1,settings-telegram-detect')->name('settings.telegram.detect');
 
             Route::resource('users', Admin\UserController::class)->except('show');
-            Route::post('/users/{user}/resend', [Admin\UserController::class, 'resend'])->middleware('throttle:10,1')->name('users.resend');
+            Route::post('/users/{user}/resend', [Admin\UserController::class, 'resend'])->middleware('throttle:10,1,users-resend')->name('users.resend');
         });
     });
 });
