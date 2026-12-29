@@ -54,7 +54,7 @@ return [
 
     'url' => env('APP_URL', 'http://localhost'),
 
-    // Sous-domaine de l'administration (ex. admin.camerautokey.com). Vide : /admin sur APP_URL.
+    // Sous-domaine de l'administration (ex. console.camerautokey.com). Vide : /admin sur APP_URL.
     'admin_domain' => env('ADMIN_DOMAIN'),
 
     /*

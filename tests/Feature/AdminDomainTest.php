@@ -6,6 +6,7 @@ use App\Models\User;
 use App\Notifications\AccountLinkNotification;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Notification;
+use Illuminate\Support\Facades\Route;
 use Tests\Concerns\ConfiguresDomains;
 use Tests\TestCase;
 
@@ -16,18 +17,31 @@ class AdminDomainTest extends TestCase
 
     private const SHOP = 'https://camerautokey.com';
 
-    private const ADMIN = 'https://admin.camerautokey.com';
+    private const ADMIN = 'https://console.camerautokey.com';
 
     /** @return array<string, string> */
     protected function domainConfig(): array
     {
-        return ['app.url' => self::SHOP, 'app.admin_domain' => 'admin.camerautokey.com', 'seo.indexing' => '1'];
+        return ['app.url' => self::SHOP, 'app.admin_domain' => 'console.camerautokey.com', 'seo.indexing' => '1'];
     }
 
     public function test_guest_is_sent_to_the_login_page_of_the_subdomain(): void
     {
         $this->get(self::ADMIN.'/')->assertRedirect(self::ADMIN.'/login');
         $this->get(self::ADMIN.'/login')->assertOk()->assertHeader('X-Robots-Tag', 'noindex, nofollow');
+    }
+
+    public function test_every_console_page_requires_a_signed_in_account(): void
+    {
+        $public = ['admin.login', 'admin.password.request', 'admin.password.reset', 'admin.invitation.show', 'admin.email.confirm'];
+        $pages = collect(Route::getRoutes()->getRoutes())->filter(fn ($route) => str_starts_with((string) $route->getName(), 'admin.')
+            && in_array('GET', $route->methods(), true) && ! in_array($route->getName(), $public, true));
+
+        $this->assertGreaterThan(20, $pages->count());
+
+        foreach ($pages as $page) {
+            $this->get(self::ADMIN.'/'.ltrim(preg_replace(['/\{section\?\}/', '/\{[^}]+\}/'], ['shop', '1'], $page->uri()), '/'))->assertRedirect(self::ADMIN.'/login');
+        }
     }
 
     public function test_admin_can_log_in_and_browse_on_the_subdomain(): void
