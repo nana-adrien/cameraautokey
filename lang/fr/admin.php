@@ -136,6 +136,7 @@ return [
             ],
         ],
         'help' => [
+            'hours' => 'Le point vert « Ouvert » ou rouge « Fermé » du site suit ce texte. Exemples : « Ouvert de 8h00 à 18h00 » (tous les jours) ou « Du lundi au samedi, 8h00 à 18h00 ».',
             'place' => 'Ouvrez votre établissement dans Google Maps → Partager → Copier le lien, puis collez-le ici. Vous pouvez aussi écrire son nom et la ville, par exemple « CAMER AUTO KEY, Akwa, Douala ». Vérifiez l’aperçu après l’enregistrement.',
             'street_url' => 'Ouvrez la vue 360° dans Google Maps, puis collez son lien. Laissez vide si vous n’en avez pas : le bouton Street View n’apparaît pas sur le site.',
         ],

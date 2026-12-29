@@ -59,3 +59,18 @@ document.querySelectorAll('.nav-links li.has-mega').forEach(function (li) {
     li.addEventListener('mouseenter', place);
     li.addEventListener('focusin', place);
 });
+
+// Ouvert / Fermé (barre du haut) : bascule à l'heure dite si la page reste ouverte.
+(function () {
+    const hours = document.querySelector('.tb-hours[data-change-in]');
+    const delay = hours ? Number(hours.dataset.changeIn) * 1000 : 0;
+    if (!delay) return;
+    const loadedAt = Date.now();
+    const timer = setInterval(() => {
+        if (Date.now() - loadedAt < delay) return;
+        clearInterval(timer);
+        hours.classList.toggle('is-open');
+        hours.classList.toggle('is-closed');
+        hours.querySelector('.tb-status').textContent = hours.dataset.otherStatus;
+    }, 15000);
+})();

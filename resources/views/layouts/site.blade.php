@@ -5,6 +5,8 @@
     $isGarage = \App\Support\Garage::isCurrent(request());
     $barPhone = $isGarage ? $settings['garage_phone'] : $settings['phone'];
     $barEmail = $isGarage && $settings['garage_email'] ? $settings['garage_email'] : $settings['email'];
+    $openingHours = \App\Support\OpeningHours::for($isGarage ? 'garage' : 'shop');
+    $isOpen = $openingHours?->isOpen();
 @endphp
 <!DOCTYPE html>
 <html lang="{{ app()->getLocale() }}-CM">
@@ -31,8 +33,12 @@
 {{-- ─── TOPBAR ─── --}}
 <div class="topbar">
     <div class="tb-left">
-        @include('partials.nav.company-switch')
-        <span class="tb-item tb-hours"><span class="tb-dot"></span> {{ $settings[$isGarage ? 'garage_hours' : 'opening_hours'] }}</span>
+        @if ($openingHours)
+            <span class="tb-item tb-hours {{ $isOpen ? 'is-open' : 'is-closed' }}" title="{{ $settings[$isGarage ? 'garage_hours' : 'opening_hours'] }}" data-change-in="{{ $openingHours->secondsUntilChange() }}" data-other-status="{{ __($isOpen ? 'common.topbar.closed' : 'common.topbar.open') }}"><span class="tb-dot"></span> <span><b class="tb-status">{{ __($isOpen ? 'common.topbar.open' : 'common.topbar.closed') }}</b> · {{ $openingHours->label() }}</span></span>
+        @else
+            <span class="tb-item tb-hours">{{ $settings[$isGarage ? 'garage_hours' : 'opening_hours'] }}</span>
+        @endif
+        <a class="tb-item tb-email" href="mailto:{{ $barEmail }}"><i class="fas fa-envelope"></i> {{ $barEmail }}</a>
         <span class="tb-item tb-address"><i class="fas fa-map-marker-alt"></i> {{ $isGarage ? $settings['garage_address'] : $settings['address'] }}</span>
     </div>
     <div class="tb-right">
@@ -210,7 +216,7 @@
     </a>
 @endif
 
-<script src="{{ asset('js/site.js') }}?v=3"></script>
+<script src="{{ asset('js/site.js') }}?v=4"></script>
 <script src="{{ asset('js/theme.js') }}?v=1"></script>
 @stack('scripts')
 </body>

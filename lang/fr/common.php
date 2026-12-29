@@ -34,6 +34,8 @@ return [
 
     'topbar' => [
         'track' => 'Suivre ma demande',
+        'open' => 'Ouvert',
+        'closed' => 'Fermé',
     ],
 
     'lang' => [

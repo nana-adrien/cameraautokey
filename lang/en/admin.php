@@ -136,6 +136,7 @@ return [
             ],
         ],
         'help' => [
+            'hours' => 'The site’s green “Open” or red “Closed” dot follows this text. Write it in French: “Ouvert de 8h00 à 18h00” (every day) or “Du lundi au samedi, 8h00 à 18h00”.',
             'place' => 'Open your business in Google Maps → Share → Copy link, then paste it here. You can also type its name and city, for example “CAMER AUTO KEY, Akwa, Douala”. Check the preview after saving.',
             'street_url' => 'Open the 360° view in Google Maps, then paste its link. Leave empty if you have none: the Street View button is not shown on the site.',
         ],
