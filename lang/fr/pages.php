@@ -232,6 +232,8 @@ return [
     ],
 
     'careers' => [
+        'step_contact' => 'Vos coordonnées',
+        'step_file' => 'Votre candidature',
         'index_title' => 'Recrutement : offres d’emploi à Douala',
         'index_description' => 'Offres d’emploi chez CAMER AUTO KEY et au garage 3K Auto Services à Douala : techniciens clés auto, mécaniciens, électriciens auto. Postulez en ligne avec votre CV.',
         'hero_title' => 'Nous <em>recrutons</em>',

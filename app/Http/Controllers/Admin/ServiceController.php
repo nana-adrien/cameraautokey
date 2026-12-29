@@ -18,6 +18,12 @@ class ServiceController extends CrudController
 
     protected array $orderBy = ['position', 'asc'];
 
+    protected array $steps = [
+        'service' => ['title', 'title_en', 'slug', 'icon'],
+        'texts' => ['excerpt', 'excerpt_en', 'content', 'content_en'],
+        'price' => ['price_from', 'position', 'is_active'],
+    ];
+
     protected function columns(): array
     {
         return ['title' => 'Titre', 'icon' => 'Icône', 'price_from' => 'À partir de (FCFA)', 'position' => 'Ordre', 'is_active' => 'Actif'];

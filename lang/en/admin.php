@@ -467,6 +467,17 @@ return [
         'deleted' => 'Application deleted.',
     ],
 
+    'steps' => [
+        'job' => 'The position',
+        'conditions' => 'Contract, location and deadline',
+        'presentation' => 'Presentation',
+        'profile' => 'Profile and publication',
+        'service' => 'The service',
+        'texts' => 'Texts',
+        'price' => 'Price and display',
+        'company' => 'Company',
+        'contact' => 'Contacts',
+    ],
     'empty' => [
         'filtered' => 'No results',
         'filtered_text' => 'Nothing matches your search or filters.',

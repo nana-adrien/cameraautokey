@@ -22,6 +22,7 @@
             if (field) field.append(node); else form.prepend(node);
             first = first || input || node;
         });
+        form.dispatchEvent(new CustomEvent('steps:error'));
         if (first && first.focus) first.focus();
         if (first) first.scrollIntoView({ block: 'center' });
     };
@@ -50,6 +51,7 @@
             if (title) drawer.querySelector('h2').textContent = title.textContent.trim();
             form.classList.remove('card');
             body.replaceChildren(document.adoptNode(form));
+            if (form.dataset.steps) window.initSteps(form);
             const field = form.querySelector('input:not([type=hidden]), select, textarea');
             if (field) field.focus();
         } catch (e) {

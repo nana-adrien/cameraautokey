@@ -467,6 +467,17 @@ return [
         'deleted' => 'Candidature supprimée.',
     ],
 
+    'steps' => [
+        'job' => 'Le poste',
+        'conditions' => 'Contrat, lieu et date limite',
+        'presentation' => 'Présentation',
+        'profile' => 'Profil et publication',
+        'service' => 'Le service',
+        'texts' => 'Textes',
+        'price' => 'Prix et affichage',
+        'company' => 'Entreprise',
+        'contact' => 'Contacts',
+    ],
     'empty' => [
         'filtered' => 'Aucun résultat',
         'filtered_text' => 'Rien ne correspond à votre recherche ou à vos filtres.',

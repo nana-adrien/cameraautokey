@@ -29,6 +29,13 @@ abstract class CrudController extends Controller
     protected array $orderBy = ['id', 'desc'];
 
     /**
+     * Étapes d'un long formulaire : clé du titre (admin.steps) => champs. Vide : une seule page.
+     *
+     * @var array<string, list<string>>
+     */
+    protected array $steps = [];
+
+    /**
      * @return array<string, array{label:string, type:string, rules:array, options?:array, help?:string}>
      */
     abstract protected function fields(?Model $record = null): array;
@@ -92,10 +99,25 @@ abstract class CrudController extends Controller
         return view('admin.crud.form', [
             'record' => $record,
             'fields' => $this->translatedFields($record),
+            'steps' => $this->formSteps($record),
             'routeName' => $this->routeName,
             'title' => $this->label('title', $this->title),
             'singular' => $this->label('singular', $this->singular),
         ]);
+    }
+
+    /**
+     * Un champ oublié dans les étapes est ajouté à la dernière, pour rester modifiable.
+     *
+     * @return array<string, list<string>>
+     */
+    private function formSteps(Model $record): array
+    {
+        $names = array_keys($this->fields($record));
+        $steps = $this->steps ?: ['' => $names];
+        $steps[array_key_last($steps)] = [...end($steps), ...array_diff($names, ...array_values($steps))];
+
+        return $steps;
     }
 
     protected function validated(Request $request, ?Model $record = null): array

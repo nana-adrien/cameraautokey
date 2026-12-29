@@ -28,6 +28,12 @@ class SettingController extends Controller
         ],
     ];
 
+    /** Blocs longs présentés en étapes : clé du titre (admin.steps) => champs. */
+    private const STEPS = [
+        'shop' => ['company' => ['company_name', 'address', 'opening_hours'], 'contact' => ['phone', 'phone_secondary', 'whatsapp', 'email']],
+        'garage' => ['company' => ['garage_name', 'garage_address', 'garage_hours'], 'contact' => ['garage_phone', 'garage_whatsapp', 'garage_email']],
+    ];
+
     public function edit(string $section = 'shop'): View
     {
         $values = Setting::all_values();
@@ -39,6 +45,7 @@ class SettingController extends Controller
         return view('admin.settings.section', [
             'section' => $section,
             'groups' => self::SECTIONS[$section],
+            'steps' => self::STEPS,
             'values' => $values,
             'maps' => $section === 'home' ? null : GoogleMaps::forPlace($section),
             'englishValues' => Setting::query()->whereIn('key', Setting::TRANSLATABLE)->pluck('value_en', 'key')->all(),

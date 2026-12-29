@@ -181,4 +181,16 @@ class AdminPagesTest extends TestCase
             'estimated_price' => 40000,
         ]);
     }
+
+    public function test_long_form_is_split_into_steps_without_losing_a_field(): void
+    {
+        $this->actingAs(User::factory()->create(['is_admin' => true]));
+
+        $html = $this->get(route('admin.job-offers.create'))->assertOk()->getContent();
+
+        $this->assertSame(4, substr_count($html, '<fieldset data-step='));
+        foreach (['company', 'title', 'slug', 'contract_type', 'location', 'closes_at', 'summary', 'description', 'requirements', 'is_published'] as $field) {
+            $this->assertSame(1, substr_count($html, 'name="'.$field.'"'), $field);
+        }
+    }
 }

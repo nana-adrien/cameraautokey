@@ -250,6 +250,8 @@ return [
     ],
 
     'careers' => [
+        'step_contact' => 'Your details',
+        'step_file' => 'Your application',
         'index_title' => 'Careers: job offers in Douala',
         'index_description' => 'Job offers at CAMER AUTO KEY and the 3K Auto Services garage in Douala: car key technicians, mechanics, auto electricians. Apply online with your CV.',
         'hero_title' => 'We are <em>hiring</em>',

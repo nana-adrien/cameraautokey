@@ -1,6 +1,11 @@
 <?php
 
 return [
+    'steps' => [
+        'back' => 'Back',
+        'next' => 'Next',
+        'progress' => 'Step :current of :total',
+    ],
     'nav' => [
         'home' => 'Home',
         'services' => 'Services',

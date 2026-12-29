@@ -16,6 +16,13 @@ class JobOfferController extends CrudController
 
     protected string $singular = 'Offre';
 
+    protected array $steps = [
+        'job' => ['company', 'title', 'title_en', 'slug'],
+        'conditions' => ['contract_type', 'contract_type_en', 'location', 'location_en', 'closes_at'],
+        'presentation' => ['summary', 'summary_en', 'description', 'description_en'],
+        'profile' => ['requirements', 'requirements_en', 'is_published'],
+    ];
+
     protected function columns(): array
     {
         return ['title' => 'Poste', 'company_name' => 'Entreprise', 'location' => 'Lieu', 'is_published' => 'Publiée'];

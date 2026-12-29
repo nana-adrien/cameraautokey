@@ -26,10 +26,12 @@
         </dl>
     </section>
     <x-drawer id="edit-{{ $group }}" :title="__('admin.settings.groups.'.$group.'.title')">
-        <form method="POST" action="{{ route('admin.settings.update', $section) }}" class="form">
+        <form method="POST" action="{{ route('admin.settings.update', $section) }}" class="form" @isset($steps[$group]) data-steps="{{ json_encode(__('common.steps')) }}" data-steps-free @endisset>
             @csrf @method('PUT')
             <input type="hidden" name="group" value="{{ $group }}">
-            @foreach ($keys as $key)
+            @foreach ($steps[$group] ?? ['' => $keys] as $step => $stepKeys)
+            @if ($step)<fieldset data-step="{{ __('admin.steps.'.$step) }}">@endif
+            @foreach ($stepKeys as $key)
                 @php
                     $label = __("admin.settings.labels.$key");
                     $help = 'admin.settings.help.'.\Illuminate\Support\Str::after($key, '_');
@@ -53,6 +55,8 @@
                         @error('en.'.$key)<div class="err">{{ $message }}</div>@enderror
                     </div>
                 @endif
+            @endforeach
+            @if ($step)</fieldset>@endif
             @endforeach
             <div><button class="btn btn-primary">{{ __('admin.crud.save') }}</button></div>
         </form>

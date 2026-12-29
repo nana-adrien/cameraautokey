@@ -11,6 +11,7 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
     @include('partials.theme-init')
     <link rel="stylesheet" href="{{ asset('css/admin.css') }}?v=12">
+    <link rel="stylesheet" href="{{ asset('css/steps.css') }}?v=1">
 </head>
 <body data-loading="{{ __('admin.crud.loading') }}" data-failed="{{ __('admin.crud.failed') }}" data-expired="{{ __('admin.crud.expired') }}">
 <div class="app">
@@ -82,7 +83,8 @@
 </div>
 <x-drawer id="drawer-remote" />
 <script src="{{ asset('js/theme.js') }}?v=1"></script>
-<script src="{{ asset('js/admin.js') }}?v=1"></script>
+<script src="{{ asset('js/admin.js') }}?v=2"></script>
+<script src="{{ asset('js/steps.js') }}?v=1"></script>
 @stack('scripts')
 </body>
 </html>
