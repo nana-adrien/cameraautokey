@@ -2,12 +2,34 @@
 
 namespace App\Support;
 
+use App\Models\JobOffer;
+use Illuminate\Http\Request;
+
 /**
  * Prestations du garage 3K : photos et icônes dans config/garage.php,
  * textes traduits dans lang/{locale}/garage.php.
  */
 class Garage
 {
+    /**
+     * La page affichée appartient-elle au garage 3K ? Pages du garage,
+     * liste de recrutement filtrée sur 3K et offres d'emploi du garage.
+     */
+    public static function isCurrent(Request $request): bool
+    {
+        if ($request->routeIs('garage', 'garage.*')) {
+            return true;
+        }
+
+        if ($request->routeIs('careers.index')) {
+            return $request->query('entreprise') === '3k';
+        }
+
+        $offer = $request->route('jobOffer');
+
+        return $offer instanceof JobOffer && $offer->company === '3k';
+    }
+
     /** @return array<string, array<string, mixed>> */
     public static function services(): array
     {

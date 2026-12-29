@@ -1,8 +1,9 @@
 @php
     $tel = preg_replace('/\s+/', '', $settings['phone']);
     $telBe = preg_replace('/\s+/', '', $settings['phone_secondary']);
-    // Pages du garage 3K : logo de l'en-tête et icône d'onglet du garage.
-    $isGarage = request()->routeIs('garage', 'garage.*');
+    // Entreprise affichée : elle choisit la barre du haut, le logo, le menu et l'icône d'onglet.
+    $isGarage = \App\Support\Garage::isCurrent(request());
+    $barPhone = $isGarage ? $settings['garage_phone'] : $settings['phone'];
 @endphp
 <!DOCTYPE html>
 <html lang="{{ app()->getLocale() }}-CM">
@@ -29,12 +30,12 @@
 {{-- ─── TOPBAR ─── --}}
 <div class="topbar">
     <div class="tb-left">
-        <span class="tb-item"><span class="tb-dot"></span> {{ __('common.topbar.open') }} {{ $settings['opening_hours'] }}</span>
-        <span class="tb-item"><i class="fas fa-map-marker-alt"></i> {{ $settings['address'] }}</span>
-        <a class="tb-item" href="mailto:{{ $settings['email'] }}"><i class="far fa-envelope"></i> {{ $settings['email'] }}</a>
+        @include('partials.nav.company-switch')
+        <span class="tb-item tb-hours"><span class="tb-dot"></span> {{ $settings[$isGarage ? 'garage_hours' : 'opening_hours'] }}</span>
+        <span class="tb-item tb-address"><i class="fas fa-map-marker-alt"></i> {{ $isGarage ? $settings['garage_address'] : $settings['address'] }}</span>
     </div>
     <div class="tb-right">
-        <a class="tb-phone" href="tel:{{ $tel }}"><i class="fas fa-phone-alt"></i> {{ $settings['phone'] }}</a>
+        <a class="tb-phone" href="tel:{{ preg_replace('/\s+/', '', $barPhone) }}"><i class="fas fa-phone-alt"></i> {{ $barPhone }}</a>
         @include('partials.theme-toggle')
         <div class="lang-pick">
             <button type="button" class="lang-btn" aria-label="{{ __('common.lang.switch') }}">{{ __('common.lang.short_'.app()->getLocale()) }} <span class="lang-arr">▾</span></button>
@@ -44,7 +45,9 @@
                 @endforeach
             </div>
         </div>
-        <a class="tb-login" href="{{ route('orders.track') }}"><i class="far fa-user"></i> {{ __('common.topbar.track') }}</a>
+        @unless ($isGarage)
+            <a class="tb-login" href="{{ route('orders.track') }}"><i class="far fa-user"></i> {{ __('common.topbar.track') }}</a>
+        @endunless
     </div>
 </div>
 
@@ -64,6 +67,12 @@
         </span>
     </a>
 
+    {{-- Raccourci vers l'autre entreprise : reste visible au défilement, la barre du haut non --}}
+    <a href="{{ $isGarage ? route('home') : route('garage') }}" class="nav-swap" title="{{ __('common.company.go_to', ['name' => $isGarage ? $settings['company_name'] : $settings['garage_name']]) }}" aria-label="{{ __('common.company.go_to', ['name' => $isGarage ? $settings['company_name'] : $settings['garage_name']]) }}">
+        <i class="fas fa-exchange-alt" aria-hidden="true"></i>
+        <img src="{{ asset($isGarage ? 'images/logo-camer-auto-key-160.png' : 'images/logo-3k-auto-services-160.png') }}" alt="" width="30" height="30">
+    </a>
+
     <button type="button" class="mobile-menu-btn" id="menu-btn" aria-label="{{ __('common.nav.menu') }}" aria-expanded="false">
         <span class="hamburger-lines"><span class="line line1"></span><span class="line line2"></span><span class="line line3"></span></span>
     </button>
@@ -77,62 +86,8 @@
             @endif
             <button type="button" data-close-menu aria-label="{{ __('common.nav.close') }}">&times;</button>
         </li>
-        <li><a href="{{ route('home') }}" @class(['nav-active' => request()->routeIs('home')]) @if (request()->routeIs('home')) aria-current="page" @endif>{{ __('common.nav.home') }}</a></li>
-        <li @class(['has-sub', 'has-mega', 'nav-active' => request()->routeIs('services.*', 'brands.*')])>
-            <a href="{{ route('services.index') }}">{{ __('common.nav.services') }}</a>
-            <div class="sub-menu mega-menu">
-                <div class="mega-col">
-                    <div class="mega-title">{{ __('common.footer.services') }}</div>
-                    @foreach ($navServices as $s)
-                        <a href="{{ route('services.show', $s) }}" @class(['current' => request()->is('service/'.$s->slug)])>{{ $s->tr('title') }}</a>
-                    @endforeach
-                </div>
-                <div class="mega-col">
-                    <div class="mega-title">{{ __('common.nav.brands') }}</div>
-                    <div class="mega-brand-grid">
-                        @foreach ($navBrands['auto'] ?? [] as $b)
-                            <a href="{{ route('brands.show', $b) }}" @class(['current' => request()->is('service/reproduction-cle-'.$b->slug)])>{{ $b->name }}</a>
-                        @endforeach
-                    </div>
-                </div>
-                <div class="mega-col">
-                    <div class="mega-title">{{ __('common.nav.trucks') }}</div>
-                    @foreach ($navBrands['pl'] ?? [] as $b)
-                        <a href="{{ route('brands.show', $b) }}">{{ $b->name }}</a>
-                    @endforeach
-                    <div class="mega-title" style="margin-top:14px">{{ __('common.nav.two_wheelers') }}</div>
-                    @foreach (($navBrands['moto'] ?? collect())->take(5) as $b)
-                        <a href="{{ route('brands.show', $b) }}">{{ $b->name }}</a>
-                    @endforeach
-                    <a href="{{ route('brands.index') }}" class="is-highlight-link">{{ __('common.nav.all_brands', ['count' => $navBrands->flatten()->count()]) }}</a>
-                </div>
-            </div>
-        </li>
-        <li @class(['has-sub', 'has-mega', 'nav-active' => request()->routeIs('garage', 'garage.*')])>
-            <a href="{{ route('garage') }}">{{ __('common.nav.garage') }}</a>
-            <div class="sub-menu mega-menu garage-menu">
-                <div class="mega-col">
-                    <div class="mega-title">{{ __('common.nav.garage_mech') }}</div>
-                    @foreach (array_slice($garageServices, 0, 5, true) as $gslug => $gs)
-                        <a href="{{ route('garage.service', $gslug) }}" @class(['current' => request()->is('garage-3k-auto-services/prestations/'.$gslug)])>{{ $gs['title'] }}</a>
-                    @endforeach
-                </div>
-                <div class="mega-col">
-                    <div class="mega-title">{{ __('common.nav.garage_equip') }}</div>
-                    @foreach (array_slice($garageServices, 5, null, true) as $gslug => $gs)
-                        <a href="{{ route('garage.service', $gslug) }}" @class(['current' => request()->is('garage-3k-auto-services/prestations/'.$gslug)])>{{ $gs['title'] }}</a>
-                    @endforeach
-                    <a href="{{ route('garage') }}" class="is-highlight-link">{{ __('common.nav.see_garage') }}</a>
-                </div>
-            </div>
-        </li>
-        <li><a href="{{ route('about') }}" @class(['nav-active' => request()->routeIs('about')]) @if (request()->routeIs('about')) aria-current="page" @endif>{{ __('common.nav.about') }}</a></li>
-        <li><a href="{{ route('professionals') }}" @class(['nav-active' => request()->routeIs('professionals')]) @if (request()->routeIs('professionals')) aria-current="page" @endif>{{ __('common.nav.professionals') }}</a></li>
-        <li><a href="{{ route('become-technician') }}" @class(['nav-active' => request()->routeIs('become-technician')]) @if (request()->routeIs('become-technician')) aria-current="page" @endif>{{ __('common.nav.become_technician') }}</a></li>
-        <li><a href="{{ route('careers.index') }}" @class(['nav-active' => request()->routeIs('careers.*')]) @if (request()->routeIs('careers.*')) aria-current="page" @endif>{{ __('common.nav.careers') }}</a></li>
-        <li><a href="{{ route('faq') }}" @class(['nav-active' => request()->routeIs('faq')]) @if (request()->routeIs('faq')) aria-current="page" @endif>{{ __('common.nav.faq') }}</a></li>
-        <li><a href="{{ route('contact') }}" @class(['nav-active' => request()->routeIs('contact')]) @if (request()->routeIs('contact')) aria-current="page" @endif>{{ __('common.nav.contact') }}</a></li>
-        <li><a href="{{ route('home') }}#commande" class="nav-cta"><i class="fas fa-key"></i> {{ __('common.nav.my_key') }}</a></li>
+        <li class="mobile-switch">@include('partials.nav.company-switch')</li>
+        @include($isGarage ? 'partials.nav.garage-menu' : 'partials.nav.shop-menu')
     </ul>
 </header>
 
@@ -254,7 +209,7 @@
     </a>
 @endif
 
-<script src="{{ asset('js/site.js') }}?v=2"></script>
+<script src="{{ asset('js/site.js') }}?v=3"></script>
 <script src="{{ asset('js/theme.js') }}?v=1"></script>
 @stack('scripts')
 </body>

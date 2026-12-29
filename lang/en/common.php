@@ -9,9 +9,13 @@ return [
         'two_wheelers' => 'Two-wheelers',
         'all_brands' => 'See all :count brands →',
         'garage' => '3K Garage',
+        'garage_services' => 'Services',
+        'all_garage_services' => 'All services →',
+        'workshop' => 'Workshop',
+        'access' => 'Contact & directions',
+        'appointment' => 'Book a visit',
         'garage_mech' => 'Mechanics & servicing',
         'garage_equip' => 'Equipment & bodywork',
-        'see_garage' => 'See the 3K garage →',
         'about' => 'About us',
         'professionals' => 'Business',
         'become_technician' => 'Become a technician',
@@ -23,8 +27,12 @@ return [
         'close' => 'Close',
     ],
 
+    'company' => [
+        'switch' => 'Choose the company',
+        'go_to' => 'Go to :name',
+    ],
+
     'topbar' => [
-        'open' => 'Open:',
         'track' => 'Track my request',
     ],
 

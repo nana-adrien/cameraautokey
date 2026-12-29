@@ -14,7 +14,7 @@
             if (window.innerWidth > 900) return;
             e.preventDefault(); a.parentElement.classList.toggle('active-mobile');
         }));
-        nav.querySelectorAll('a[href*="#"]').forEach((a) => a.addEventListener('click', () => toggle(false)));
+        nav.querySelectorAll('li:not(.has-sub) > a[href*="#"], .sub-menu a[href*="#"]').forEach((a) => a.addEventListener('click', () => toggle(false)));
     }
 
     /* Logo de l'en-tête : bascule vers le logo du garage quand sa section passe au milieu de l'écran. */

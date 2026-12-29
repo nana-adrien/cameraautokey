@@ -140,7 +140,7 @@
 {{-- ─── FAQ + ACCÈS ─── --}}
 <section class="g-section g-alt">
     <div class="container g-two">
-        <div>
+        <div id="faq">
             <div class="section-title" style="text-align:left;margin-bottom:20px">
                 <span class="sub-title">{{ __('services.body.faq_title') }}</span>
                 <h2 class="main-title" style="font-size:28px">{{ __('garage.page.faq_title') }}</h2>
@@ -151,7 +151,7 @@
                 @endforeach
             </div>
         </div>
-        <div>
+        <div id="acces">
             @include('partials.location-card', [
                 'name' => $settings['garage_name'],
                 'logo' => asset('images/logo-3k-auto-services.webp'),

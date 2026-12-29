@@ -9,9 +9,13 @@ return [
         'two_wheelers' => 'Deux-roues',
         'all_brands' => 'Voir les :count marques →',
         'garage' => 'Garage 3K',
+        'garage_services' => 'Prestations',
+        'all_garage_services' => 'Toutes les prestations →',
+        'workshop' => 'L’atelier',
+        'access' => 'Contact & accès',
+        'appointment' => 'Rendez-vous',
         'garage_mech' => 'Mécanique & entretien',
         'garage_equip' => 'Équipements & carrosserie',
-        'see_garage' => 'Voir le garage 3K →',
         'about' => 'À propos',
         'professionals' => 'Professionnels',
         'become_technician' => 'Devenir intervenant',
@@ -23,8 +27,12 @@ return [
         'close' => 'Fermer',
     ],
 
+    'company' => [
+        'switch' => 'Choisir l’entreprise',
+        'go_to' => 'Aller sur :name',
+    ],
+
     'topbar' => [
-        'open' => 'Ouvert :',
         'track' => 'Suivre ma demande',
     ],
 
