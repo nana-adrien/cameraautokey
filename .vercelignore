@@ -17,3 +17,6 @@
 /database/*.sqlite
 *.log
 .DS_Store
+
+# Documents contenant de vrais codes d’accès
+docs/*CONFIDENTIEL*
