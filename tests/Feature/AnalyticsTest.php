@@ -131,6 +131,19 @@ class AnalyticsTest extends TestCase
         ];
     }
 
+    public function test_visit_is_confirmed_only_once_the_browser_answers(): void
+    {
+        config(['analytics.enabled' => true]);
+
+        $this->withHeader('User-Agent', 'Mozilla/5.0 (Windows NT 10.0) Chrome/120.0 Safari/537.36')->get('/')->assertSee('"announce":true', false);
+        $visit = AnalyticsVisit::firstOrFail();
+        $this->assertNull($visit->confirmed_at);
+
+        $this->post('/_track', ['visit' => $visit->uuid, 'event' => 'visit_start'])->assertNoContent();
+
+        $this->assertNotNull($visit->fresh()->confirmed_at);
+    }
+
     public function test_timezone_does_not_replace_a_known_country(): void
     {
         $visit = $this->makeVisit();

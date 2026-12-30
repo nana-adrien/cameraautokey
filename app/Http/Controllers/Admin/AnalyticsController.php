@@ -83,7 +83,7 @@ class AnalyticsController extends Controller
             'browsers' => $this->browsers($statistics->breakdown('browser')),
             'statuses' => OrderStatusChart::items($this->orders($period)->selectRaw('status, COUNT(*) as total')->groupBy('status')->pluck('total', 'status')),
             'needs' => $this->needs($this->orders($period)->selectRaw('need, COUNT(*) as total')->groupBy('need')->pluck('total', 'need')),
-            'sessions' => AnalyticsVisit::whereBetween('started_at', [$period->from, $period->to])
+            'sessions' => AnalyticsVisit::confirmed()->whereBetween('started_at', [$period->from, $period->to])
                 ->withCount('pageViews')
                 ->withSum('pageViews', 'duration_ms')
                 ->withCount(['events as form_start_count' => fn ($q) => $q->where('name', 'form_start')])

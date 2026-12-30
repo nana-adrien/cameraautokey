@@ -115,7 +115,7 @@ class TrackVisit
             'viewed_at' => $now,
         ]);
 
-        return ['visit' => $uuid, 'pageView' => $pageView->id, 'needsCountry' => $visit->country_code === null];
+        return ['visit' => $uuid, 'pageView' => $pageView->id, 'announce' => $visit->confirmed_at === null || $visit->country_code === null];
     }
 
     private function injectAnalytics(Response $response, array $tracking): void
@@ -139,12 +139,12 @@ class TrackVisit
         $config = json_encode([
             'visit' => $tracking['visit'],
             'pageView' => $tracking['pageView'],
-            'needsCountry' => $tracking['needsCountry'],
+            'announce' => $tracking['announce'],
             'csrf' => csrf_token(),
         ], JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT);
 
         $scripts = '<script>window.__CAK_ANALYTICS = '.$config.';</script>'
-            .'<script src="'.e(asset('js/analytics.js')).'?v=2"></script>';
+            .'<script src="'.e(asset('js/analytics.js')).'?v=3"></script>';
 
         $response->setContent(substr_replace($content, $scripts.'</body>', $position, strlen('</body>')));
         $response->headers->remove('Content-Length');

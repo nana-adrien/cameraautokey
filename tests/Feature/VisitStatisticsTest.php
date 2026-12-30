@@ -43,6 +43,23 @@ class VisitStatisticsTest extends TestCase
         $this->assertSame(1, $before['funnel']['submitted']);
     }
 
+    public function test_visits_without_a_real_browser_are_never_counted(): void
+    {
+        $this->visit('2024-03-10 10:00');
+        $human = $this->figures();
+
+        $this->visit('2024-03-10 11:00', ['confirmed_at' => null, 'user_agent' => 'Robot-Discret']);
+        $this->visit('2024-03-11 11:00', ['confirmed_at' => null]);
+
+        $this->assertSame($human, $this->figures());
+        $this->actingAs(User::factory()->create(['is_admin' => true]))->get(route('admin.analytics', ['period' => '2024']))
+            ->assertOk()->assertViewHas('sessions', fn ($sessions): bool => $sessions->total() === 1);
+
+        $this->artisan('analytics:prune')->assertSuccessful();
+        $this->assertDatabaseCount('analytics_visits', 0);
+        $this->assertSame($human, $this->figures());
+    }
+
     public function test_deleting_twice_does_not_count_visits_twice(): void
     {
         $this->visit('2024-03-10 10:00');
@@ -111,7 +128,7 @@ class VisitStatisticsTest extends TestCase
     /** @param  array<string, string>  $attributes */
     private function visit(string $at, array $attributes = [], bool $submitted = false): void
     {
-        $visit = AnalyticsVisit::create($attributes + ['uuid' => (string) Str::uuid(), 'device' => 'desktop', 'started_at' => $at, 'last_seen_at' => $at]);
+        $visit = AnalyticsVisit::create($attributes + ['uuid' => (string) Str::uuid(), 'device' => 'desktop', 'started_at' => $at, 'last_seen_at' => $at, 'confirmed_at' => $at]);
         AnalyticsPageView::create(['visit_id' => $visit->id, 'path' => '/', 'duration_ms' => 4000, 'viewed_at' => $at]);
 
         foreach ($submitted ? ['form_start', 'form_submit'] : [] as $name) {

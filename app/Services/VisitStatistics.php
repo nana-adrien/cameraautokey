@@ -16,6 +16,7 @@ use Illuminate\Support\Facades\DB;
 /**
  * Chiffres de fréquentation d'une période : visites encore détaillées et totaux
  * archivés des visites effacées, pour des statistiques sur plusieurs années.
+ * Les visites non confirmées par un navigateur (robots) ne sont jamais comptées.
  */
 class VisitStatistics
 {
@@ -26,7 +27,7 @@ class VisitStatistics
 
     public static function firstDay(): ?CarbonImmutable
     {
-        $first = DB::table('analytics_daily')->min('day') ?? AnalyticsVisit::min('started_at');
+        $first = DB::table('analytics_daily')->min('day') ?? AnalyticsVisit::confirmed()->min('started_at');
 
         return $first ? CarbonImmutable::parse($first)->startOfDay() : null;
     }
@@ -115,7 +116,7 @@ class VisitStatistics
     public static function archiveBefore(CarbonInterface $before): int
     {
         return DB::transaction(function () use ($before): int {
-            $visits = fn (): QueryBuilder => DB::table('analytics_visits')->where('started_at', '<', $before);
+            $visits = fn (): QueryBuilder => DB::table('analytics_visits')->whereNotNull('confirmed_at')->where('started_at', '<', $before);
 
             self::store('visits', $visits()->selectRaw("DATE(started_at) as day, '' as label, COUNT(*) as total")->groupBy('day'));
 
@@ -164,12 +165,12 @@ class VisitStatistics
 
     private function visits(): Builder
     {
-        return AnalyticsVisit::whereBetween('started_at', [$this->period->from, $this->period->to]);
+        return AnalyticsVisit::confirmed()->whereBetween('started_at', [$this->period->from, $this->period->to]);
     }
 
     private function pageViews(): Builder
     {
-        return AnalyticsPageView::whereBetween('viewed_at', [$this->period->from, $this->period->to]);
+        return AnalyticsPageView::whereRelation('visit', 'confirmed_at', '!=', null)->whereBetween('viewed_at', [$this->period->from, $this->period->to]);
     }
 
     private function events(): Builder

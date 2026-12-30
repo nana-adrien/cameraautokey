@@ -31,6 +31,7 @@ class AnalyticsController extends Controller
 
         $visit->update([
             'last_seen_at' => now(),
+            'confirmed_at' => $visit->confirmed_at ?? now(),
             'country_code' => $visit->country_code ?: TimezoneCountry::code($data['timezone'] ?? ''),
         ]);
 
