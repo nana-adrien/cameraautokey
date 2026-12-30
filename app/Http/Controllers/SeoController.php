@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Brand;
+use App\Models\JobOffer;
 use App\Models\Service;
 use App\Support\AdminPanel;
 use App\Support\Garage;
@@ -11,7 +12,7 @@ use Illuminate\Http\Response;
 
 class SeoController extends Controller
 {
-    /** Plan du site pour Google (pages publiques, services, marques). */
+    /** Plan du site pour Google (pages publiques, services, marques, offres d'emploi). */
     public function sitemap(Request $request): Response
     {
         $garageUrls = collect(Garage::slugs())
@@ -39,6 +40,12 @@ class SeoController extends Controller
         if ($request->getHost() === Garage::domain()) {
             $urls = $garageUrls;
         }
+
+        // Page de recrutement de ce domaine et offres encore ouvertes de l'entreprise concernée.
+        $company = Garage::domain() === null ? null : ($request->getHost() === Garage::domain() ? '3k' : 'cak');
+        $urls = $urls->push([route('careers.index'), '0.7', 'weekly', null])
+            ->merge(JobOffer::open()->when($company, fn ($offers) => $offers->where('company', $company))->get()
+                ->map(fn (JobOffer $offer) => [route('careers.show', $offer), '0.7', 'weekly', $offer->updated_at]));
 
         $xml = '<?xml version="1.0" encoding="UTF-8"?>'."\n".'<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'."\n";
         foreach ($urls as [$loc, $priority, $freq, $updated]) {

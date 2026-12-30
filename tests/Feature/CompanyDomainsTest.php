@@ -87,6 +87,26 @@ class CompanyDomainsTest extends TestCase
             ->assertDontSee(self::GARAGE);
     }
 
+    public function test_open_job_offers_are_listed_for_google_on_their_own_domain(): void
+    {
+        $garage = JobOffer::factory()->create(['company' => '3k', 'slug' => 'mecanicien', 'contract_type' => 'CDD 6 mois', 'closes_at' => now()->addMonth()]);
+        JobOffer::factory()->create(['company' => 'cak', 'slug' => 'technicien-cles']);
+        JobOffer::factory()->closed()->create(['company' => '3k', 'slug' => 'offre-fermee']);
+
+        $this->get(self::GARAGE.'/sitemap.xml')->assertOk()
+            ->assertSee('<loc>'.self::GARAGE.'/recrutement</loc>', false)
+            ->assertSee('<loc>'.self::GARAGE.'/recrutement/mecanicien</loc>', false)
+            ->assertDontSee('technicien-cles')->assertDontSee('offre-fermee');
+        $this->get(self::SHOP.'/sitemap.xml')->assertOk()
+            ->assertSee('<loc>'.self::SHOP.'/recrutement/technicien-cles</loc>', false)
+            ->assertDontSee('mecanicien');
+
+        $this->get(self::GARAGE.'/recrutement/mecanicien')->assertOk()
+            ->assertSee('"@type":"JobPosting","title":"'.$garage->title.'"', false)
+            ->assertSee('"employmentType":"TEMPORARY"', false)
+            ->assertSee('"validThrough":"'.$garage->closes_at->toDateString(), false);
+    }
+
     public function test_unknown_garage_url_and_admin_are_not_served_on_the_garage_domain(): void
     {
         $this->get(self::GARAGE.'/inconnu')->assertNotFound()->assertSee('Vous avez pris la mauvaise sortie');

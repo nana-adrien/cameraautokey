@@ -1,6 +1,9 @@
 @extends('layouts.site')
 @section('title', $offer->tr('title').' — '.$offer->companyLabel())
 @section('description', \Illuminate\Support\Str::limit($offer->tr('summary'), 155))
+@push('jsonld')
+<script type="application/ld+json">{!! \App\Support\Seo::json(\App\Support\Seo::jobPosting($offer)) !!}</script>
+@endpush
 
 @section('content')
 @include('partials.page-hero', ['image' => 'photos/installation-camera-360.webp', 'titleHtml' => e($offer->tr('title')), 'title' => $offer->tr('title'), 'subtitle' => e($offer->companyLabel()).' · '.e($offer->tr('contract_type')).' · '.e($offer->tr('location')), 'cta' => false, 'trust' => false])

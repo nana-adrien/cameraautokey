@@ -3,6 +3,7 @@
 namespace App\Support;
 
 use App\Models\Brand;
+use App\Models\JobOffer;
 use App\Models\Service;
 use App\Models\Setting;
 use Illuminate\Support\Collection;
@@ -164,6 +165,42 @@ class Seo
             'areaServed' => self::areaServed(),
             'url' => url()->current(),
         ];
+    }
+
+    /** Offre d'emploi, pour l'affichage dans la recherche d'emplois de Google. */
+    public static function jobPosting(JobOffer $offer): array
+    {
+        $isGarage = $offer->company === '3k';
+        $paragraphs = collect([$offer->tr('summary'), ...explode("\n", $offer->tr('description')."\n".$offer->tr('requirements'))])
+            ->map(fn (string $line): string => trim($line))->filter()
+            ->map(fn (string $line): string => '<p>'.e($line).'</p>');
+
+        return array_filter([
+            '@context' => 'https://schema.org',
+            '@type' => 'JobPosting',
+            'title' => $offer->tr('title'),
+            'description' => $paragraphs->implode(''),
+            'datePosted' => $offer->created_at->toDateString(),
+            'validThrough' => $offer->closes_at?->endOfDay()->toAtomString(),
+            'employmentType' => match (true) {
+                (bool) preg_match('/stage/i', $offer->contract_type) => 'INTERN',
+                (bool) preg_match('/prestataire|freelance/i', $offer->contract_type) => 'CONTRACTOR',
+                (bool) preg_match('/\bCDD\b/i', $offer->contract_type) => 'TEMPORARY',
+                default => null,
+            },
+            'hiringOrganization' => [
+                '@type' => 'Organization',
+                'name' => Setting::get($isGarage ? 'garage_name' : 'company_name'),
+                'sameAs' => $isGarage ? route('garage') : route('home'),
+                'logo' => asset($isGarage ? 'images/logo-3k-auto-services-160.png' : 'images/logo-camer-auto-key.png'),
+            ],
+            'jobLocation' => [
+                '@type' => 'Place',
+                'address' => ['@type' => 'PostalAddress', 'addressLocality' => $offer->location, 'addressCountry' => 'CM'],
+            ],
+            'directApply' => true,
+            'url' => url()->current(),
+        ]);
     }
 
     /** @param array<int, array{0:string, 1:string}> $faqs [question, réponse] */
