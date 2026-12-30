@@ -22,6 +22,12 @@
     RewriteCond %{REQUEST_URI} ^(?:/public)?(.+)/$
     RewriteRule ^ %1 [L,R=301]
 
+    # Domaine dont la racine est déjà public/ (console.camerautokey.com chez LWS) : chemin complet obligatoire.
+    RewriteCond %{REQUEST_URI} !^/public/
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteRule ^ /index.php [L]
+
     # Send Requests To Front Controller...
     RewriteCond %{REQUEST_FILENAME} !-d
     RewriteCond %{REQUEST_FILENAME} !-f
