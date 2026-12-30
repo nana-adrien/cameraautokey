@@ -10,7 +10,7 @@ class Testimonial extends Model
 {
     use HasTranslations;
 
-    protected $fillable = ['name', 'city', 'content', 'content_en', 'rating', 'is_published'];
+    protected $fillable = ['company', 'name', 'city', 'content', 'content_en', 'rating', 'is_published'];
 
     protected function casts(): array
     {
@@ -20,6 +20,12 @@ class Testimonial extends Model
     public function scopePublished(Builder $query): Builder
     {
         return $query->where('is_published', true)->latest();
+    }
+
+    /** Avis d'une seule entreprise (clés de JobOffer::COMPANIES). */
+    public function scopeForCompany(Builder $query, string $company): Builder
+    {
+        return $query->where('company', $company);
     }
 
     public function initials(): string

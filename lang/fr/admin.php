@@ -667,6 +667,7 @@ return [
             'title' => 'Avis clients',
             'singular' => 'Avis',
             'fields' => [
+                'company' => 'Entreprise',
                 'name' => 'Nom du client',
                 'city' => 'Ville',
                 'content' => 'Avis',
@@ -675,6 +676,7 @@ return [
             ],
             'columns' => [
                 'name' => 'Client',
+                'company' => 'Entreprise',
                 'city' => 'Ville',
                 'rating' => 'Note',
                 'is_published' => 'Publié',

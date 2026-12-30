@@ -46,7 +46,7 @@ class CatalogController extends Controller
         return [
             'faqs' => Faq::published()->take(5)->get(),
             'brands' => Brand::active()->get(),
-            'testimonials' => Testimonial::published()->take(2)->get(),
+            'testimonials' => Testimonial::published()->forCompany('cak')->take(2)->get(),
         ];
     }
 }

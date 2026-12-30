@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Testimonial;
 use App\Support\Garage;
 use Illuminate\View\View;
 
@@ -10,7 +11,7 @@ class GarageController extends Controller
 {
     public function home(): View
     {
-        return view('pages.garage.home');
+        return view('pages.garage.home', ['testimonials' => Testimonial::published()->forCompany('3k')->take(6)->get()]);
     }
 
     public function gallery(): View

@@ -2,8 +2,10 @@
 
 namespace App\Http\Controllers\Admin;
 
+use App\Models\JobOffer;
 use App\Models\Testimonial;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Validation\Rule;
 
 class TestimonialController extends CrudController
 {
@@ -17,12 +19,13 @@ class TestimonialController extends CrudController
 
     protected function columns(): array
     {
-        return ['name' => 'Client', 'city' => 'Ville', 'rating' => 'Note', 'is_published' => 'Publié'];
+        return ['name' => 'Client', 'company' => 'Entreprise', 'city' => 'Ville', 'rating' => 'Note', 'is_published' => 'Publié'];
     }
 
     protected function fields(?Model $record = null): array
     {
         return [
+            'company' => ['label' => 'Entreprise', 'type' => 'select', 'options' => JobOffer::COMPANIES, 'rules' => ['required', Rule::in(array_keys(JobOffer::COMPANIES))]],
             'name' => ['label' => 'Nom du client', 'type' => 'text', 'rules' => ['required', 'string', 'max:100']],
             'city' => ['label' => 'Ville', 'type' => 'text', 'rules' => ['required', 'string', 'max:100']],
             'content' => ['label' => 'Avis', 'type' => 'textarea', 'rules' => ['required', 'string', 'max:1000']],

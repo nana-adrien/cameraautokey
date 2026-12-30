@@ -667,6 +667,7 @@ return [
             'title' => 'Customer reviews',
             'singular' => 'Review',
             'fields' => [
+                'company' => 'Company',
                 'name' => 'Customer name',
                 'city' => 'City',
                 'content' => 'Review',
@@ -675,6 +676,7 @@ return [
             ],
             'columns' => [
                 'name' => 'Customer',
+                'company' => 'Company',
                 'city' => 'City',
                 'rating' => 'Rating',
                 'is_published' => 'Published',

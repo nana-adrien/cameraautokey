@@ -104,6 +104,33 @@
     </div>
 </section>
 
+{{-- ─── AVIS CLIENTS DU GARAGE ─── --}}
+@if ($testimonials->isNotEmpty())
+<section class="testimonials-section" id="avis">
+    <div class="container">
+        <div class="section-title">
+            <span class="sub-title">{{ __('home.testimonials.sub') }}</span>
+            <h2 class="main-title">{{ __('home.testimonials.title') }}</h2>
+        </div>
+        <div class="g-reviews">
+            @foreach ($testimonials as $t)
+                <div class="testimonial-block">
+                    <div class="testimonial-avtar">
+                        <div class="initials">{{ $t->initials() }}</div>
+                        <div class="testimonial-name">{{ $t->name }}</div>
+                        <span>{{ __('home.testimonials.label') }} | {{ $t->city }}</span>
+                    </div>
+                    <div class="testimonial-content">
+                        <p>{{ $t->tr('content') }}</p>
+                        <i class="fas fa-quote-right"></i>
+                    </div>
+                </div>
+            @endforeach
+        </div>
+    </div>
+</section>
+@endif
+
 {{-- ─── PARTENAIRE : CAMER AUTO KEY ─── --}}
 <section class="g-partner" data-brand-switch="shop" aria-labelledby="partner-title">
     <div class="container g-partner-inner">

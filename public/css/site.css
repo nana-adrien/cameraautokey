@@ -552,6 +552,9 @@ body.brand-garage .site-nav { box-shadow: 0 2px 0 var(--red), 0 2px 12px rgba(26
 .section-title { text-align: center; margin-bottom: 50px; }
 .section-title .sub-title { font-family: var(--fb); font-size: 14px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 1px; display: block; margin-bottom: 10px; }
 .section-title .main-title { font-family: var(--fb); font-size: 36px; font-weight: 800; color: var(--accent-ink); line-height: 1.2; }
+/* Garage : grille simple, centrée même avec un ou deux avis */
+.g-reviews { display: flex; flex-wrap: wrap; justify-content: center; gap: 22px; }
+.g-reviews .testimonial-block { height: auto; flex: 1 1 280px; max-width: 380px; }
 .testimonials-section .swiper { padding: 10px 6px 50px; }
 .testimonials-section .swiper-slide { height: auto; }
 .testimonial-block { background: var(--off); border-radius: var(--r); padding: 40px 30px; text-align: center; box-shadow: var(--sh-sm); transition: all .3s ease; border: 1px solid var(--border); height: 100%; display: flex; flex-direction: column; }

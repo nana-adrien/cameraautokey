@@ -15,7 +15,7 @@ class HomeController extends Controller
     {
         return view('pages.home', [
             'services' => Service::active()->get(),
-            'testimonials' => Testimonial::published()->take(6)->get(),
+            'testimonials' => Testimonial::published()->forCompany('cak')->take(6)->get(),
             'brands' => Brand::active()->get()->groupBy('category'),
             'pricing' => Pricing::options(),
             'faqs' => Faq::published()->take(5)->get(),
