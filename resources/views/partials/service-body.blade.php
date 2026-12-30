@@ -2,6 +2,7 @@
     Corps commun des pages service et marque.
     Variables : $lead (HTML), $subject (ex. « perte totale de clés »), $priceFrom (int), $faqs, $brands, $testimonials, $links,
     $priceLimits (min et max à ne pas dépasser), facultatif
+    $priceRows (libellé => fourchette) remplace le tableau par véhicule calculé depuis $priceFrom
 --}}
 @php
     $tel = preg_replace('/\s+/', '', $settings['phone']);
@@ -38,14 +39,20 @@
             </div>
         </x-sc>
 
-        <x-sc num="2" title="Prix indicatifs — {{ $subject }}" sub="{{ __('services.body.prices_sub') }}">
+        <x-sc num="2" title="{{ __('services.body.prices_title', ['subject' => $subject]) }}" sub="{{ __('services.body.prices_sub') }}">
             <div class="table-scroll">
                 <table class="price-table">
-                    <thead><tr><th>{{ __('services.body.col_vehicle') }}</th><th>{{ __('services.body.col_range') }}</th></tr></thead>
+                    <thead><tr><th>{{ isset($priceRows) ? __('services.body.col_key') : __('services.body.col_vehicle') }}</th><th>{{ __('services.body.col_range') }}</th></tr></thead>
                     <tbody>
-                        @foreach ($rows as [$labelRow, $min, $max])
-                            <tr><td>{{ $labelRow }}</td><td>{{ $round($priceFrom * $min) }} – {{ $round($priceFrom * $max) }}</td></tr>
-                        @endforeach
+                        @isset($priceRows)
+                            @foreach ($priceRows as $labelRow => $range)
+                                <tr><td>{{ $labelRow }}</td><td>{{ $range }}</td></tr>
+                            @endforeach
+                        @else
+                            @foreach ($rows as [$labelRow, $min, $max])
+                                <tr><td>{{ $labelRow }}</td><td>{{ $round($priceFrom * $min) }} – {{ $round($priceFrom * $max) }}</td></tr>
+                            @endforeach
+                        @endisset
                         <tr><td>{{ __('services.body.row_emergency') }}</td><td>+{{ \App\Support\Money::fcfa(config('pricing.emergency')) }}</td></tr>
                     </tbody>
                 </table>

@@ -43,6 +43,7 @@ return [
         'step_4_text' => 'Vous ouvrez et démarrez vous-même. Ensuite seulement, vous payez et recevez la facture.',
         'prices_title' => 'Prix indicatifs — :subject',
         'prices_sub' => 'Fourchettes indicatives — prix confirmé avant l’intervention',
+        'col_key' => 'Type de clé',
         'col_vehicle' => 'Véhicule / situation',
         'col_range' => 'Fourchette',
         'row_car' => 'Voiture courante (Toyota Corolla / Yaris, Hyundai, Kia, Nissan…)',

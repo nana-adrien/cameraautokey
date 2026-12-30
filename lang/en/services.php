@@ -43,6 +43,7 @@ return [
         'step_4_text' => 'You open and start the vehicle yourself. Only then do you pay and receive the invoice.',
         'prices_title' => 'Indicative prices — :subject',
         'prices_sub' => 'Indicative ranges — price confirmed before the call-out',
+        'col_key' => 'Key type',
         'col_vehicle' => 'Vehicle / situation',
         'col_range' => 'Range',
         'row_car' => 'Common car (Toyota Corolla / Yaris, Hyundai, Kia, Nissan…)',

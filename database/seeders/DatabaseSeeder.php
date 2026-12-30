@@ -113,7 +113,7 @@ class DatabaseSeeder extends Seeder
     private function seedFaqs(): void
     {
         $faqs = [
-            ['Quel est le prix d’une clé de voiture ?', 'Comptez à partir de 25 000 FCFA pour la copie d’une clé mécanique. Le montant dépend du véhicule, du type de clé et de la gamme choisie ; il vous est toujours confirmé avant de commencer.'],
+            ['Quel est le prix d’une clé de voiture ?', 'Comptez à partir de 30 000 FCFA pour la copie d’une clé mécanique. Le montant dépend du véhicule, du type de clé et de la gamme choisie ; il vous est toujours confirmé avant de commencer.'],
             ['Peut-on faire une clé si je n’ai plus l’ancienne ?', 'Oui. Nous lisons les informations du véhicule pour tailler et coder une clé neuve, puis nous pouvons effacer les clés perdues de la mémoire du véhicule.'],
             ['Combien de temps faut-il ?', 'En boutique, une copie de clé prend souvent une trentaine de minutes. Pour un déplacement, le délai dépend du quartier et de la circulation : nous vous donnons une heure de passage au téléphone.'],
             ['Comment se passe le paiement ?', 'Rien à payer lors de la demande. Vous réglez après avoir essayé la clé : Orange Money, MTN Mobile Money, espèces ou carte bancaire.'],

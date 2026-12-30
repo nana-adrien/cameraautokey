@@ -20,7 +20,7 @@
 @include('partials.service-body', [
     'lead' => __('services.brand.lead', ['brand' => e($brand->name), 'category' => e(mb_strtolower($brand->categoryLabel()))]),
     'subject' => __('services.brand.subject', ['brand' => $brand->name]),
-    'priceFrom' => 30000,
+    'priceRows' => \App\Support\Pricing::keyRows(),
     'links' => $services->mapWithKeys(fn ($s) => [route('services.show', $s) => $s->tr('title')])->all(),
     'linksTitle' => __('services.brand.links_title', ['brand' => $brand->name]),
 ])

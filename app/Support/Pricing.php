@@ -27,6 +27,22 @@ class Pricing
     }
 
     /**
+     * Grille par type de clé, réparation de coque comprise : les mêmes prix que sur l'accueil.
+     *
+     * @return array<string, string> libellé => fourchette
+     */
+    public static function keyRows(): array
+    {
+        $rows = [__('home.keys.repair_title') => self::rangeLabel(config('pricing.shell_repair'))];
+
+        foreach (config('pricing.key_types') as $key => $range) {
+            $rows[__("pricing.key_types.$key.label")] = self::rangeLabel($range);
+        }
+
+        return $rows;
+    }
+
+    /**
      * Fourchette de prix affichable : « De 30 000 à 60 000 FCFA », ou « Dès … » sans maximum.
      *
      * @param  array{min: int, max: ?int}  $range

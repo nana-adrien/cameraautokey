@@ -79,7 +79,7 @@ class EnglishContentSeeder extends Seeder
     private function faqs(): void
     {
         $faqs = [
-            'Quel est le prix d’une clé de voiture ?' => ['How much does a car key cost?', 'Copying a mechanical key starts at 25,000 FCFA. The amount depends on the vehicle, the key type and the range you choose; it is always confirmed before we start.'],
+            'Quel est le prix d’une clé de voiture ?' => ['How much does a car key cost?', 'Copying a mechanical key starts at 30,000 FCFA. The amount depends on the vehicle, the key type and the range you choose; it is always confirmed before we start.'],
             'Peut-on faire une clé si je n’ai plus l’ancienne ?' => ['Can you make a key if I no longer have the old one?', 'Yes. We read the vehicle’s data to cut and program a brand-new key, then we can erase the lost keys from the vehicle’s memory.'],
             'Combien de temps faut-il ?' => ['How long does it take?', 'At the shop, copying a key often takes around thirty minutes. For a call-out, the time depends on the neighbourhood and traffic: we give you an arrival time over the phone.'],
             'Comment se passe le paiement ?' => ['How does payment work?', 'Nothing to pay when you make the request. You pay after trying the key: Orange Money, MTN Mobile Money, cash or bank card.'],
