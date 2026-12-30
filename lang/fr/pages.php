@@ -195,7 +195,7 @@ return [
         'cookies' => 'Cookies et mesure d’audience',
         'cookies_paragraphs' => [
             'Le site utilise des cookies pour son fonctionnement (sécurité des formulaires, langue choisie) et un cookie de mesure d’audience, valable un an, qui reconnaît votre navigateur.',
-            'Nous mesurons les pages vues, le temps passé, le type d’appareil, le site de provenance et la ville approximative. Votre adresse IP n’est pas enregistrée en clair dans ces statistiques.',
+            'Nous mesurons les pages vues, le temps passé, le type d’appareil, le site de provenance et le pays, estimé d’après le fuseau horaire de votre appareil. Votre adresse IP n’est pas enregistrée en clair dans ces statistiques.',
             'Le thème clair ou sombre et le brouillon de votre demande de clé sont gardés sur votre appareil. Vous pouvez effacer ces données et les cookies dans les réglages de votre navigateur.',
         ],
         'third_parties' => 'Services extérieurs',

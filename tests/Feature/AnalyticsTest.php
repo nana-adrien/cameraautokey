@@ -8,6 +8,7 @@ use App\Models\AnalyticsVisit;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Str;
+use PHPUnit\Framework\Attributes\DataProvider;
 use Tests\TestCase;
 
 class AnalyticsTest extends TestCase
@@ -105,6 +106,39 @@ class AnalyticsTest extends TestCase
         ])->assertNoContent();
 
         $this->assertSame(4200, $pageView->fresh()->duration_ms);
+    }
+
+    #[DataProvider('timezones')]
+    public function test_country_is_estimated_from_the_device_timezone(string $timezone, ?string $country): void
+    {
+        $visit = $this->makeVisit();
+        $visit->update(['country_code' => null]);
+
+        $this->post('/_track', ['visit' => $visit->uuid, 'event' => 'visit_start', 'timezone' => $timezone])->assertNoContent();
+
+        $this->assertSame($country, $visit->fresh()->country_code);
+        $this->assertDatabaseCount('analytics_events', 0);
+    }
+
+    /** @return array<string, array{string, ?string}> */
+    public static function timezones(): array
+    {
+        return [
+            'Cameroun' => ['Africa/Douala', 'CM'],
+            'France' => ['Europe/Paris', 'FR'],
+            'sans pays' => ['UTC', null],
+            'invalide' => ['Nulle/Part', null],
+        ];
+    }
+
+    public function test_timezone_does_not_replace_a_known_country(): void
+    {
+        $visit = $this->makeVisit();
+        $visit->update(['country_code' => 'GA']);
+
+        $this->post('/_track', ['visit' => $visit->uuid, 'event' => 'visit_start', 'timezone' => 'Europe/Paris'])->assertNoContent();
+
+        $this->assertSame('GA', $visit->fresh()->country_code);
     }
 
     public function test_unknown_visit_is_ignored(): void

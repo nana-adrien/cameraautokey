@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\AnalyticsEvent;
 use App\Models\AnalyticsPageView;
 use App\Models\AnalyticsVisit;
+use App\Support\TimezoneCountry;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 
@@ -14,11 +15,12 @@ class AnalyticsController extends Controller
     {
         $data = $request->validate([
             'visit' => ['required', 'uuid'],
-            'event' => ['required', 'in:page_leave,form_start,form_step,form_submit,form_abandon'],
+            'event' => ['required', 'in:visit_start,page_leave,form_start,form_step,form_submit,form_abandon'],
             'page_view' => ['nullable', 'integer', 'min:1'],
             'duration_ms' => ['nullable', 'integer', 'min:0', 'max:3600000'],
             'step' => ['nullable', 'integer', 'min:1', 'max:3'],
             'form' => ['nullable', 'string', 'max:40'],
+            'timezone' => ['nullable', 'string', 'max:64'],
         ]);
 
         $visit = AnalyticsVisit::where('uuid', $data['visit'])->latest('last_seen_at')->first();
@@ -27,7 +29,10 @@ class AnalyticsController extends Controller
             return response()->noContent();
         }
 
-        $visit->update(['last_seen_at' => now()]);
+        $visit->update([
+            'last_seen_at' => now(),
+            'country_code' => $visit->country_code ?: TimezoneCountry::code($data['timezone'] ?? ''),
+        ]);
 
         if (isset($data['page_view'], $data['duration_ms'])) {
             $pageView = AnalyticsPageView::where('id', $data['page_view'])
@@ -39,7 +44,7 @@ class AnalyticsController extends Controller
             }
         }
 
-        if ($data['event'] === 'page_leave') {
+        if (in_array($data['event'], ['visit_start', 'page_leave'], true)) {
             return response()->noContent();
         }
 

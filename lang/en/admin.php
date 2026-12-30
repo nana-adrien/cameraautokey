@@ -564,7 +564,7 @@ return [
         'home' => 'Home',
         'no_pages' => 'No page views yet.',
         'countries' => 'Countries',
-        'countries_note' => 'The current host does not provide visitors’ countries.',
+        'countries_note' => 'The country is estimated from the device’s time zone. It appears for new visits onwards.',
         'unknown_country' => 'Unknown',
         'sessions' => 'Recent sessions',
         'visitor' => 'Visitor',

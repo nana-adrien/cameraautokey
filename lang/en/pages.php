@@ -213,7 +213,7 @@ return [
         'cookies' => 'Cookies and audience measurement',
         'cookies_paragraphs' => [
             'The site uses cookies to work (form security, chosen language) and one audience measurement cookie, valid for one year, which recognises your browser.',
-            'We measure pages viewed, time spent, device type, referring site and approximate city. Your IP address is not stored in plain form in these statistics.',
+            'We measure pages viewed, time spent, device type, referring site and country, estimated from your device’s time zone. Your IP address is not stored in plain form in these statistics.',
             'The light or dark theme and the draft of your key request are kept on your device. You can delete this data and the cookies in your browser settings.',
         ],
         'third_parties' => 'External services',

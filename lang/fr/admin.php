@@ -564,7 +564,7 @@ return [
         'home' => 'Accueil',
         'no_pages' => 'Aucune page vue pour l’instant.',
         'countries' => 'Pays',
-        'countries_note' => 'L’hébergeur actuel ne transmet pas le pays des visiteurs.',
+        'countries_note' => 'Le pays est estimé d’après le fuseau horaire de l’appareil. Il apparaît à partir des nouvelles visites.',
         'unknown_country' => 'Inconnu',
         'sessions' => 'Sessions récentes',
         'visitor' => 'Visiteur',

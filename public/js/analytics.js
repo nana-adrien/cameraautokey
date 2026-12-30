@@ -1,5 +1,6 @@
 /*
  * Mesure d'audience CAMER AUTO KEY — first-party, sans dépendance externe.
+ * - pays estimé d'après le fuseau horaire de l'appareil (visit_start)
  * - temps passé par page (page_leave)
  * - formulaires génériques : début, envoi, abandon
  * - le formulaire de demande est suivi par configurator.js (étapes + envoi)
@@ -54,6 +55,14 @@
 
     // Exposé pour configurator.js (étapes et envoi du formulaire de demande).
     window.cakTrack = send;
+
+    if (cfg.needsCountry) {
+        try {
+            send('visit_start', { timezone: Intl.DateTimeFormat().resolvedOptions().timeZone });
+        } catch (e) {
+            // Fuseau horaire indisponible : la visite reste sans pays.
+        }
+    }
 
     function flushDuration() {
         if (visibleSince === null) {
